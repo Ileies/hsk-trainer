@@ -3,6 +3,7 @@
 	import { ArrowLeft, MessageCircle, X } from '@lucide/svelte';
 	import { SvelteMap, SvelteSet } from 'svelte/reactivity';
 	import WordCard from './WordCard.svelte';
+	import { reportApiFailure, reportClientError } from '#lib/api.js';
 
 	let { data } = $props();
 
@@ -223,8 +224,16 @@
 					question: questionText
 				})
 			});
+			if (!res.ok) {
+				await reportApiFailure('story-question', res);
+				questionAnswer = 'Could not get an answer. Please try again.';
+				return;
+			}
 			const json = await res.json();
 			questionAnswer = json.answer ?? '';
+		} catch (err) {
+			reportClientError('story-question', err);
+			questionAnswer = 'Could not get an answer. Please try again.';
 		} finally {
 			questionLoading = false;
 		}

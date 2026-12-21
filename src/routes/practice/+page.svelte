@@ -19,6 +19,7 @@
 	import { tick, untrack } from 'svelte';
 	import { SvelteURLSearchParams } from 'svelte/reactivity';
 	import { practiceSession, type WordResult, type PracticeWord } from '#lib/app.svelte.js';
+	import { reportApiFailure, reportClientError } from '#lib/api.js';
 
 	let { data }: { data: PageData } = $props();
 
@@ -139,9 +140,15 @@
 					userAnswer: practiceSession.result?.userAnswer ?? ''
 				})
 			});
+			if (!res.ok) {
+				await reportApiFailure('explain', res);
+				practiceSession.explanation = 'Could not load explanation. Please try again.';
+				return;
+			}
 			const json = await res.json();
 			practiceSession.explanation = json.explanation ?? null;
-		} catch {
+		} catch (err) {
+			reportClientError('explain', err);
 			practiceSession.explanation = 'Could not load explanation. Please try again.';
 		} finally {
 			explaining = false;
@@ -166,7 +173,10 @@
 					explanation: practiceSession.explanation
 				})
 			});
-			if (!res.ok) throw new Error('Repair failed');
+			if (!res.ok) {
+				await reportApiFailure('repair', res);
+				throw new Error('Repair failed');
+			}
 			const corrected = await res.json();
 			if (practiceSession.result) {
 				practiceSession.result = {
@@ -177,7 +187,8 @@
 				practiceSession.shownEnglish = corrected.english;
 			}
 			practiceSession.repaired = true;
-		} catch {
+		} catch (err) {
+			reportClientError('repair', err);
 			practiceSession.repairError = 'Could not repair the flashcard. Please try again.';
 		} finally {
 			practiceSession.repairing = false;
@@ -460,6 +471,11 @@
 											userAnswer: wordResult.userAnswer
 										})
 									});
+									if (!res.ok) {
+										// AI unavailable: fall back to the plain string comparison result
+										await reportApiFailure('check-answer', res);
+										throw new Error(`check-answer HTTP ${res.status}`);
+									}
 									const { valid, reason } = await res.json();
 									if (valid === 0) {
 										practiceSession.result = { ...wordResult, correct: true };
@@ -470,7 +486,8 @@
 										practiceSession.aiCorrected = false;
 										practiceSession.aiReason = reason ?? null;
 									}
-								} catch {
+								} catch (err) {
+									reportClientError('check-answer', err);
 									practiceSession.result = wordResult;
 									practiceSession.aiCorrected = false;
 								}
