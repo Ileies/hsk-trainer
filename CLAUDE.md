@@ -174,19 +174,33 @@ On auth pages (`/login`, `/auth/*`) the layout skips the vocabulary query and re
 
 ## AI integration
 
-All three API routes use `openai.responses.create` (not `chat.completions`), with `store: false`.
+Every AI call goes through `generateText(op, params)` in `src/lib/server/openai.ts`. It wraps `openai.responses.create` (not `chat.completions`) with `store: false`. Never build `new OpenAI(...)` in a route: the wrapper resolves the key, fixes the model, and logs and maps every failure.
 
-| Route               | Model          | Notes                                                                                |
-| ------------------- | -------------- | ------------------------------------------------------------------------------------ |
-| `/api/check-answer` | `gpt-5.4-nano` | Ultra-fast; `max_output_tokens: 32`; replies `"0"` for typos, short reason otherwise |
-| `/api/explain`      | `gpt-5.4-mini` | 2-3 sentence explanation in Markdown; stored to `explains` table                     |
-| `/api/repair`       | `gpt-5.4-mini` | Returns `{english: "..."}` JSON; updates `vocabulary.english` in DB                  |
+- **Model:** `AI_MODEL` in `src/lib/server/ai-config.ts` (`gpt-6-luna`), used by all routes and by `scripts/generate-sentences.ts`. The model reasons by default, so calls with a small `max_output_tokens` must set `reasoning: { effort: 'none' }`, otherwise reasoning eats the budget and the reply is empty.
+- **Key:** `OPENAI_API_KEY` (the standard name; the agenix secret `ol-openaikey` on the prod host defines exactly this). The legacy `OPENAI_KEY` is still accepted as a fallback. Resolved by `resolveOpenAIKey` in `ai-config.ts`. Variables must also be declared in `src/env.ts`, or `$app/env/private` will not expose them.
 
-All three return 500 if `OPENAI_KEY` is unset. The UI handles this gracefully (buttons just fail silently or show an error state).
+| Route                 | Notes                                                                                |
+| --------------------- | ------------------------------------------------------------------------------------ |
+| `/api/check-answer`   | Ultra-fast; `max_output_tokens: 32`; replies `"0"` for typos, short reason otherwise |
+| `/api/explain`        | 2-3 sentence explanation in Markdown; stored to `explains` table                     |
+| `/api/repair`         | Returns `{english: "..."}` JSON; updates `vocabulary.english` in DB                  |
+| `/api/story-question` | Answers a question about a selection in a story                                      |
+
+Failures become real HTTP errors (and are logged): `503` no key configured, `429` provider rate limit, `504` timeout, `502` anything else (provider error, empty reply, invalid JSON from the model). `check-answer` only needs the key when it actually has to ask the AI, so heuristic typo acceptance works without one. The UI logs the server's message and request id to the browser console and degrades gracefully.
+
+## Logging
+
+All server logging goes through `src/lib/server/logger.ts`: `const log = createLogger('scope'); log.info('what happened', { wordId, ms })`. Do not use bare `console.log` in server code.
+
+- Output is logfmt on stdout/stderr, so `journalctl -u hsk-trainer` shows it. Under systemd every line carries a priority prefix, so `journalctl -u hsk-trainer -p warning` filters by level.
+- `LOG_LEVEL=debug|info|warn|error` (default `info`). `debug` adds every SQL query (text only, never params) and typed answers.
+- Every request gets a `rid`, set in `hooks.server.ts` and carried through `AsyncLocalStorage`, so all lines of one request (including the OpenAI call) share it. It is returned as the `x-request-id` header and printed in the browser console when an AI call fails: `journalctl -u hsk-trainer | grep rid=<id>`.
+- `hooks.server.ts`: `init` logs a startup summary (AI key source or `MISSING`, model, SMTP host) and makes uncaught exceptions and unhandled rejections show up in the journal before the process exits, `handle` writes one access line per request (pathname only, query strings can carry magic-link tokens), `handleError` logs `error()` calls and unexpected exceptions. SvelteKit does not log `error(...)` on its own, which is what hid the missing key on prod.
+- Never log secrets, login tokens, PINs or email addresses (log the user id). API keys are redacted automatically as a safety net.
 
 ## Scripts
 
-**`scripts/generate-sentences.ts`** - AI-generates example sentences for vocabulary words that have none. Uses OpenAI with concurrency 20, writes results back to `vocabulary.example_sentences`. Run with `bun scripts/generate-sentences.ts [--limit N]`.
+**`scripts/generate-sentences.ts`** - AI-generates example sentences for vocabulary words that have none. Uses OpenAI (`AI_MODEL`, key from `OPENAI_API_KEY`) with concurrency 20, writes results back to `vocabulary.example_sentences`. Run with `bun scripts/generate-sentences.ts [--limit N]`.
 
 **`scripts/deploy.ts`** - installs production dependencies in `build/`, rsyncs to `home:/var/www/hsk-trainer`, and restarts `hsk-trainer.service` via systemd. Preserves the server's `.env`, `local.db` (including SQLite sidecars), and `data/`. Run via `bun run deploy`.
 
@@ -232,7 +246,7 @@ bun run build && bun run deploy
 
 Copies `package.json` and `bun.lock` into `build/`, runs `bun install --production --frozen-lockfile --ignore-scripts` there, then rsyncs to `home:/var/www/hsk-trainer`. Preserves the server's `.env`, `local.db` (including SQLite sidecars), and `data/`. Restarts `hsk-trainer.service` via systemd and checks that it is active. Configured in `scripts/deploy.ts`.
 
-**Required env vars for production:** `SMTP_HOST`, and at least `SMTP_FROM`. Optional: `DATA_DIR` (defaults to `./data`), `OPENAI_KEY`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_SECURE`, `ADMIN_MAIL`.
+**Required env vars for production:** `SMTP_HOST`, and at least `SMTP_FROM`. Optional: `DATA_DIR` (defaults to `./data`), `OPENAI_API_KEY` (legacy name `OPENAI_KEY` also works), `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_SECURE`, `ADMIN_MAIL`, `LOG_LEVEL`. On the prod host the environment comes from the NixOS systemd unit (`EnvironmentFile=/run/agenix/ol-openaikey` and `/run/agenix/smtp-ileies-de`), not from a `.env` file. After changing a secret, restart `hsk-trainer.service`: the environment is read at process start.
 
 **Inspect the database:**
 

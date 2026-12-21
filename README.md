@@ -48,7 +48,7 @@ A self-hosted flashcard web app for learning Chinese vocabulary from the officia
 | Runtime       | [Bun](https://bun.sh)                                                                                             |
 | Styling       | [Tailwind CSS v4](https://tailwindcss.com) + [DaisyUI v5](https://daisyui.com)                                    |
 | Database      | SQLite via [Drizzle ORM](https://orm.drizzle.team) + [better-sqlite3](https://github.com/WiseLibs/better-sqlite3) |
-| AI            | [OpenAI SDK](https://github.com/openai/openai-node) (gpt-5.4-nano for grading, gpt-5.4-mini for explanations)     |
+| AI            | [OpenAI SDK](https://github.com/openai/openai-node) (gpt-6-luna for grading, explanations and repairs)            |
 | Email         | [Nodemailer](https://nodemailer.com) (magic link + PIN delivery)                                                  |
 | Visualisation | [d3-force](https://d3js.org/d3-force) + [d3-quadtree](https://d3js.org/d3-quadtree), rendered on Canvas           |
 | Adapter       | `@sveltejs/adapter-bun` (standalone Bun server)                                                                   |
@@ -68,7 +68,7 @@ bun install
 
 # Create your environment file
 cp .env.example .env
-# Edit .env and set OPENAI_KEY=<your-key>
+# Edit .env and set OPENAI_API_KEY=<your-key>
 
 # Create the database schema and seed the vocabulary
 bun run db:push
@@ -82,17 +82,18 @@ Open [http://localhost:5173](http://localhost:5173).
 
 ### Environment Variables
 
-| Variable      | Required | Description                                                          |
-| ------------- | -------- | -------------------------------------------------------------------- |
-| `DATA_DIR`    | No       | Persistent data directory (default: `./data`), containing `local.db` |
-| `OPENAI_KEY`  | No       | OpenAI API key. AI features are disabled when unset.                 |
-| `SMTP_HOST`   | Yes      | SMTP server hostname for sending login emails                        |
-| `SMTP_PORT`   | No       | SMTP port (default: `587`)                                           |
-| `SMTP_SECURE` | No       | Set to `true` for TLS (port 465); default `false`                    |
-| `SMTP_USER`   | No       | SMTP auth username (omit for unauthenticated relay)                  |
-| `SMTP_PASS`   | No       | SMTP auth password                                                   |
-| `SMTP_FROM`   | No       | From address (defaults to `noreply@<hostname>`)                      |
-| `ADMIN_MAIL`  | No       | Email address that may use the flashcard repair endpoint             |
+| Variable         | Required | Description                                                                                |
+| ---------------- | -------- | ------------------------------------------------------------------------------------------ |
+| `DATA_DIR`       | No       | Persistent data directory (default: `./data`), containing `local.db`                       |
+| `OPENAI_API_KEY` | No       | OpenAI API key (legacy name `OPENAI_KEY` also works). AI features return `503` when unset. |
+| `LOG_LEVEL`      | No       | `debug`, `info` (default), `warn` or `error`                                               |
+| `SMTP_HOST`      | Yes      | SMTP server hostname for sending login emails                                              |
+| `SMTP_PORT`      | No       | SMTP port (default: `587`)                                                                 |
+| `SMTP_SECURE`    | No       | Set to `true` for TLS (port 465); default `false`                                          |
+| `SMTP_USER`      | No       | SMTP auth username (omit for unauthenticated relay)                                        |
+| `SMTP_PASS`      | No       | SMTP auth password                                                                         |
+| `SMTP_FROM`      | No       | From address (defaults to `noreply@<hostname>`)                                            |
+| `ADMIN_MAIL`     | No       | Email address that may use the flashcard repair endpoint                                   |
 
 Relative `DATA_DIR` paths resolve from the working directory. The directory is created automatically. The app, Drizzle commands, and database scripts use the same setting.
 
