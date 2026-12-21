@@ -31,21 +31,19 @@ export const init: ServerInit = () => {
 		process.exit(1);
 	});
 
-	const ai = getOpenAIKey();
+	const aiKey = getOpenAIKey();
 	log.info('server started', {
 		node_env: process.env.NODE_ENV,
 		data_dir: DATA_DIR || './data',
 		ai_model: AI_MODEL,
-		ai_key: ai ? `${ai.source} (${ai.key.length} chars)` : 'MISSING',
+		ai_key: aiKey ? `OPENAI_API_KEY (${aiKey.length} chars)` : 'MISSING',
 		smtp_host: SMTP_HOST || 'MISSING',
 		smtp_from: SMTP_FROM || 'unset',
 		admin_mail: ADMIN_MAIL ? 'set' : 'unset'
 	});
 
-	if (!ai) {
-		log.error('no OpenAI key found: all AI features will fail with 503', {
-			expected_env: 'OPENAI_API_KEY (legacy: OPENAI_KEY)'
-		});
+	if (!aiKey) {
+		log.error('OPENAI_API_KEY is not set: all AI features will fail with 503');
 	}
 	if (!SMTP_HOST) {
 		log.warn('SMTP_HOST is not set: login emails cannot be sent');

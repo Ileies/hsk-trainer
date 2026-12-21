@@ -1,7 +1,7 @@
 /**
  * The single entry point for every OpenAI call in the web app.
  *
- * - resolves the API key (OPENAI_API_KEY, legacy OPENAI_KEY) and fixes the model (`AI_MODEL`)
+ * - resolves the API key (OPENAI_API_KEY) and fixes the model (`AI_MODEL`)
  * - logs every call: operation, duration, token usage, provider status
  * - logs every failure with the provider's HTTP status, error code and request id
  * - turns failures into proper HTTP errors (503 not configured, 429 rate limit, 504 timeout, 502 other)
@@ -10,7 +10,7 @@
 import { error } from '@sveltejs/kit';
 import OpenAI from 'openai';
 import type { ResponseCreateParamsNonStreaming } from 'openai/resources/responses/responses';
-import { OPENAI_API_KEY, OPENAI_KEY } from '$app/env/private';
+import { OPENAI_API_KEY } from '$app/env/private';
 import { AI_MODEL, resolveOpenAIKey } from '#lib/server/ai-config.js';
 import { createLogger, elapsedMs } from '#lib/server/logger.js';
 
@@ -19,28 +19,25 @@ const log = createLogger('ai');
 /** Calls slower than this get a warning (flex tier can be slow, this is only a hint). */
 const SLOW_CALL_MS = 15_000;
 
-/** The resolved key and where it came from, or null when none is configured. */
-export function getOpenAIKey() {
-	return resolveOpenAIKey({ OPENAI_API_KEY, OPENAI_KEY });
+/** The configured OpenAI key, or null when OPENAI_API_KEY is unset or blank. */
+export function getOpenAIKey(): string | null {
+	return resolveOpenAIKey({ OPENAI_API_KEY });
 }
 
 let cached: { key: string; client: OpenAI } | undefined;
 
 function getClient(op: string): OpenAI {
-	const resolved = getOpenAIKey();
-	if (!resolved) {
-		log.error('OpenAI key is not configured, AI request refused', {
-			op,
-			expected_env: 'OPENAI_API_KEY (legacy: OPENAI_KEY)'
-		});
+	const key = getOpenAIKey();
+	if (!key) {
+		log.error('OPENAI_API_KEY is not configured, AI request refused', { op });
 		error(503, 'AI is not configured on the server');
 	}
 
-	if (cached?.key !== resolved.key) {
+	if (cached?.key !== key) {
 		cached = {
-			key: resolved.key,
+			key,
 			client: new OpenAI({
-				apiKey: resolved.key,
+				apiKey: key,
 				// Surface SDK-internal events (retries after 429/5xx, connection errors) in our log format.
 				// Its "succeeded" lines duplicate our own "AI request ok" line, so they stay at debug level;
 				// everything else the SDK reports at info level (retries, failures) is worth a warning.

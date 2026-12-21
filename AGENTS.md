@@ -177,7 +177,7 @@ On auth pages (`/login`, `/auth/*`) the layout skips the vocabulary query and re
 Every AI call goes through `generateText(op, params)` in `src/lib/server/openai.ts`. It wraps `openai.responses.create` (not `chat.completions`) with `store: false`. Never build `new OpenAI(...)` in a route: the wrapper resolves the key, fixes the model, and logs and maps every failure.
 
 - **Model:** `AI_MODEL` in `src/lib/server/ai-config.ts` (`gpt-6-luna`), used by all routes and by `scripts/generate-sentences.ts`. The model reasons by default, so calls with a small `max_output_tokens` must set `reasoning: { effort: 'none' }`, otherwise reasoning eats the budget and the reply is empty.
-- **Key:** `OPENAI_API_KEY` (the standard name; the agenix secret `ol-openaikey` on the prod host defines exactly this). The legacy `OPENAI_KEY` is still accepted as a fallback. Resolved by `resolveOpenAIKey` in `ai-config.ts`. Variables must also be declared in `src/env.ts`, or `$app/env/private` will not expose them.
+- **Key:** `OPENAI_API_KEY` (the standard name; the agenix secret `ol-openaikey` on the prod host defines exactly this). Resolved by `resolveOpenAIKey` in `ai-config.ts`. Variables must also be declared in `src/env.ts`, or `$app/env/private` will not expose them.
 
 | Route                 | Notes                                                                                |
 | --------------------- | ------------------------------------------------------------------------------------ |
@@ -246,7 +246,7 @@ bun run build && bun run deploy
 
 Copies `package.json` and `bun.lock` into `build/`, runs `bun install --production --frozen-lockfile --ignore-scripts` there, then rsyncs to `home:/var/www/hsk-trainer`. Preserves the server's `.env`, `local.db` (including SQLite sidecars), and `data/`. Restarts `hsk-trainer.service` via systemd and checks that it is active. Configured in `scripts/deploy.ts`.
 
-**Required env vars for production:** `SMTP_HOST`, and at least `SMTP_FROM`. Optional: `DATA_DIR` (defaults to `./data`), `OPENAI_API_KEY` (legacy name `OPENAI_KEY` also works), `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_SECURE`, `ADMIN_MAIL`, `LOG_LEVEL`. On the prod host the environment comes from the NixOS systemd unit (`EnvironmentFile=/run/agenix/ol-openaikey` and `/run/agenix/smtp-ileies-de`), not from a `.env` file. After changing a secret, restart `hsk-trainer.service`: the environment is read at process start.
+**Required env vars for production:** `SMTP_HOST`, and at least `SMTP_FROM`. Optional: `DATA_DIR` (defaults to `./data`), `OPENAI_API_KEY`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_SECURE`, `ADMIN_MAIL`, `LOG_LEVEL`. On the prod host the environment comes from the NixOS systemd unit (`EnvironmentFile=/run/agenix/ol-openaikey` and `/run/agenix/smtp-ileies-de`), not from a `.env` file. After changing a secret, restart `hsk-trainer.service`: the environment is read at process start.
 
 **Inspect the database:**
 

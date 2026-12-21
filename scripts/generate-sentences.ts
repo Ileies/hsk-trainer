@@ -11,14 +11,14 @@ const MAX_RETRIES = 3;
 const LIMIT_ARG = process.argv.indexOf('--limit');
 const LIMIT_N = LIMIT_ARG !== -1 ? parseInt(process.argv[LIMIT_ARG + 1] ?? '10') : null;
 
-const resolvedKey = resolveOpenAIKey(process.env);
-if (!resolvedKey) {
-	console.error('No OpenAI key found: set OPENAI_API_KEY (legacy name: OPENAI_KEY)');
+const key = resolveOpenAIKey(process.env);
+if (!key) {
+	console.error('OPENAI_API_KEY not set');
 	process.exit(1);
 }
-console.log(`Using ${resolvedKey.source}, model ${AI_MODEL}`);
+console.log(`Using model ${AI_MODEL}`);
 
-const openai = new OpenAI({ apiKey: resolvedKey.key, timeout: 30_000 });
+const openai = new OpenAI({ apiKey: key, timeout: 30_000 });
 const db = drizzle(new Database(getDatabasePath()));
 
 interface WordRow {
