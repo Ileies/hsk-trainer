@@ -4,19 +4,21 @@ import { drizzle } from 'drizzle-orm/bun-sqlite';
 import { vocabulary } from '../src/lib/server/db/schema';
 import { isNull, eq } from 'drizzle-orm';
 import OpenAI from 'openai';
+import { AI_MODEL, resolveOpenAIKey } from '#lib/server/ai-config.js';
 
 const CONCURRENCY = 20;
 const MAX_RETRIES = 3;
 const LIMIT_ARG = process.argv.indexOf('--limit');
 const LIMIT_N = LIMIT_ARG !== -1 ? parseInt(process.argv[LIMIT_ARG + 1] ?? '10') : null;
 
-const key = process.env.OPENAI_KEY;
-if (!key) {
-	console.error('OPENAI_KEY not set');
+const resolvedKey = resolveOpenAIKey(process.env);
+if (!resolvedKey) {
+	console.error('No OpenAI key found: set OPENAI_API_KEY (legacy name: OPENAI_KEY)');
 	process.exit(1);
 }
+console.log(`Using ${resolvedKey.source}, model ${AI_MODEL}`);
 
-const openai = new OpenAI({ apiKey: key, timeout: 30_000 });
+const openai = new OpenAI({ apiKey: resolvedKey.key, timeout: 30_000 });
 const db = drizzle(new Database(getDatabasePath()));
 
 interface WordRow {
@@ -82,9 +84,11 @@ async function generateForWord(
 ): Promise<{ data: Sentence[]; error: null } | { data: null; error: string }> {
 	try {
 		const response = await openai.responses.create({
-			model: 'gpt-5.4-mini',
+			model: AI_MODEL,
 			store: false,
 			service_tier: 'flex',
+			// Without this the model reasons first and can use up most of max_output_tokens.
+			reasoning: { effort: 'none' },
 			input: buildPrompt(word),
 			max_output_tokens: 450
 		});

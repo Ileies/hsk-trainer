@@ -1,10 +1,12 @@
 import { error } from '@sveltejs/kit';
-import OpenAI from 'openai';
-import { OPENAI_KEY } from '$app/env/private';
 import type { RequestHandler } from './$types';
 import { db } from '#lib/server/db/index.js';
 import { explains, explainsCache, explainsUsers } from '#lib/server/db/schema.js';
 import { eq, and } from 'drizzle-orm';
+import { generateText } from '#lib/server/openai.js';
+import { createLogger, elapsedMs } from '#lib/server/logger.js';
+
+const log = createLogger('api.explain');
 
 function levenshtein(a: string, b: string): number {
 	const m = a.length,
@@ -124,19 +126,13 @@ Write in English: in 2-3 sentences, explain the mistake and give a tip to rememb
 Then two example sentences for "${pinyinPlain}", each on its own line: *pinyin with tones* - English translation.`;
 }
 
-async function generate(openai: OpenAI, prompt: string): Promise<string> {
-	const call = (p: string) =>
-		openai.responses.create({
-			model: 'gpt-5.4-mini',
-			store: false,
-			service_tier: 'flex',
-			input: p
-		});
+async function generate(prompt: string): Promise<string> {
+	const call = (p: string) => generateText('explain', { service_tier: 'flex', input: p });
 
-	let text = (await call(prompt)).output_text;
+	let text = await call(prompt);
 	if (isPinyinHeavy(text)) {
-		const retryPrompt = prompt + '\n\nRespond in English.';
-		text = (await call(retryPrompt)).output_text;
+		log.warn('explanation is mostly pinyin, retrying with an explicit English instruction');
+		text = await call(prompt + '\n\nRespond in English.');
 	}
 	return text;
 }
@@ -144,15 +140,14 @@ async function generate(openai: OpenAI, prompt: string): Promise<string> {
 export const POST: RequestHandler = async ({ request, locals }) => {
 	if (!locals.user) error(401, 'Unauthorized');
 	const userId = locals.user.id;
-
-	const key = OPENAI_KEY;
-	if (!key) error(500, 'OPENAI_KEY is not configured');
+	const started = performance.now();
 
 	const { wordId, hanzi, pinyin, pinyinPlain, english, hskLevel, userAnswer } =
 		await request.json();
 
 	const isBlank = !userAnswer;
 	let explanation: string;
+	let source: 'cache-blank' | 'cache-answer' | 'ai';
 
 	if (isBlank && wordId) {
 		const [cached] = await db
@@ -163,12 +158,10 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 
 		if (cached) {
 			explanation = cached.explanation;
+			source = 'cache-blank';
 		} else {
-			const openai = new OpenAI({ apiKey: key });
-			explanation = await generate(
-				openai,
-				buildBlankPrompt(hanzi, pinyin, pinyinPlain, english, hskLevel)
-			);
+			explanation = await generate(buildBlankPrompt(hanzi, pinyin, pinyinPlain, english, hskLevel));
+			source = 'ai';
 			await db.insert(explainsCache).values({ vocabId: wordId, explanation }).onConflictDoNothing();
 		}
 	} else {
@@ -180,21 +173,26 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 				.limit(1);
 			if (cached) {
 				explanation = cached.explanation;
+				source = 'cache-answer';
 			} else {
-				const openai = new OpenAI({ apiKey: key });
 				explanation = await generate(
-					openai,
 					buildWrongPrompt(hanzi, pinyin, pinyinPlain, english, hskLevel, userAnswer)
 				);
+				source = 'ai';
 			}
 		} else {
-			const openai = new OpenAI({ apiKey: key });
-			explanation = await generate(
-				openai,
-				buildBlankPrompt(hanzi, pinyin, pinyinPlain, english, hskLevel)
-			);
+			explanation = await generate(buildBlankPrompt(hanzi, pinyin, pinyinPlain, english, hskLevel));
+			source = 'ai';
 		}
 	}
+
+	log.info('explanation ready', {
+		wordId,
+		blank: isBlank,
+		source,
+		chars: explanation.length,
+		ms: elapsedMs(started)
+	});
 
 	if (wordId) {
 		const normalizedAnswer = userAnswer || '';

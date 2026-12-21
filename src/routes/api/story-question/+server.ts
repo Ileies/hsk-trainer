@@ -1,16 +1,15 @@
 import type { RequestHandler } from './$types';
 import { error } from '@sveltejs/kit';
-import OpenAI from 'openai';
-import { OPENAI_KEY } from '$app/env/private';
 import { db } from '#lib/server/db/index.js';
 import { stories, wordMap, vocabulary } from '#lib/server/db/schema.js';
 import { eq, inArray } from 'drizzle-orm';
+import { generateText } from '#lib/server/openai.js';
+import { createLogger } from '#lib/server/logger.js';
+
+const log = createLogger('api.story-question');
 
 export const POST: RequestHandler = async ({ request, locals }) => {
 	if (!locals.user) error(401, 'Unauthorized');
-
-	const key = OPENAI_KEY;
-	if (!key) error(500, 'OPENAI_KEY is not configured');
 
 	const body = await request.json();
 	const storyId: number = body.storyId;
@@ -85,12 +84,13 @@ Student question: ${question}
 
 Answer in 2-4 sentences. Assume the student knows HSK 1-${story.hskLevel} vocabulary. Focus on the "why" - usage, grammar, nuance - not just dictionary definitions. Use pinyin with tone marks when referencing Chinese words.`;
 
-	const openai = new OpenAI({ apiKey: key });
-	const response = await openai.responses.create({
-		model: 'gpt-4.1-mini',
-		store: false,
-		input: prompt
+	log.info('story question', {
+		storyId,
+		words: selectedWordMapIds.length,
+		has_text_selection: Boolean(selectedText.trim())
 	});
 
-	return Response.json({ answer: response.output_text });
+	const answer = await generateText('story-question', { input: prompt });
+
+	return Response.json({ answer });
 };
