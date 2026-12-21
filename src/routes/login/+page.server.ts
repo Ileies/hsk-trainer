@@ -11,6 +11,9 @@ import {
 	SESSION_DURATION_MS
 } from '#lib/server/auth.js';
 import { sendMagicLink } from '#lib/server/email.js';
+import { createLogger } from '#lib/server/logger.js';
+
+const log = createLogger('auth');
 
 export const load: PageServerLoad = async ({ locals }) => {
 	if (locals.user) redirect(303, '/');
@@ -22,12 +25,14 @@ export const actions: Actions = {
 		const email = ((data.get('email') as string) ?? '').trim().toLowerCase();
 
 		if (!email || !email.includes('@')) {
+			log.warn('login rejected: invalid email address');
 			return fail(400, { error: 'Please enter a valid email address.', email });
 		}
 
 		let [user] = await db.select().from(users).where(eq(users.email, email));
 		if (!user) {
 			[user] = await db.insert(users).values({ email }).returning();
+			log.info('new user created', { userId: user.id });
 		}
 
 		const token = generateToken();
@@ -37,11 +42,13 @@ export const actions: Actions = {
 
 		try {
 			await sendMagicLink(email, token, pin, url.origin);
-		} catch (e) {
-			console.error('Failed to send magic link email:', e);
+		} catch {
+			// sendMagicLink already logged the SMTP details
+			log.error('login email could not be sent', { userId: user.id });
 			return fail(500, { error: 'Failed to send email. Please check SMTP configuration.', email });
 		}
 
+		log.info('login email sent', { userId: user.id });
 		return { sent: true, email };
 	},
 
@@ -51,6 +58,7 @@ export const actions: Actions = {
 		const pin = ((data.get('pin') as string) ?? '').replace(/\s/g, '');
 
 		if (!pin || !/^\d{6}$/.test(pin)) {
+			log.warn('PIN login rejected: malformed PIN');
 			return fail(400, {
 				sent: true,
 				email,
@@ -73,6 +81,7 @@ export const actions: Actions = {
 			.limit(1);
 
 		if (!row) {
+			log.warn('PIN login rejected: wrong, used or expired PIN');
 			return fail(400, {
 				sent: true,
 				email,
@@ -94,6 +103,7 @@ export const actions: Actions = {
 			maxAge: SESSION_DURATION_MS / 1000
 		});
 
+		log.info('login successful', { userId: row.userId, method: 'pin' });
 		redirect(303, '/');
 	}
 };

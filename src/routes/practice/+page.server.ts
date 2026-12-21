@@ -9,6 +9,9 @@ import {
 	parsePositiveIds,
 	serializePracticeWord
 } from '#lib/server/practice.js';
+import { createLogger } from '#lib/server/logger.js';
+
+const log = createLogger('practice');
 
 export const load: PageServerLoad = async ({ url, locals }) => {
 	const userId = locals.user!.id;
@@ -27,10 +30,16 @@ export const actions: Actions = {
 		const wordId = parseInt(formData.get('wordId') as string);
 		const userAnswer = ((formData.get('answer') as string) ?? '').trim().toLowerCase();
 
-		if (!wordId || isNaN(wordId)) return fail(400, { error: 'Invalid word ID' });
+		if (!wordId || isNaN(wordId)) {
+			log.warn('answer rejected: invalid word id', { raw: String(formData.get('wordId')) });
+			return fail(400, { error: 'Invalid word ID' });
+		}
 
 		const [word] = await db.select().from(vocabulary).where(eq(vocabulary.id, wordId));
-		if (!word) return fail(404, { error: 'Word not found' });
+		if (!word) {
+			log.warn('answer rejected: word not found', { wordId });
+			return fail(404, { error: 'Word not found' });
+		}
 
 		const normalize = (s: string) => s.replace(/v/g, 'u').replace(/\s+/g, ' ').trim();
 		const strip = (s: string) => s.replace(/\s/g, '');
@@ -61,6 +70,10 @@ export const actions: Actions = {
 			.select()
 			.from(userWordState)
 			.where(and(eq(userWordState.userId, userId), eq(userWordState.vocabId, wordId)));
+
+		log.info('answer checked', { wordId, correct, mistakes: state?.mistakeCount ?? 0 });
+		// The typed text itself only at debug level
+		log.debug('answer text', { wordId, typed: userAnswer, expected: word.pinyinPlain });
 
 		const wordWithState = {
 			...word,
