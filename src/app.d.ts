@@ -5,6 +5,8 @@ declare global {
 		// interface Error {}
 		interface Locals {
 			user: { id: number; email: string } | null;
+			/** Short id of the current request, also sent as the `x-request-id` response header. */
+			requestId: string;
 		}
 		// interface PageData {}
 		// interface PageState {}
