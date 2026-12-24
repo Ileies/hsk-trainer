@@ -19,6 +19,13 @@ A self-hosted flashcard web app for learning Chinese vocabulary from the officia
 - Skip a card without marking it as learned
 - Star any word for later review
 
+**Stories**
+
+- 30 graded stories for HSK 1-6, from three-minute jokes to a mystery in six chapters
+- New words show their meaning until you know them; read in pinyin, characters or both
+- Tap a word for details, listen to a sentence or the whole chapter, translate or ask the AI
+- Questions about the plot and a word review after each chapter; correct answers count as learned
+
 **AI assistance** (requires OpenAI key)
 
 - Smart answer grading: borderline answers are sent to GPT for a second opinion
@@ -133,6 +140,7 @@ src/
         index.ts            # Drizzle client
         schema.ts           # All DB tables (see Database schema below)
       practice.ts           # Practice query logic (word selection, progress counts)
+      stories/              # Story files, parser and loader (see the README there)
   routes/
     +page                   # Dashboard
     login/                  # Passwordless login (email -> magic link or PIN)
@@ -145,6 +153,7 @@ src/
     starred/                # Starred words
     map/                    # Interactive word map
     explains/               # Saved AI explanations
+    stories/                # Story list and reader
     settings/               # Progress reset
     api/
       check-answer/         # AI typo vs. genuine mistake grading
@@ -154,6 +163,7 @@ src/
       search/               # Search endpoint (used by the word map)
       star/                 # Toggle star on a word
 scripts/
+  check-stories.ts          # Validates the story files against the vocabulary
   generate-sentences.ts     # AI-generates example sentences and writes them to the DB
   deploy.ts                 # Rsync deploy to production with systemd restart
 ```

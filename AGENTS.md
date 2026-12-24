@@ -63,6 +63,16 @@ All tables are defined in `src/lib/server/db/schema.ts`.
 | `starred` | boolean | user bookmark |
 | `mistake_count` | integer | incremented on wrong answers |
 | `seen_at` | timestamp nullable | first time the card was shown; null means the word is new |
+| `hanzi_learned` | boolean | can read the characters; set in the story reader |
+| `hanzi_learned_at` | timestamp nullable | |
+
+**`user_story_progress`** - finished story chapters (the stories themselves are files, see Stories)
+| Column | Type | Notes |
+|---|---|---|
+| `user_id` | integer | composite PK with `story_id` and `chapter` |
+| `story_id` | text | file name in `src/lib/server/stories/content` without `.json` |
+| `chapter` | integer | 0-based |
+| `completed_at` | timestamp | |
 
 **`explains`** - saved AI explanations for wrong answers (shared across users, de-duped by vocab+answer)
 | Column | Type | Notes |
@@ -118,6 +128,8 @@ New users are automatically created on first login - there is no separate regist
 | `/starred`               | Starred words                                                                              |
 | `/map`                   | Force-directed word graph (canvas)                                                         |
 | `/explains`              | History of saved AI explanations                                                           |
+| `/stories`               | Story list with recommendation, level and length filters                                   |
+| `/stories/[id]`          | Story reader (`?chapter=N`, 1-based)                                                       |
 | `/settings`              | Progress reset (danger zone)                                                               |
 | `GET /api/search`        | Typeahead search used by navbar and word map (`?q=&limit=`)                                |
 | `POST /api/check-answer` | AI typo check - returns `{valid: 0                                                         | 1, reason}` |
@@ -172,6 +184,17 @@ On auth pages (`/login`, `/auth/*`) the layout skips the vocabulary query and re
 
 `src/lib/mapGraph.ts` - pure graph logic: `buildGraph(words)` returns edges + adjacency map; `bfsDistances(adjacency, startId, maxDepth)` returns a `Map<id, depth>`.
 
+## Stories
+
+Graded reader. The content is version-controlled JSON in `src/lib/server/stories/content/`, never in the database. Read `src/lib/server/stories/README.md` before writing or changing a story, and run `bun scripts/check-stories.ts` afterwards.
+
+- `src/lib/server/stories/markup.ts` parses the Chinese text into words linked to `vocabulary`; `index.ts` loads the files and adds per-user state
+- `src/lib/stories.ts` - types and pure helpers shared with the client. `masteryOf` decides how a word appears: `new` (pinyin plus meaning), `pinyin` (pinyin only), `hanzi` (characters)
+- `src/lib/reader.svelte.ts` - display settings (script, meanings, speed) in localStorage; `src/lib/speech.svelte.ts` - browser text-to-speech, hidden when no Chinese voice is installed
+- `src/routes/stories/[id]/Chapter.svelte` - the reader; after the text come questions about the plot and a review of the chapter's words
+- Story review answers use `recordAnswer` from `practice.ts`, the same function as the practice page
+- APIs: `story-word-learned`, `story-hanzi`, `story-review`, `story-progress`, `story-question` (AI)
+
 ## AI integration
 
 Every AI call goes through `generateText(op, params)` in `src/lib/server/openai.ts`. It wraps `openai.responses.create` (not `chat.completions`) with `store: false`. Never build `new OpenAI(...)` in a route: the wrapper resolves the key, fixes the model, and logs and maps every failure.
@@ -184,7 +207,7 @@ Every AI call goes through `generateText(op, params)` in `src/lib/server/openai.
 | `/api/check-answer`   | Ultra-fast; `max_output_tokens: 32`; replies `"0"` for typos, short reason otherwise |
 | `/api/explain`        | 2-3 sentence explanation in Markdown; stored to `explains` table                     |
 | `/api/repair`         | Returns `{english: "..."}` JSON; updates `vocabulary.english` in DB                  |
-| `/api/story-question` | Answers a question about a selection in a story                                      |
+| `/api/story-question` | Answers a question about a sentence or word in a story                               |
 
 Failures become real HTTP errors (and are logged): `503` no key configured, `429` provider rate limit, `504` timeout, `502` anything else (provider error, empty reply, invalid JSON from the model). `check-answer` only needs the key when it actually has to ask the AI, so heuristic typo acceptance works without one. The UI logs the server's message and request id to the browser console and degrades gracefully.
 
@@ -203,6 +226,8 @@ All server logging goes through `src/lib/server/logger.ts`: `const log = createL
 **`scripts/generate-sentences.ts`** - AI-generates example sentences for vocabulary words that have none. Uses OpenAI (`AI_MODEL`, key from `OPENAI_API_KEY`) with concurrency 20, writes results back to `vocabulary.example_sentences`. Run with `bun scripts/generate-sentences.ts [--limit N]`.
 
 **`scripts/deploy.ts`** - installs production dependencies in `build/`, rsyncs to `home:/var/www/hsk-trainer`, and restarts `hsk-trainer.service` via systemd. Preserves the server's `.env`, `local.db` (including SQLite sidecars), and `data/`. Run via `bun run deploy`.
+
+**`scripts/check-stories.ts`** - validates all stories against the local vocabulary (read-only), exits 1 on problems. Run with `bun scripts/check-stories.ts [story-id] [--glosses]`.
 
 **Migration scripts** (one-time, keep for reference):
 

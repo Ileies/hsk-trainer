@@ -1,5 +1,9 @@
 # Stories Feature - Implementation Plan
 
+> **Superseded.** This is the original plan, kept for reference. Stories are now JSON files, always
+> shown in Chinese (pinyin or characters) with meanings under the new words, and no longer mixed into
+> English sentences. See `src/lib/server/stories/README.md`.
+
 ## What is Stories
 
 A graded reader mode where stories are written in Chinese and progressively
