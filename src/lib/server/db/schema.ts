@@ -114,44 +114,20 @@ export const userWordState = sqliteTable(
 	})
 );
 
-export const stories = sqliteTable('stories', {
-	id: integer('id').primaryKey({ autoIncrement: true }),
-	title: text('title').notNull(),
-	titleEnglish: text('title_english').notNull(),
-	hskLevel: integer('hsk_level').notNull(),
-	description: text('description'),
-	createdAt: integer('created_at', { mode: 'timestamp' })
-		.notNull()
-		.$defaultFn(() => new Date())
-});
-
-export const storySentences = sqliteTable(
-	'story_sentences',
+// Story content lives in src/lib/server/stories/content, only the reading progress is stored here.
+export const userStoryProgress = sqliteTable(
+	'user_story_progress',
 	{
-		id: integer('id').primaryKey({ autoIncrement: true }),
-		storyId: integer('story_id').notNull(),
-		position: integer('position').notNull(),
-		chinese: text('chinese').notNull(),
-		english: text('english').notNull()
+		userId: integer('user_id').notNull(),
+		/** File name of the story without .json */
+		storyId: text('story_id').notNull(),
+		/** 0-based index of a finished chapter */
+		chapter: integer('chapter').notNull(),
+		completedAt: integer('completed_at', { mode: 'timestamp' })
+			.notNull()
+			.$defaultFn(() => new Date())
 	},
 	(t) => ({
-		storyIdx: index('ss_story_idx').on(t.storyId)
-	})
-);
-
-export const wordMap = sqliteTable('word_map', {
-	id: integer('id').primaryKey({ autoIncrement: true }),
-	en: text('en').notNull().unique(),
-	zh: text('zh').notNull()
-});
-
-export const sentenceWords = sqliteTable(
-	'sentence_words',
-	{
-		sentenceId: integer('sentence_id').notNull(),
-		wordMapId: integer('word_map_id').notNull()
-	},
-	(t) => ({
-		pk: primaryKey({ columns: [t.sentenceId, t.wordMapId] })
+		pk: primaryKey({ columns: [t.userId, t.storyId, t.chapter] })
 	})
 );

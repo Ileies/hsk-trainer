@@ -1,22 +1,43 @@
 import type { PageServerLoad } from './$types';
-import { db } from '#lib/server/db/index.js';
-import { stories, storySentences } from '#lib/server/db/schema.js';
-import { eq, sql } from 'drizzle-orm';
+import { getFinishedChapters, getWordStates, listStories } from '#lib/server/stories/index.js';
+import { masteryOf } from '#lib/stories.js';
 
-export const load: PageServerLoad = async () => {
-	const rows = await db
-		.select({
-			id: stories.id,
-			title: stories.title,
-			titleEnglish: stories.titleEnglish,
-			hskLevel: stories.hskLevel,
-			description: stories.description,
-			sentenceCount: sql<number>`count(${storySentences.id})`
-		})
-		.from(stories)
-		.leftJoin(storySentences, eq(storySentences.storyId, stories.id))
-		.groupBy(stories.id)
-		.orderBy(stories.hskLevel);
+/** Below this share of known words, reading turns into looking things up. */
+const COMFORTABLE = 0.85;
 
-	return { stories: rows };
+export const load: PageServerLoad = async ({ locals }) => {
+	const userId = locals.user!.id;
+	const [summaries, states, finished] = await Promise.all([
+		listStories(),
+		getWordStates(userId),
+		getFinishedChapters(userId)
+	]);
+
+	const stories = summaries.map(({ words, ...story }) => {
+		const total = words.reduce((n, w) => n + w.count, 0);
+		const known = words
+			.filter((w) => masteryOf(w.vocabIds, states) !== 'new')
+			.reduce((n, w) => n + w.count, 0);
+		const chaptersDone = (finished.get(story.id) ?? []).filter(
+			(chapter) => chapter < story.chapterCount
+		).length;
+		return {
+			...story,
+			known: total > 0 ? known / total : 0,
+			newWords: words.filter((w) => masteryOf(w.vocabIds, states) === 'new').length,
+			chaptersDone,
+			done: chaptersDone === story.chapterCount
+		};
+	});
+
+	// Next up: a started story, else the one that teaches most while still being comfortable to read,
+	// else the easiest one.
+	const open = stories.filter((s) => !s.done);
+	const byKnown = open.toSorted((a, b) => a.known - b.known);
+	const recommended =
+		open.find((s) => s.chaptersDone > 0) ??
+		byKnown.find((s) => s.known >= COMFORTABLE) ??
+		byKnown.at(-1);
+
+	return { stories, recommendedId: recommended?.id ?? null };
 };

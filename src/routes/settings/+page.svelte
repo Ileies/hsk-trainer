@@ -30,7 +30,8 @@
 			<div class="bg-base-200 rounded-box p-4">
 				<p class="font-semibold mb-1">Reset all progress</p>
 				<p class="text-sm text-base-content/60 mb-4">
-					Marks every word across all HSK levels as unlearned. This cannot be undone.
+					Marks every word across all HSK levels as unlearned and every story as unread. This cannot
+					be undone.
 				</p>
 				<label for="reset-confirm" class="text-sm text-base-content/70 mb-1 block">
 					Type <span class="font-mono font-bold text-error">{CONFIRM_WORD}</span> to confirm
