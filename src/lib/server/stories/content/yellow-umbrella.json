@@ -1,0 +1,221 @@
+{
+	"title": {
+		"zh": "一 把{[umbrella]} 黄 伞",
+		"en": "A Yellow Umbrella"
+	},
+	"hskLevel": 3,
+	"description": "A young woman gives her umbrella to a stranger. She does not want it back, she only asks him for one thing.",
+	"words": {
+		"小云": {
+			"pinyin": "Xiǎoyún",
+			"en": "Xiaoyun"
+		}
+	},
+	"chapters": [
+		{
+			"paragraphs": [
+				[
+					{
+						"zh": "小云 在 北京 的 一 个 咖啡 店 工作。",
+						"en": "Xiaoyun worked in a coffee shop in Beijing."
+					},
+					{
+						"zh": "一 个 夏天{summer} 的 下午，雨 下 得 非常 大。",
+						"en": "One summer afternoon, it was raining very hard."
+					},
+					{
+						"zh": "一 个 老+人 站 在 店 门口，没+有 带 伞。",
+						"en": "An old man stood at the door of the shop without an umbrella."
+					},
+					{
+						"zh": "他 一直 在{is ...ing} 看 手表，好像{seem} 很 着急。",
+						"en": "He kept looking at his watch and seemed to be in a hurry."
+					},
+					{
+						"zh": "“爷爷，您 要 去 哪儿？” 小云 问。",
+						"en": "\"Where do you need to go, sir?\" asked Xiaoyun."
+					},
+					{
+						"zh": "“医院。我 妻子 今天 出院{leave the hospital}，我 答应{promise} 两 点 去 接 她。”",
+						"en": "\"To the hospital. My wife is being discharged today, and I promised to pick her up at two.\""
+					},
+					{
+						"zh": "小云 把 自己 的 黄 伞 拿+出来{take out}：“给 您。”",
+						"en": "Xiaoyun fetched her own yellow umbrella. \"Here you are.\""
+					},
+					{
+						"zh": "“那 你 怎么 办？我 什么 时候 还[huán] 给 你？”",
+						"en": "\"But what about you? When shall I return it?\""
+					},
+					{
+						"zh": "“不+用 还[huán]。如果 您 遇到 需要 它 的 人，就 把 它 给 那个 人 吧。”",
+						"en": "\"You don't have to. If you meet someone who needs it, just give it to them.\""
+					}
+				],
+				[
+					{
+						"zh": "老+人 接 到 妻子 的 时候，雨 已经 小 了。",
+						"en": "By the time the old man had picked up his wife, the rain had eased."
+					},
+					{
+						"zh": "医院 门口，一 个 年轻 的 妈妈 抱 着 孩子，孩子 在{is ...ing} 发烧。",
+						"en": "At the hospital entrance stood a young mother with a child in her arms. The child had a fever."
+					},
+					{
+						"zh": "她 用 自己 的 衣服 给 孩子 挡{shield from} 雨。",
+						"en": "She was shielding the child from the rain with her own clothes."
+					},
+					{
+						"zh": "“用 这 把{[umbrella]} 伞 吧。” 老+人 说。",
+						"en": "\"Take this umbrella,\" said the old man."
+					},
+					{
+						"zh": "“谢谢！我 怎么 还[huán] 给 您？”",
+						"en": "\"Thank you! How can I give it back to you?\""
+					},
+					{
+						"zh": "“不+用 还[huán]。” 老+人 看 了 看 妻子，笑 着 说，“如果 遇到 需要 它 的 人，就 给 他。”",
+						"en": "\"No need,\" said the old man, smiling at his wife. \"If you meet someone who needs it, give it to them.\""
+					}
+				],
+				[
+					{
+						"zh": "秋天{autumn} 到 了，孩子 的 病 早就 好 了。",
+						"en": "Autumn came, and the child had long since recovered."
+					},
+					{
+						"zh": "有+一+天 晚上，年轻 的 妈妈 坐 出租车 回+家。",
+						"en": "One evening the young mother was going home by taxi."
+					},
+					{
+						"zh": "下车 的 时候，雨 还 在{is ...ing} 下。",
+						"en": "When she got out, it was still raining."
+					},
+					{
+						"zh": "她 看见 司机 的 衣服 都 湿{wet} 了。",
+						"en": "She saw that the driver's clothes were all wet."
+					},
+					{
+						"zh": "“我 刚才 帮 客人 搬 行李箱，” 司机 说，“每 次 下雨 都 是 这样。”",
+						"en": "\"I was just helping a passenger with a suitcase,\" said the driver. \"It's like this every time it rains.\""
+					},
+					{
+						"zh": "年轻 的 妈妈 把 黄 伞 留{leave} 在 了 车 上。",
+						"en": "The young mother left the yellow umbrella in the car."
+					}
+				],
+				[
+					{
+						"zh": "冬天{winter}，司机 送{take} 一 个 学生 去 火车站。",
+						"en": "In winter, the driver took a student to the train station."
+					},
+					{
+						"zh": "学生 要 去 上海，那里 正在 下雨。",
+						"en": "The student was going to Shanghai, where it was raining."
+					},
+					{
+						"zh": "“带 着 吧，” 司机 说，“这 把{[umbrella]} 伞 喜欢 旅游。”",
+						"en": "\"Take it with you,\" said the driver. \"This umbrella likes to travel.\""
+					}
+				],
+				[
+					{
+						"zh": "过 了 一 年，小云 离开 了 北京。",
+						"en": "A year went by, and Xiaoyun left Beijing."
+					},
+					{
+						"zh": "她 想 去 上海 找 一 个 新 的 工作。",
+						"en": "She wanted to find a new job in Shanghai."
+					},
+					{
+						"zh": "但是 上海 那么 大，她 谁 都 不 认识。",
+						"en": "But Shanghai was so big, and she did not know a soul."
+					},
+					{
+						"zh": "今天 她 去 了 三 个 公司，三 个 公司 都 说：“对不起。”",
+						"en": "Today she had been to three companies, and all three had said, \"Sorry.\""
+					},
+					{
+						"zh": "她 走+出 地铁 站{station}，外面 下{fall} 着 大雨{heavy rain}。",
+						"en": "She came out of the subway station, and it was pouring."
+					},
+					{
+						"zh": "小云 没+有 带 伞。她 站 在 那里，突然 很 想{miss} 家。",
+						"en": "Xiaoyun had no umbrella. She stood there and suddenly felt very homesick."
+					}
+				],
+				[
+					{
+						"zh": "“姐姐，” 一 个 小 男孩 跑+过来{run over}，“这 把{[umbrella]} 伞 给 你。”",
+						"en": "\"Miss,\" said a little boy who came running up, \"this umbrella is for you.\""
+					},
+					{
+						"zh": "那 是 一 把{[umbrella]} 黄色 的 旧 伞。",
+						"en": "It was an old yellow umbrella."
+					},
+					{
+						"zh": "“谢谢 你！我 怎么 还[huán] 给 你 呢{[question]}？”",
+						"en": "\"Thank you! How can I give it back to you?\""
+					},
+					{
+						"zh": "“不+用 还[huán]！” 男孩 说，“如果 遇到 需要 它 的 人……”",
+						"en": "\"You don't have to!\" said the boy. \"If you meet someone who needs it...\""
+					},
+					{
+						"zh": "“…… 就 把 它 给 那个 人。” 小云 慢慢 地 说。",
+						"en": "\"...just give it to them,\" said Xiaoyun slowly."
+					},
+					{
+						"zh": "“你 怎么 知道？” 男孩 奇怪 地 问。",
+						"en": "\"How do you know?\" asked the boy in surprise."
+					},
+					{
+						"zh": "小云 看 了 看 伞 的 里面。",
+						"en": "Xiaoyun looked at the inside of the umbrella."
+					},
+					{
+						"zh": "那里 有 一 个 很 小 的 字，是 她 自己 写 的：“云”。",
+						"en": "There was one tiny character there, written in her own hand: \"Yun\"."
+					},
+					{
+						"zh": "她 哭 了，又 笑 了。",
+						"en": "She cried, and then she laughed."
+					},
+					{
+						"zh": "雨 还 在{is ...ing} 下{fall}，但是 上海 突然 不 那么 大 了。",
+						"en": "It was still raining, but suddenly Shanghai did not seem so big anymore."
+					}
+				]
+			],
+			"questions": [
+				{
+					"question": "What does Xiaoyun ask the old man to do?",
+					"options": [
+						"Bring the umbrella back at two",
+						"Pass the umbrella on to someone who needs it",
+						"Buy her a coffee"
+					],
+					"answer": 1
+				},
+				{
+					"question": "How does the umbrella get to Shanghai?",
+					"options": [
+						"A student takes it on the train",
+						"Xiaoyun packs it",
+						"The taxi driver moves there"
+					],
+					"answer": 0
+				},
+				{
+					"question": "How does Xiaoyun recognize the umbrella?",
+					"options": [
+						"By the character she once wrote inside",
+						"By a hole in it",
+						"The boy tells her its story"
+					],
+					"answer": 0
+				}
+			]
+		}
+	]
+}

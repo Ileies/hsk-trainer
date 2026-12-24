@@ -1,0 +1,219 @@
+{
+	"title": {
+		"zh": "奶奶 的 短信{text message}",
+		"en": "Grandma's Messages"
+	},
+	"hskLevel": 3,
+	"description": "Xiaojun sets up a phone for his grandmother. By mistake, her messages do not go to the family, but to all his colleagues.",
+	"words": {
+		"小军": {
+			"pinyin": "Xiǎojūn",
+			"en": "Xiaojun"
+		},
+		"群": {
+			"pinyin": "qún",
+			"en": "group (chat)"
+		}
+	},
+	"chapters": [
+		{
+			"paragraphs": [
+				[
+					{
+						"zh": "小军 给 奶奶 买 了 一 个 新 手机。",
+						"en": "Xiaojun bought his grandmother a new phone."
+					},
+					{
+						"zh": "“奶奶，有 了 它，您 就 可以 经常 跟 我们 说话 了。”",
+						"en": "\"Grandma, with this you can talk to us all the time.\""
+					},
+					{
+						"zh": "“这么 小 的 字，我 怎么 看 得 清楚？”",
+						"en": "\"How am I supposed to read such tiny letters?\""
+					},
+					{
+						"zh": "“没关系，您 说话 就 行{be fine}，手机 会 帮 您 写。”",
+						"en": "\"Don't worry, just talk, and the phone will write it for you.\""
+					},
+					{
+						"zh": "小军 教 了 她 一 个 下午，终于 教+会 了。",
+						"en": "Xiaojun taught her a whole afternoon, and finally she got it."
+					}
+				],
+				[
+					{
+						"zh": "星期+一 早上 七 点，奶奶 发 了 第一 条 短信{text message}：“起床 了 吗？别 忘+了 吃 早饭{breakfast}！”",
+						"en": "On Monday at seven in the morning, Grandma sent her first message: \"Are you up? Don't forget to eat breakfast!\""
+					},
+					{
+						"zh": "没+有{no} 人 回答。",
+						"en": "Nobody answered."
+					},
+					{
+						"zh": "奶奶 又 写：“今天 刮风，出 门 要 戴{wear} 帽子。”",
+						"en": "Grandma wrote again, \"It's windy today, wear a hat when you go out.\""
+					},
+					{
+						"zh": "还是 没+有{no} 人 回答。",
+						"en": "Still nobody answered."
+					},
+					{
+						"zh": "“现在 的 年轻 人，都 太 忙 了。” 奶奶 想。",
+						"en": "\"Young people these days are too busy,\" thought Grandma."
+					}
+				],
+				[
+					{
+						"zh": "八 点 半，小军 刚 到 办公室，就 发现 同事+们 都 在{is ...ing} 看 着 他 笑。",
+						"en": "At half past eight Xiaojun had just reached the office when he noticed all his colleagues looking at him and smiling."
+					},
+					{
+						"zh": "“小军，谢谢 你，我 吃 早饭{breakfast} 了。” 一 个 同事 说。",
+						"en": "\"Thank you, Xiaojun, I did eat breakfast,\" said one colleague."
+					},
+					{
+						"zh": "“我 戴{wear} 帽子 了！” 另{another} 一 个 说。",
+						"en": "\"I'm wearing a hat!\" said another."
+					},
+					{
+						"zh": "小军 不 明白。他 拿+出 手机 一 看，差+点儿{almost} 哭 了。",
+						"en": "Xiaojun did not understand. He took out his phone, looked, and almost cried."
+					},
+					{
+						"zh": "奶奶 用 的 是 他 的 名字，她 的 短信{text message} 都 发 到 了 公司 的 群 里！",
+						"en": "Grandma was using his name, and all her messages went to the company group!"
+					}
+				],
+				[
+					{
+						"zh": "他 刚 想 打电话 给 奶奶，手机 又 响 了。",
+						"en": "He was just about to call Grandma when the phone buzzed again."
+					},
+					{
+						"zh": "“天气 越 来 越 冷，那 条 旧 裤子 别 穿 了，对{for} 腿 不 好。”",
+						"en": "\"It's getting colder and colder. Stop wearing those old pants, they're bad for your legs.\""
+					},
+					{
+						"zh": "办公室 里 的 人 都 笑 了。",
+						"en": "Everybody in the office laughed."
+					},
+					{
+						"zh": "这+时候，经理 走+进+来 了。大家 马上 安静 了。",
+						"en": "Just then the manager walked in. Everyone fell silent at once."
+					},
+					{
+						"zh": "经理 看 着 自己 的 裤子，慢慢 地 说：“小军，你 怎么 知道 我 的 腿 疼？”",
+						"en": "The manager looked at his own pants and said slowly, \"Xiaojun, how did you know my legs hurt?\""
+					}
+				],
+				[
+					{
+						"zh": "小军 只好{have to} 把 奶奶 的 事情 告诉 了 大家。",
+						"en": "Xiaojun had no choice but to tell everyone about his grandmother."
+					},
+					{
+						"zh": "“对不起，我 今天 晚上 就 去 解决 这个{this} 问题。”",
+						"en": "\"I'm sorry. I'll fix the problem tonight.\""
+					},
+					{
+						"zh": "没+有{no} 人 说话。过 了 一会儿，坐 在 窗 边 的 同事 说：“别 解决。”",
+						"en": "Nobody spoke. After a while the colleague by the window said, \"Don't.\""
+					},
+					{
+						"zh": "“什么？”",
+						"en": "\"What?\""
+					},
+					{
+						"zh": "“我 奶奶 去年 离开 了 我们。” 她 说，“很 久 没+有{no} 人 问 我 吃 没 吃 早饭{breakfast} 了。”",
+						"en": "\"My grandma passed away last year,\" she said. \"It's been a long time since anybody asked me if I've had breakfast.\""
+					},
+					{
+						"zh": "经理 也 说：“让 她 写 吧。”",
+						"en": "\"Let her write,\" said the manager, too."
+					}
+				],
+				[
+					{
+						"zh": "后来{later}，奶奶 每+天 都 发 短信{text message}。",
+						"en": "From then on, Grandma sent messages every day."
+					},
+					{
+						"zh": "“下雨 了，带 伞。”",
+						"en": "\"It's raining. Take an umbrella.\""
+					},
+					{
+						"zh": "“别 总是 看 电脑，看看 外面 的 树。”",
+						"en": "\"Don't stare at the computer all the time, look at the trees outside.\""
+					},
+					{
+						"zh": "“啤酒 要 少 喝，水果 要 多 吃。”",
+						"en": "\"Drink less beer, eat more fruit.\""
+					},
+					{
+						"zh": "同事+们 开始 回答 她 了：“好 的，奶奶！”",
+						"en": "His colleagues began to answer: \"Yes, Grandma!\""
+					}
+				],
+				[
+					{
+						"zh": "有+一+天，奶奶 没+有{did not} 发 短信{text message}。",
+						"en": "One day, there was no message from Grandma."
+					},
+					{
+						"zh": "九 点 了，十 点 了，大家 都 看 着 手机。",
+						"en": "Nine o'clock came, ten o'clock came, and everybody was looking at their phones."
+					},
+					{
+						"zh": "“奶奶 怎么 了？” 经理 问，“她 身体 好 吗？”",
+						"en": "\"What's wrong with Grandma?\" asked the manager. \"Is she well?\""
+					},
+					{
+						"zh": "小军 着急 地 给 奶奶 打电话。",
+						"en": "Worried, Xiaojun called his grandmother."
+					},
+					{
+						"zh": "“我 很 好 啊！” 奶奶 说，“我 在 厨房 里。你 不 是 有 二+十{20} 个 同事 吗？”",
+						"en": "\"I'm fine!\" said Grandma. \"I'm in the kitchen. Don't you have twenty colleagues?\""
+					},
+					{
+						"zh": "“是 啊，怎么 了？”",
+						"en": "\"Yes, why?\""
+					},
+					{
+						"zh": "“我 在{is ...ing} 给 他们 做 饺子{dumplings}。中午 你 来 拿！”",
+						"en": "\"I'm making dumplings for them. Come and get them at noon!\""
+					}
+				]
+			],
+			"questions": [
+				{
+					"question": "What went wrong with the phone?",
+					"options": [
+						"The phone could not write",
+						"Grandma called strangers",
+						"Grandma's messages went to Xiaojun's company"
+					],
+					"answer": 2
+				},
+				{
+					"question": "Why does the colleague at the window not want it fixed?",
+					"options": [
+						"The messages remind her of her own grandmother",
+						"She finds Xiaojun funny",
+						"She has no breakfast at home"
+					],
+					"answer": 0
+				},
+				{
+					"question": "Why is there no message one morning?",
+					"options": [
+						"Grandma is busy making dumplings",
+						"Grandma is ill",
+						"The manager forbade it"
+					],
+					"answer": 0
+				}
+			]
+		}
+	]
+}

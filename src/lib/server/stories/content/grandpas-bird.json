@@ -1,0 +1,199 @@
+{
+	"title": {
+		"zh": "爷爷 的 鸟 会 说话",
+		"en": "Grandpa's Talking Bird"
+	},
+	"hskLevel": 3,
+	"description": "Grandma and Grandpa have not spoken for a week. The bird, however, repeats everything it hears.",
+	"words": {
+		"小兰": {
+			"pinyin": "Xiǎolán",
+			"en": "Xiaolan"
+		}
+	},
+	"chapters": [
+		{
+			"paragraphs": [
+				[
+					{
+						"zh": "我 爷爷 有 一 只[zhī] 绿色 的 鸟，它 会 说话。",
+						"en": "My grandpa has a green bird, and it can talk."
+					},
+					{
+						"zh": "爷爷 教 了 它 一 年，它 只 学+会{learn} 了 一 句 话：“吃 了 吗？”",
+						"en": "Grandpa taught it for a year, and it learned only one sentence: \"Have you eaten?\""
+					},
+					{
+						"zh": "早上，它 说：“吃 了 吗？”",
+						"en": "In the morning it says, \"Have you eaten?\""
+					},
+					{
+						"zh": "半夜{midnight}，它 也 说：“吃 了 吗？”",
+						"en": "At midnight it also says, \"Have you eaten?\""
+					}
+				],
+				[
+					{
+						"zh": "上{last} 个 月{month}，奶奶 生 爷爷 的 气 了。",
+						"en": "Last month, Grandma got angry with Grandpa."
+					},
+					{
+						"zh": "其实 是 一 件 很 小 的 事情：爷爷 忘记 了 他们 结婚 的 日子{day}。",
+						"en": "It was really a very small matter: Grandpa had forgotten their wedding anniversary."
+					},
+					{
+						"zh": "奶奶 做 了 一 桌子 的 菜，爷爷 却{however} 在 公园 和 朋友 喝 啤酒。",
+						"en": "Grandma had made a whole table of food, and Grandpa was in the park drinking beer with his friends."
+					},
+					{
+						"zh": "从 那天 开始，奶奶 就 不 跟 爷爷 说话 了。",
+						"en": "From that day on, Grandma stopped talking to Grandpa."
+					}
+				],
+				[
+					{
+						"zh": "如果 有 事情，奶奶 就 让 我 去 说。",
+						"en": "If there was something to say, Grandma sent me."
+					},
+					{
+						"zh": "“告诉 你 爷爷，饭 做 好 了。”",
+						"en": "\"Tell your grandfather that dinner is ready.\""
+					},
+					{
+						"zh": "爷爷 就{right there} 坐 在 旁边，他 当然 听见 了。",
+						"en": "Grandpa was sitting right there. Of course he had heard."
+					},
+					{
+						"zh": "“爷爷，饭 做 好 了。” 我 说。",
+						"en": "\"Grandpa, dinner is ready,\" I said."
+					},
+					{
+						"zh": "“告诉 你 奶奶，我 知道 了。” 爷爷 说。",
+						"en": "\"Tell your grandmother that I know,\" said Grandpa."
+					},
+					{
+						"zh": "我 觉得 他们 比 我 还{even more} 像 孩子。",
+						"en": "I thought they were more like children than I was."
+					}
+				],
+				[
+					{
+						"zh": "一 个 星期 过去{pass} 了，奶奶 还是 不 说话。",
+						"en": "A week went by, and Grandma still wasn't talking."
+					},
+					{
+						"zh": "爷爷 每+天 吃+完{finish eating} 饭，就 去 小 房间 里 跟 鸟 在 一起。",
+						"en": "Every day after dinner, Grandpa went to the little room to be with the bird."
+					},
+					{
+						"zh": "他 把 门 关+上，一+个+人 在 里面 说 了 很 久。",
+						"en": "He closed the door and talked in there by himself for a long time."
+					},
+					{
+						"zh": "“爷爷，你 在{is ...ing} 跟 谁 说话？” 我 问。",
+						"en": "\"Grandpa, who are you talking to?\" I asked."
+					},
+					{
+						"zh": "“没+有{no} 谁，我 在{is ...ing} 教 鸟。”",
+						"en": "\"Nobody. I'm teaching the bird.\""
+					}
+				],
+				[
+					{
+						"zh": "星期+天，爷爷 去 超市 买 菜 了。",
+						"en": "On Sunday, Grandpa went to the supermarket to buy groceries."
+					},
+					{
+						"zh": "奶奶 在 小 房间 里 打扫，鸟 在 旁边 看 着 她。",
+						"en": "Grandma was sweeping the little room, and the bird was watching her."
+					},
+					{
+						"zh": "突然，鸟 说话 了：“小兰，对不起。”",
+						"en": "Suddenly the bird spoke. \"Xiaolan, I'm sorry.\""
+					},
+					{
+						"zh": "奶奶 停+了+下来{stop}。小兰 是 奶奶 的 名字。",
+						"en": "Grandma froze. Xiaolan is her name."
+					},
+					{
+						"zh": "这个{this} 世界 上，只有{only} 爷爷 这样 叫 她。",
+						"en": "In the whole world, only Grandpa calls her that."
+					},
+					{
+						"zh": "“小兰，我 错 了。” 鸟 又 说，“别 生气 了。”",
+						"en": "\"Xiaolan, I was wrong,\" the bird went on. \"Don't be angry.\""
+					},
+					{
+						"zh": "奶奶 看 着 鸟，没+有{did not} 说话。",
+						"en": "Grandma looked at the bird and said nothing."
+					},
+					{
+						"zh": "鸟 想 了 想，最后{finally} 说：“你 做 的 菜 最 好吃…… 吃 了 吗？”",
+						"en": "The bird thought for a moment and finally said, \"Your cooking is the best... Have you eaten?\""
+					},
+					{
+						"zh": "奶奶 笑 了，笑 着 笑 着，眼睛 就 红 了。",
+						"en": "Grandma laughed, and as she laughed her eyes turned red."
+					}
+				],
+				[
+					{
+						"zh": "爷爷 回+来 的 时候，桌子 上 都 是 他 爱 吃 的 菜。",
+						"en": "When Grandpa came back, the table was full of his favorite dishes."
+					},
+					{
+						"zh": "奶奶 对[duì]{to, toward} 他 说：“吃 了 吗？”",
+						"en": "Grandma said to him, \"Have you eaten?\""
+					},
+					{
+						"zh": "爷爷 站 在 门口，不 敢 相信 自己 的 耳朵。",
+						"en": "Grandpa stood in the doorway and could not believe his ears."
+					},
+					{
+						"zh": "“没…… 没+有{not yet}。” 他 说。",
+						"en": "\"N... not yet,\" he said."
+					},
+					{
+						"zh": "“那 还 站 着 做 什么？快 去 洗 手。”",
+						"en": "\"Then what are you standing there for? Go and wash your hands.\""
+					}
+				],
+				[
+					{
+						"zh": "晚上，我 听见 鸟 又 说 了 一 句 新 的 话。",
+						"en": "That evening I heard the bird say another new sentence."
+					},
+					{
+						"zh": "它 学 的 是 奶奶 的 声音：“你 这个{this} 老 东西！”",
+						"en": "It was imitating Grandma's voice: \"You silly old thing!\""
+					}
+				]
+			],
+			"questions": [
+				{
+					"question": "Why was Grandma angry?",
+					"options": [
+						"The bird was too loud",
+						"Grandpa forgot their anniversary",
+						"Grandpa bought the wrong food"
+					],
+					"answer": 1
+				},
+				{
+					"question": "What was Grandpa doing in the little room every evening?",
+					"options": ["Practicing his apology", "Drinking beer", "Growing flowers"],
+					"answer": 0
+				},
+				{
+					"question": "What does the bird's last sentence tell us?",
+					"options": [
+						"Grandma is talking to Grandpa again",
+						"Grandma wants to sell the bird",
+						"Grandpa has left"
+					],
+					"answer": 0
+				}
+			]
+		}
+	]
+}

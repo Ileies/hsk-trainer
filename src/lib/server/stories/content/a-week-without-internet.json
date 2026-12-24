@@ -1,0 +1,233 @@
+{
+	"title": {
+		"zh": "断 网 的 一 个 星期",
+		"en": "A Week Without Internet"
+	},
+	"hskLevel": 5,
+	"description": "A storm cuts off a small island. A programmer who has not looked up from her phone for years has seven days to fill.",
+	"words": {
+		"苏晴": {
+			"pinyin": "Sū Qíng",
+			"en": "Su Qing"
+		},
+		"阿海": {
+			"pinyin": "Ā Hǎi",
+			"en": "A Hai"
+		}
+	},
+	"chapters": [
+		{
+			"paragraphs": [
+				[
+					{
+						"zh": "苏晴 是 一 名 程序员[chéng xù yuán]{programmer}，每+天 盯[dīng]{stare} 着 屏幕[píng mù]{screen} 至少 十二 个 小时。",
+						"en": "Su Qing is a programmer and stares at screens for at least twelve hours a day."
+					},
+					{
+						"zh": "公司 终于 批准 她 休假[xiū jià]{take vacation} 一 个 星期，她 就 选择 了 一 座 很 小 的 岛。",
+						"en": "When the company finally approved a week of vacation, she chose a very small island."
+					},
+					{
+						"zh": "她 的 行李箱 里 装{hold} 着 一 台 笔记本 电脑、一 个 平板[píng bǎn]{tablet}、两 个 手机 和 三 个 充电器。",
+						"en": "In her suitcase were a laptop, a tablet, two phones and three chargers."
+					},
+					{
+						"zh": "“万一 公司 有 急+事{urgent matter} 呢{[and...?]}？” 她 这样 说服 自己。",
+						"en": "\"What if there's something urgent at work?\" she told herself."
+					}
+				],
+				[
+					{
+						"zh": "到达 的 当天[dàng tiān]{same day} 夜 里，一 场[cháng] 暴风雨[bào fēng yǔ]{storm} 袭击[xí jī]{hit} 了 小 岛。",
+						"en": "On the very night of her arrival, a storm hit the little island."
+					},
+					{
+						"zh": "第+二+天 早上，苏晴 睁+开{open (eyes)} 眼睛，第一 个 动作 就+是 摸 手机。",
+						"en": "The next morning Su Qing opened her eyes, and her first movement was to reach for her phone."
+					},
+					{
+						"zh": "没+有{no} 信号。没+有{no} 网。她 重新 启动[qǐ dòng]{start up} 了 三 次，结果 完全 一样。",
+						"en": "No signal. No internet. She restarted it three times, with exactly the same result."
+					},
+					{
+						"zh": "她 慌张 地 跑+到 楼下，去 问 旅馆[lǚ guǎn]{inn} 的 老板。",
+						"en": "In a panic she ran downstairs to ask the owner of the inn."
+					},
+					{
+						"zh": "“海 里 的 电缆[diàn lǎn]{cable} 断 了，” 老板 阿海 一边 浇 花 一边 说，“估计 要 修 一 个 星期。”",
+						"en": "\"The undersea cable is broken,\" said the owner, A Hai, as he watered the flowers. \"It'll probably take a week to fix.\""
+					},
+					{
+						"zh": "“一 个 星期？” 苏晴 几乎 喊+了+起来{shout out}，“那 你们 怎么 生活？”",
+						"en": "\"A week?\" Su Qing almost shouted. \"Then how do you live?\""
+					},
+					{
+						"zh": "阿海 奇怪 地 看+了+看 她：“跟 平常 一样 啊。”",
+						"en": "A Hai gave her a puzzled look. \"Same as always.\""
+					}
+				],
+				[
+					{
+						"zh": "第一 天 是 最 难 熬[áo]{endure} 的。",
+						"en": "The first day was the hardest to endure."
+					},
+					{
+						"zh": "她 仿佛 总是 听见 手机 在{is ...ing} 响，每 隔[gé]{every other} 五 分钟 就 忍不住{can't help} 看 一 眼{[glance]}。",
+						"en": "She kept imagining that she heard her phone, and every five minutes she could not help glancing at it."
+					},
+					{
+						"zh": "吃+饭 的 时候，她 发现 自己 不 知道 眼睛 应该 往 哪里 看。",
+						"en": "At meals she realized that she did not know where to look."
+					},
+					{
+						"zh": "晚上，她 躺 在 床[chuáng]{bed} 上，觉得 整个 世界 都 把 她 忘+了。",
+						"en": "In the evening she lay in bed and felt that the whole world had forgotten her."
+					}
+				],
+				[
+					{
+						"zh": "第+三+天，她 实在 太 无聊，就 跟 着 阿海 去 钓 鱼。",
+						"en": "On the third day she was so bored that she went fishing with A Hai."
+					},
+					{
+						"zh": "“这里 能 钓 到 什么 鱼？” 她 问。",
+						"en": "\"What kind of fish can you catch here?\" she asked."
+					},
+					{
+						"zh": "“不 一定，” 阿海 说，“有时候 什么 都 钓 不 到。”",
+						"en": "\"It depends,\" said A Hai. \"Sometimes nothing at all.\""
+					},
+					{
+						"zh": "“那 不+是 浪费 时间 吗？”",
+						"en": "\"Isn't that a waste of time?\""
+					},
+					{
+						"zh": "阿海 笑 了：“你 花 时间 看 手机 的 时候，每 次 都 能 钓 到 鱼 吗？”",
+						"en": "A Hai laughed. \"When you spend time on your phone, do you catch a fish every time?\""
+					},
+					{
+						"zh": "苏晴 张+了+张 嘴，居然 不 知道 该 如何 反驳[fǎn bó]{argue back}。",
+						"en": "Su Qing opened her mouth and, to her own surprise, did not know what to reply."
+					},
+					{
+						"zh": "那 天 他们 一 条 鱼 也 没+有 钓 到，但是 她 第一次 看清[kàn qīng]{see clearly} 了 海水[hǎi shuǐ]{seawater} 有 多少 种 蓝色。",
+						"en": "They did not catch a single fish that day, but for the first time she saw how many kinds of blue the sea has."
+					}
+				],
+				[
+					{
+						"zh": "第+五{no. 5} 天，她 主动 帮 阿海 的 姥姥 包{make} 饺子。",
+						"en": "On the fifth day, she offered to help A Hai's grandmother make dumplings."
+					},
+					{
+						"zh": "姥姥 讲+起+了{start telling} 年轻 时候 的 事：她 和 丈夫 恋爱 三 年，一共 只 见+过 六 次 面{face}。",
+						"en": "The grandmother began to talk about her youth: she and her husband had been in love for three years and had met only six times in all."
+					},
+					{
+						"zh": "“那 你们 怎么 联系？”",
+						"en": "\"How did you keep in touch?\""
+					},
+					{
+						"zh": "“写 信 啊。一 封 信 要 在 路上 走 半 个 月{month}。”",
+						"en": "\"By letter, of course. A letter was on its way for half a month.\""
+					},
+					{
+						"zh": "“等+那么+久{wait so long}，不 着急 吗？”",
+						"en": "\"Such a long wait, didn't it make you impatient?\""
+					},
+					{
+						"zh": "“着急 啊。” 姥姥 慢慢 地 把 一 个 饺子 捏[niē]{pinch} 好，“可是，正 因为 着急，每 一 个 字 都 舍不得 随便 写，也 舍不得 随便 读。”",
+						"en": "\"Of course it did.\" The grandmother carefully pinched a dumpling shut. \"But that's exactly why we never wrote a word carelessly, and never read one carelessly, either.\""
+					},
+					{
+						"zh": "苏晴 想+起 自己 每+天 要 回复[huí fù]{reply to} 的 几+百{several hundred} 条 消息，竟然 想 不 起{recall} 任何 一 条 的 内容。",
+						"en": "Su Qing thought of the hundreds of messages she answered every day and realized that she could not recall the content of a single one."
+					}
+				],
+				[
+					{
+						"zh": "第+七{no. 7} 天 傍晚，她 正 坐 在 沙滩 上 看 日落[rì luò]{sunset}，口袋 里 的 手机 突然 疯狂 地 振动+起来{start vibrating}。",
+						"en": "On the evening of the seventh day, she was sitting on the beach watching the sunset when the phone in her pocket suddenly began to vibrate like mad."
+					},
+					{
+						"zh": "网络 恢复 了。",
+						"en": "The network was back."
+					},
+					{
+						"zh": "八+百{800} 四+十+二{42} 条 未读[wèi dú]{unread} 消息。",
+						"en": "Eight hundred and forty-two unread messages."
+					},
+					{
+						"zh": "她 深深[shēn shēn]{deeply} 吸+了{breathe in} 一 口 气，开始 一 条 一 条 地 往 下 看。",
+						"en": "She took a deep breath and began to read them one by one."
+					},
+					{
+						"zh": "“开会 了 吗？”“算+了{forget it}，已经 解决 了。”",
+						"en": "\"Is the meeting on?\" \"Never mind, it's solved.\""
+					},
+					{
+						"zh": "“急！在 吗？”“没事 了。”",
+						"en": "\"Urgent! Are you there?\" \"It's fine now.\""
+					},
+					{
+						"zh": "几乎 所有 紧急 的 事情，都 在 没+有 她 的 情况 下，自己 消失 了。",
+						"en": "Almost every urgent matter had disappeared by itself, without her."
+					},
+					{
+						"zh": "真正 需要 她 回答 的 只有 一 条，是 父亲 发 来 的：“听+说{hear that} 你 那边 有 暴风雨[bào fēng yǔ]{storm}，平安[píng ān]{safe} 吗？”",
+						"en": "Only one really needed her answer. It was from her father: \"I hear there was a storm where you are. Are you safe?\""
+					}
+				],
+				[
+					{
+						"zh": "苏晴 没+有 打字[dǎ zì]{type}，而是[ér shì]{but rather} 直接 拨[bō]{dial} 了 电话。",
+						"en": "Su Qing did not type. She called him directly."
+					},
+					{
+						"zh": "“爸，我 很 好。你 有 空儿[kòngr]{free time} 吗？我 想 跟 你 讲讲[jiǎng jiang]{tell about} 我 是 怎么 没+有 钓 到 鱼 的。”",
+						"en": "\"I'm fine, Dad. Do you have a moment? I'd like to tell you how I didn't catch any fish.\""
+					}
+				],
+				[
+					{
+						"zh": "离开 小 岛 的 时候，阿海 问 她：“下 次 来，要 不 要 我 提前 告诉 你 网络 好 不 好？”",
+						"en": "When she left the island, A Hai asked, \"Next time you come, shall I tell you in advance whether the internet is working?\""
+					},
+					{
+						"zh": "“要，” 苏晴 认真 地 回答，“如果 网络 太 好，我 就 换 个 时间 来。”",
+						"en": "\"Yes, please,\" answered Su Qing earnestly. \"If it's working too well, I'll come another time.\""
+					}
+				]
+			],
+			"questions": [
+				{
+					"question": "What does A Hai's question about fishing suggest?",
+					"options": [
+						"Fishing is a good business",
+						"Time on the phone is often wasted, too",
+						"Su Qing should buy a better phone"
+					],
+					"answer": 1
+				},
+				{
+					"question": "Why did the grandmother value every word?",
+					"options": [
+						"Letters took half a month to arrive",
+						"Paper was very expensive",
+						"She could hardly write"
+					],
+					"answer": 0
+				},
+				{
+					"question": "What happened to most of the \"urgent\" messages?",
+					"options": [
+						"Her father had answered them",
+						"They had solved themselves",
+						"They were deleted in the storm"
+					],
+					"answer": 1
+				}
+			]
+		}
+	]
+}

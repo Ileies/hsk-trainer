@@ -1,0 +1,183 @@
+{
+	"title": {
+		"zh": "小 马 过 河",
+		"en": "The Little Horse Crosses the River"
+	},
+	"hskLevel": 3,
+	"description": "The ox says the river is shallow. The squirrel says it is deadly deep. A classic Chinese fable about whom to believe.",
+	"words": {
+		"松鼠": {
+			"pinyin": "sōng shǔ",
+			"en": "squirrel"
+		},
+		"麦子": {
+			"pinyin": "mài zi",
+			"en": "wheat"
+		}
+	},
+	"chapters": [
+		{
+			"paragraphs": [
+				[
+					{
+						"zh": "一 匹{[horse]} 小 马 和 妈妈 住 在 山 下。",
+						"en": "A little horse lived at the foot of a mountain with his mother."
+					},
+					{
+						"zh": "有+一+天，妈妈 对[duì]{to, toward} 小 马 说：“你 已经 长[zhǎng]+大{grow up} 了，能 帮 妈妈 做 点儿{a bit of} 事 吗？”",
+						"en": "One day the mother said to the little horse, \"You're big now. Can you help your mom with something?\""
+					},
+					{
+						"zh": "“当然 可以！我 很 愿意 帮忙。” 小 马 说。",
+						"en": "\"Of course! I'd love to help,\" said the little horse."
+					},
+					{
+						"zh": "“那，请 你 把 这 包 麦子 送+到{take to} 河 的 那边 去。”",
+						"en": "\"Then please take this bag of wheat to the other side of the river.\""
+					}
+				],
+				[
+					{
+						"zh": "小 马 高兴 地 出发{set off} 了。",
+						"en": "The little horse set off happily."
+					},
+					{
+						"zh": "走 着 走 着，前面 出现 了 一 条 河。",
+						"en": "He walked and walked, and a river appeared in front of him."
+					},
+					{
+						"zh": "河水{river water} 哗哗{splashing} 地 响，小 马 有点儿 害怕。",
+						"en": "The water was rushing loudly, and the little horse was a bit afraid."
+					},
+					{
+						"zh": "“我 能 不 能 过去 呢{[question]}？如果 妈妈 在 就 好 了。”",
+						"en": "\"Can I get across? If only Mom were here.\""
+					}
+				],
+				[
+					{
+						"zh": "他 看见 一 头{[cattle]} 老 牛 在 河 边 吃 草，就 跑 过去 问：“牛 爷爷，这 条 河，我 能 过去 吗？”",
+						"en": "He saw an old ox eating grass by the river, ran over and asked, \"Grandfather Ox, can I cross this river?\""
+					},
+					{
+						"zh": "老 牛 说：“水 很 浅{shallow}，只 到 我 的 腿。你 能 过去。”",
+						"en": "\"The water is shallow,\" said the old ox. \"It only comes up to my legs. You can cross.\""
+					},
+					{
+						"zh": "小 马 听 了，马上 向 河 边 跑+去{run to}。",
+						"en": "When he heard that, the little horse ran straight to the river."
+					}
+				],
+				[
+					{
+						"zh": "“别 过去！别 过去！” 突然，树 上 跳+下来{jump down} 一 只[zhī] 松鼠。",
+						"en": "\"Don't cross! Don't cross!\" Suddenly a squirrel jumped down from a tree."
+					},
+					{
+						"zh": "“小 马，这 条 河 会 要 了 你 的 命{life}！”",
+						"en": "\"Little horse, this river will cost you your life!\""
+					},
+					{
+						"zh": "“为什么？水 很 深{deep} 吗？” 小 马 奇怪 地 问。",
+						"en": "\"Why? Is the water deep?\" asked the little horse, puzzled."
+					},
+					{
+						"zh": "“当然 深{deep}！昨天，我 的 一 个 朋友 就+是 掉{fall} 在 这 条 河 里 的！”",
+						"en": "\"Of course it's deep! Only yesterday a friend of mine fell into this very river!\""
+					}
+				],
+				[
+					{
+						"zh": "小 马 不 知道 应该 相信 谁，只好{have to} 跑+回{run back} 家。",
+						"en": "The little horse did not know whom to believe, so he had to run back home."
+					},
+					{
+						"zh": "“你 怎么 回+来 了？” 妈妈 问。",
+						"en": "\"Why are you back?\" asked his mother."
+					},
+					{
+						"zh": "小 马 难过 地 说：“河水{river water} 太 深{deep}，我 过 不 去。”",
+						"en": "\"The water is too deep,\" said the little horse sadly. \"I can't get across.\""
+					},
+					{
+						"zh": "“真的 很 深{deep} 吗？”",
+						"en": "\"Is it really deep?\""
+					},
+					{
+						"zh": "“牛 爷爷 说 很 浅{shallow}，松鼠 说 很 深{deep}。”",
+						"en": "\"Grandfather Ox says it's shallow, and the squirrel says it's deep.\""
+					},
+					{
+						"zh": "“你 自己 是 怎么 想 的 呢{[question]}？”",
+						"en": "\"And what do you think yourself?\""
+					},
+					{
+						"zh": "“我…… 我 没+有{did not} 想过。”",
+						"en": "\"I... I haven't thought about it.\""
+					}
+				],
+				[
+					{
+						"zh": "妈妈 笑 了：“孩子，别人 说 的 话，要 自己 想+一+想{think about}。”",
+						"en": "His mother smiled. \"My child, you must think for yourself about what others tell you.\""
+					},
+					{
+						"zh": "“牛 爷爷 那么 高，松鼠 那么 矮。你 呢{[and...?]}？你 去 试+一+试{give it a try}，就 明白 了。”",
+						"en": "\"Grandfather Ox is so tall, and the squirrel is so short. And you? Go and try, and you'll understand.\""
+					}
+				],
+				[
+					{
+						"zh": "小 马 又 跑+到{run to} 河 边。",
+						"en": "The little horse ran to the river again."
+					},
+					{
+						"zh": "“你 不 要 命{life} 了 吗？” 松鼠 大声 地 叫{shout}。",
+						"en": "\"Do you want to die?\" shouted the squirrel."
+					},
+					{
+						"zh": "“让 我 自己 试+一+试{give it a try}。” 小 马 说。",
+						"en": "\"Let me try for myself,\" said the little horse."
+					},
+					{
+						"zh": "他 一边 走，一边 小心 地 看 着 水。",
+						"en": "He walked on, watching the water carefully."
+					},
+					{
+						"zh": "原来{it turns out}，河水{river water} 不 像 老 牛 说 的 那么 浅{shallow}，也 不 像 松鼠 说 的 那么 深{deep}。",
+						"en": "As it turned out, the river was not as shallow as the old ox had said, and not as deep as the squirrel had said."
+					}
+				]
+			],
+			"questions": [
+				{
+					"question": "Why do the ox and the squirrel disagree?",
+					"options": [
+						"One of them is lying",
+						"They talk about different rivers",
+						"They have very different sizes"
+					],
+					"answer": 2
+				},
+				{
+					"question": "What does the mother want to teach?",
+					"options": [
+						"Always ask an older animal",
+						"Think and try for yourself",
+						"Stay away from water"
+					],
+					"answer": 1
+				},
+				{
+					"question": "What does the little horse discover?",
+					"options": [
+						"The depth is somewhere in between",
+						"The squirrel was right",
+						"The ox was right"
+					],
+					"answer": 0
+				}
+			]
+		}
+	]
+}

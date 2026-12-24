@@ -1,0 +1,193 @@
+{
+	"title": {
+		"zh": "慢 一点儿",
+		"en": "A Little Slower"
+	},
+	"hskLevel": 2,
+	"description": "A young man wants to run fast. Every morning, an old man overtakes him. What is his secret?",
+	"words": {
+		"小张": {
+			"pinyin": "Xiǎo Zhāng",
+			"en": "Xiao Zhang"
+		},
+		"李": {
+			"pinyin": "Lǐ",
+			"en": "Li"
+		}
+	},
+	"chapters": [
+		{
+			"paragraphs": [
+				[
+					{
+						"zh": "小张 在 公司 上班，每+天 坐 八 个 小时。",
+						"en": "Xiao Zhang works in an office and sits for eight hours a day."
+					},
+					{
+						"zh": "医生 告诉 他：“你 的 身体 不 太 好，要 多 运动。”",
+						"en": "The doctor told him, \"You're not in great shape. You need more exercise.\""
+					},
+					{
+						"zh": "所以 他 买 了 新 的 运动服[yùn dòng fú]{sportswear}，准备 去 跑步。",
+						"en": "So he bought new sports clothes and got ready to go running."
+					}
+				],
+				[
+					{
+						"zh": "第一 天，小张 六 点 就 起床 了。",
+						"en": "On the first day, Xiao Zhang got up at six."
+					},
+					{
+						"zh": "他 跑 得 非常 快！但是 两 分钟 以后{after}，他 就 累 了。",
+						"en": "He ran very fast! But after two minutes he was tired."
+					},
+					{
+						"zh": "他 坐 在 路 旁边 休息。",
+						"en": "He sat down by the road to rest."
+					},
+					{
+						"zh": "这+时候，一 个 老+人{old man} 慢慢 地 从 他 旁边 跑+过{run past}。",
+						"en": "Just then an old man came running slowly past him."
+					},
+					{
+						"zh": "老+人{old man} 的 头发{hair} 都 白 了。",
+						"en": "The old man's hair was all white."
+					},
+					{
+						"zh": "“早上 好！” 老+人{old man} 说。",
+						"en": "\"Good morning!\" said the old man."
+					}
+				],
+				[
+					{
+						"zh": "第+二+天，小张 跑 得 更{even more} 快，但是 一 分钟 就 累 了。",
+						"en": "On the second day Xiao Zhang ran even faster, but after one minute he was tired."
+					},
+					{
+						"zh": "老+人{old man} 又{again} 来 了：“早上 好！”",
+						"en": "The old man came again. \"Good morning!\""
+					},
+					{
+						"zh": "第+三+天{the third day}，小张 不 想 起床，他 觉得 全身[quán shēn]{whole body} 都 疼{hurt}。",
+						"en": "On the third day Xiao Zhang did not want to get up. His whole body hurt."
+					},
+					{
+						"zh": "但是 他 想 再 看看{take a look} 那 个 老+人{old man}，所以 还是{still} 去 了。",
+						"en": "But he wanted to see that old man again, so he went anyway."
+					}
+				],
+				[
+					{
+						"zh": "“早上 好！” 老+人{old man} 笑+着 说。",
+						"en": "\"Good morning!\" said the old man with a smile."
+					},
+					{
+						"zh": "“早上 好！请 问，您 今年{this year} 多{how} 大 年纪[nián jì]{age} 了？”",
+						"en": "\"Good morning! May I ask how old you are?\""
+					},
+					{
+						"zh": "“我 姓 李，今年{this year} 八+十{80} 岁。”",
+						"en": "\"My name is Li, and I'm eighty this year.\""
+					},
+					{
+						"zh": "“八+十{80} 岁！您 每+天 跑 多少 公里{kilometer}？”",
+						"en": "\"Eighty! How many kilometers do you run every day?\""
+					},
+					{
+						"zh": "“十 公里{kilometer}。”",
+						"en": "\"Ten.\""
+					},
+					{
+						"zh": "“十 公里{kilometer}？您 为什么 不 累？”",
+						"en": "\"Ten kilometers? Why don't you get tired?\""
+					},
+					{
+						"zh": "老+人{old man} 说：“因为 我 跑 得 很 慢。”",
+						"en": "\"Because I run very slowly,\" said the old man."
+					},
+					{
+						"zh": "“你 跑 的 时候，能 说话 吗？”",
+						"en": "\"Can you talk while you're running?\""
+					},
+					{
+						"zh": "“不 能。”",
+						"en": "\"No.\""
+					},
+					{
+						"zh": "“那 你 就 是 跑 得 太 快 了。明天 和 我 一起 跑 吧！”",
+						"en": "\"Then you're running too fast. Come and run with me tomorrow!\""
+					}
+				],
+				[
+					{
+						"zh": "从 那+天{that day} 开始，他们 每+天 早上 一起 跑步。",
+						"en": "From that day on, they ran together every morning."
+					},
+					{
+						"zh": "他们 跑 得 很 慢，一边{while} 跑 一边{while} 说话。",
+						"en": "They ran very slowly, and talked as they ran."
+					},
+					{
+						"zh": "李 先生 告诉 小张 很 多 事情。",
+						"en": "Mr. Li told Xiao Zhang many things."
+					},
+					{
+						"zh": "他 六+十{60} 岁 的 时候 生病 了，医生 说 他 不 能 再 运动 了。",
+						"en": "When he was sixty he fell ill, and the doctor said he could not exercise anymore."
+					},
+					{
+						"zh": "“我 问 医生：‘走 路 可以 吗？’”",
+						"en": "\"I asked the doctor, 'May I walk?'\""
+					},
+					{
+						"zh": "“他 说：‘可以，但是 要 慢 一点儿。’”",
+						"en": "\"He said, 'Yes, but a little slower.'\""
+					},
+					{
+						"zh": "“所以 我 走 得 很 慢，但是 我 每+天 都 走。”",
+						"en": "\"So I walked very slowly, but I walked every day.\""
+					},
+					{
+						"zh": "“一 年 以后{after}，我 开始 慢慢 地 跑。”",
+						"en": "\"A year later, I slowly began to run.\""
+					}
+				],
+				[
+					{
+						"zh": "三 个 月{month} 以后{after}，小张 已经 可以 跑 十 公里{kilometer} 了。",
+						"en": "Three months later, Xiao Zhang could already run ten kilometers."
+					},
+					{
+						"zh": "医生 问 他：“你 的 身体 非常 好！你 是 怎么 做+到{manage} 的？”",
+						"en": "The doctor asked him, \"You're in excellent shape! How did you do it?\""
+					},
+					{
+						"zh": "小张 笑 了：“慢 一点儿！”",
+						"en": "Xiao Zhang smiled. \"A little slower!\""
+					}
+				]
+			],
+			"questions": [
+				{
+					"question": "Why does Xiao Zhang get tired so quickly?",
+					"options": ["He is ill", "He runs too fast", "He does not sleep enough"],
+					"answer": 1
+				},
+				{
+					"question": "How can you tell that your speed is right?",
+					"options": ["You can talk while running", "You are first", "You run two minutes"],
+					"answer": 0
+				},
+				{
+					"question": "What did the old man do after his illness?",
+					"options": [
+						"He bought new clothes",
+						"He walked slowly, without giving up",
+						"He became a doctor"
+					],
+					"answer": 1
+				}
+			]
+		}
+	]
+}

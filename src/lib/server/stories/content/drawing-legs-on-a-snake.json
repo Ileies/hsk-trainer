@@ -1,0 +1,163 @@
+{
+	"title": {
+		"zh": "画 蛇 添[tiān]{add} 足[zú]{foot}",
+		"en": "Drawing Legs on a Snake"
+	},
+	"hskLevel": 5,
+	"description": "One pot of wine, several thirsty men and a drawing contest. The story behind one of the most useful Chinese idioms.",
+	"words": {
+		"咕嘟": {
+			"pinyin": "gū dū",
+			"en": "glug"
+		}
+	},
+	"chapters": [
+		{
+			"paragraphs": [
+				[
+					{
+						"zh": "两+千{2000} 多 年 以前，楚国[Chǔ guó]{Chu} 有 一 位 主人，办+完{finish holding} 一 场[cháng] 祭祀[jì sì]{ceremony} 以后，送 给 帮忙 的 人 一 壶{pot of} 酒。",
+						"en": "More than two thousand years ago, in the state of Chu, a master gave his helpers a pot of wine after a ceremony."
+					},
+					{
+						"zh": "酒 确实 是 好 酒，香 得 让 人 忍不住{can't help} 想 马上 干杯。",
+						"en": "It was good wine indeed, so fragrant that everyone longed to drink at once."
+					},
+					{
+						"zh": "可惜 只有 一 壶{pot of}：几 个 人 喝，根本{at all} 不够；一 个 人 喝，却 正好。",
+						"en": "Unfortunately there was only one pot: not nearly enough for several people, but just right for one."
+					},
+					{
+						"zh": "大家 你 看看 我，我 看看 你，谁 也 不好意思{embarrassed} 先 伸{stretch out} 手。",
+						"en": "They looked at each other, and nobody dared to be the first to reach out."
+					}
+				],
+				[
+					{
+						"zh": "这时，有人 提出[tí chū]{propose} 了 一 个 建议：“咱们 不如{had better} 比赛 画 蛇 吧。”",
+						"en": "Then somebody made a suggestion. \"Let's have a snake-drawing contest.\""
+					},
+					{
+						"zh": "“每 人 在 地[dì]{ground} 上 画 一 条 蛇，谁 先 画+好，这 壶{pot of} 酒 就 归[guī]{belong to} 谁。”",
+						"en": "\"Everyone draws a snake on the ground, and whoever finishes first gets the wine.\""
+					},
+					{
+						"zh": "这个 主意 既{both} 公平 又{and} 有趣，大家 立刻 表示 赞成。",
+						"en": "The idea was both fair and fun, and everyone agreed immediately."
+					},
+					{
+						"zh": "于是 每 个 人 都 捡{pick up} 了 一 根{[stick]} 树枝[shù zhī]{twig}，蹲 在 地[dì]{ground} 上，专心 地 画+了+起来{start drawing}。",
+						"en": "So everyone picked up a twig, crouched down and began to draw with full concentration."
+					}
+				],
+				[
+					{
+						"zh": "没 过 多久，一 个 年轻人 就 画+完 了。",
+						"en": "Before long, a young man was finished."
+					},
+					{
+						"zh": "他 抬头[tái tóu]{look up} 一 看，别人 还 在 低着头[dī zhe tóu]{heads down} 忙 呢{[and...?]}。",
+						"en": "He looked up. The others were still busy with their heads down."
+					},
+					{
+						"zh": "他 得意 极 了，左手[zuǒ shǒu]{left hand} 拿+起{pick up} 酒 壶{pot}，正 要 往 嘴 里 倒[dào]{pour}。",
+						"en": "Immensely pleased with himself, he took the pot in his left hand and was about to pour the wine into his mouth."
+					},
+					{
+						"zh": "可是 他 转念[zhuǎn niàn]{on second thought} 一 想：“他们 画 得 这么 慢，我 何必 着急 呢{[question]}？”",
+						"en": "But then he thought, \"They're so slow. Why should I hurry?\""
+					},
+					{
+						"zh": "“不如{might as well} 再 给 蛇 添[tiān]{add} 几 只[zhī] 脚，让 他们 看看 我 的 本领！”",
+						"en": "\"I might as well give my snake a few feet and show them what I can do!\""
+					},
+					{
+						"zh": "于是，他 一边 哼[hēng]{hum} 着 歌，一边 用 右手[yòu shǒu]{right hand} 给 蛇 画+起+了{start drawing} 脚。",
+						"en": "So, humming a tune, he began to draw feet on the snake with his right hand."
+					}
+				],
+				[
+					{
+						"zh": "他 刚刚 画+到 第+三 只[zhī] 脚，另 一 个 人 就 站+了+起来{stand up}：“我 也 画+好 了！”",
+						"en": "He had just got to the third foot when another man stood up. \"I'm done, too!\""
+					},
+					{
+						"zh": "那 人 毫不[háo bù]{not at all} 客气，一把[yī bǎ]{in one grab} 抢+过{snatch} 酒 壶{pot}。",
+						"en": "Without ceremony, the man snatched the pot from him."
+					},
+					{
+						"zh": "“你 干+什么{what are you doing}？” 年轻人 着急 地 嚷，“明明[míng míng]{obviously} 是 我 先 画+完 的！”",
+						"en": "\"What are you doing?\" shouted the young man. \"I was obviously first!\""
+					},
+					{
+						"zh": "“你 画 的 是 什么？” 对方 微笑 着 问。",
+						"en": "\"What did you draw?\" asked the other with a smile."
+					},
+					{
+						"zh": "“当然 是 蛇！”",
+						"en": "\"A snake, of course!\""
+					},
+					{
+						"zh": "“蛇 本来 就 没+有 脚，你 怎么 能 给 它 画+上{draw on} 脚 呢{[and...?]}？”",
+						"en": "\"Snakes have no feet. How can you draw feet on one?\""
+					},
+					{
+						"zh": "“有 脚 的 东西 根本{at all} 不 是 蛇。所以，第一 个 画+完 蛇 的 人 是 我。”",
+						"en": "\"Something with feet isn't a snake at all. Therefore the first one to finish a snake was me.\""
+					},
+					{
+						"zh": "说+完，他 就 仰[yǎng]{tilt back} 起 头，咕嘟 咕嘟 地 把 酒 喝 光{all gone} 了。",
+						"en": "With that he tilted back his head and drank up all the wine, glug, glug."
+					},
+					{
+						"zh": "年轻人 看 着 地[dì]{ground} 上 那 条 奇怪 的 “蛇”，后悔 也 来不及 了。",
+						"en": "The young man stared at the strange \"snake\" on the ground. It was too late for regrets."
+					}
+				],
+				[
+					{
+						"zh": "今天，如果 有人 做 了 多余 的 事，反而 把 事情 弄 糟[zāo]{bad}，人们 就 会 说 他 “画 蛇 添[tiān]{add} 足[zú]{foot}”。",
+						"en": "Today, when somebody does something superfluous and makes things worse by it, people say that he is \"drawing legs on a snake\"."
+					},
+					{
+						"zh": "一 篇 已经 写+得{written} 很 完整 的 文章，非要[fēi yào]{insist on} 再 加+上{add} 三 个 结论，就+是 画 蛇 添[tiān]{add} 足[zú]{foot}。",
+						"en": "Taking an article that is already complete and insisting on adding three more conclusions: that is drawing legs on a snake."
+					},
+					{
+						"zh": "一 道[dào]{[dish]} 味道 正好 的 菜，再 加 一 勺[sháo]{spoon of} 盐，也 是 画 蛇 添[tiān]{add} 足[zú]{foot}。",
+						"en": "Taking a dish that tastes just right and adding another spoonful of salt is drawing legs on a snake, too."
+					},
+					{
+						"zh": "知道 什么 时候 应该 停+下来{stop}，其实 也 是 一 种 本领。",
+						"en": "Knowing when to stop is a skill as well."
+					}
+				]
+			],
+			"questions": [
+				{
+					"question": "Why do the men hold a contest?",
+					"options": [
+						"They want to become painters",
+						"Their master orders it",
+						"There is only enough wine for one"
+					],
+					"answer": 2
+				},
+				{
+					"question": "Why does the first man lose the wine?",
+					"options": [
+						"His snake is too small",
+						"A snake with feet is not a snake",
+						"He drew with his left hand"
+					],
+					"answer": 1
+				},
+				{
+					"question": "Which situation fits the idiom?",
+					"options": ["Arriving too late", "Giving up too early", "Adding salt to a perfect dish"],
+					"answer": 2
+				}
+			]
+		}
+	]
+}

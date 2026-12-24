@@ -1,0 +1,269 @@
+{
+	"title": {
+		"zh": "我 的 减肥 日记",
+		"en": "My Diet Diary"
+	},
+	"hskLevel": 4,
+	"description": "\"From today on, I am losing weight.\" Thirty days, one bathroom scale, and a colleague who keeps having birthdays.",
+	"words": {
+		"小刘": {
+			"pinyin": "Xiǎo Liú",
+			"en": "Xiao Liu"
+		},
+		"大山": {
+			"pinyin": "Dàshān",
+			"en": "Dashan"
+		}
+	},
+	"chapters": [
+		{
+			"paragraphs": [
+				[
+					{
+						"zh": "第一 天，星期+一。天气：晴。",
+						"en": "Day 1, Monday. Weather: sunny."
+					},
+					{
+						"zh": "从 今天 开始，我 要 减肥！",
+						"en": "From today on, I'm losing weight!"
+					},
+					{
+						"zh": "目标[mù biāo]{goal}：一 个 月{month} 瘦 五 公斤。现在 的 体重[tǐ zhòng]{weight}：八+十+五{85} 公斤。",
+						"en": "Goal: five kilos in one month. Current weight: eighty-five kilos."
+					},
+					{
+						"zh": "我 扔 掉{away} 了 家里 所有 的 饼干、巧克力 和 糖。",
+						"en": "I threw away all the cookies, chocolate and candy in the house."
+					},
+					{
+						"zh": "扔 掉{away} 太 浪费，所以 有 一 部分 是 先 吃 掉{up} 的。",
+						"en": "Throwing it away is so wasteful, so I ate some of it first."
+					}
+				],
+				[
+					{
+						"zh": "第+二+天{day 2}，星期+二。阴。",
+						"en": "Day 2, Tuesday. Cloudy."
+					},
+					{
+						"zh": "早饭：一 个 鸡蛋。午饭：一 个 苹果。晚饭：一 杯 水。",
+						"en": "Breakfast: one egg. Lunch: one apple. Dinner: one glass of water."
+					},
+					{
+						"zh": "我 感觉 自己 又{both} 健康 又{and} 成功。",
+						"en": "I feel healthy and successful."
+					},
+					{
+						"zh": "晚上 十一{11} 点：我 梦 到 了 饺子。",
+						"en": "11 p.m.: I dreamed of dumplings."
+					}
+				],
+				[
+					{
+						"zh": "第+三+天{day 3}，星期+三。小+雨{light rain}。",
+						"en": "Day 3, Wednesday. Light rain."
+					},
+					{
+						"zh": "同事 小刘 过{celebrate} 生日，请 大家 吃 蛋糕。",
+						"en": "My colleague Xiao Liu had a birthday and treated everyone to cake."
+					},
+					{
+						"zh": "如果 拒绝，会 很 没+有{without} 礼貌。",
+						"en": "Refusing would have been very rude."
+					},
+					{
+						"zh": "我 是 一 个 特别 有 礼貌 的 人，所以 吃 了 两 块{piece}。",
+						"en": "I am an extremely polite person, so I had two pieces."
+					}
+				],
+				[
+					{
+						"zh": "第+五{no. 5} 天，星期+五。晴。",
+						"en": "Day 5, Friday. Sunny."
+					},
+					{
+						"zh": "为了 增加 运动 量[liàng]{amount}，我 决定 走路 上班。",
+						"en": "To get more exercise, I decided to walk to work."
+					},
+					{
+						"zh": "走 了 十 分钟，我 发现 路 边 新 开 了 一 家{[shop]} 包子 店。",
+						"en": "After ten minutes I discovered that a new steamed bun shop had opened by the road."
+					},
+					{
+						"zh": "走路 果然 有 好处：坐 公共汽车 的 时候，我 从来 没+有 注意 到 它。",
+						"en": "Walking really does have advantages: I never noticed it when I took the bus."
+					}
+				],
+				[
+					{
+						"zh": "第+八{no. 8} 天，星期+一。多云{cloudy}。",
+						"en": "Day 8, Monday. Cloudy."
+					},
+					{
+						"zh": "今天 称[chēng]{weigh} 了 一 下{once}：八+十+六{86} 公斤。",
+						"en": "I weighed myself today: eighty-six kilos."
+					},
+					{
+						"zh": "我 怀疑 这 台 体重秤[tǐ zhòng chèng]{scale} 坏 了。",
+						"en": "I suspect the scale is broken."
+					}
+				],
+				[
+					{
+						"zh": "第+十{no. 10} 天，星期+三。刮风。",
+						"en": "Day 10, Wednesday. Windy."
+					},
+					{
+						"zh": "朋友 大山 说，减肥 的 关键 不 是 少 吃，而 是 坚持 运动。",
+						"en": "My friend Dashan says the key to losing weight is not eating less but exercising regularly."
+					},
+					{
+						"zh": "于是 我 花 了 三+千{3000} 块 钱，办 了 一 张 健身房{gym} 的 卡。",
+						"en": "So I spent three thousand yuan on a gym membership."
+					},
+					{
+						"zh": "看 着 银行 卡，我 的 心 很 疼。但是 钱包 已经 成功 减肥 了。",
+						"en": "It hurts to look at my bank card. But at least my wallet has successfully lost weight."
+					}
+				],
+				[
+					{
+						"zh": "第+十+一{no. 11} 天，星期+四。阴。",
+						"en": "Day 11, Thursday. Overcast."
+					},
+					{
+						"zh": "第一次 去 健身房{gym}，跑 了 二+十{20} 分钟，出 了 一 身{whole body} 汗。",
+						"en": "First time at the gym. I ran for twenty minutes and was covered in sweat."
+					},
+					{
+						"zh": "教练{coach} 鼓励 我：“非常 好！明天 继续！”",
+						"en": "The coach encouraged me. \"Very good! Keep it up tomorrow!\""
+					}
+				],
+				[
+					{
+						"zh": "第+十+二{no. 12} 天，星期+五。",
+						"en": "Day 12, Friday."
+					},
+					{
+						"zh": "全身{whole body} 疼。连 笑 的 时候 都 疼。",
+						"en": "My whole body hurts. It even hurts when I laugh."
+					},
+					{
+						"zh": "我 给 教练{coach} 打电话，说 我 要 出差。",
+						"en": "I called the coach and said I had to go on a business trip."
+					}
+				],
+				[
+					{
+						"zh": "第+十+八{no. 18} 天，星期+四。晴。",
+						"en": "Day 18, Thursday. Sunny."
+					},
+					{
+						"zh": "在 超市 遇到 了 教练{coach}。他 问 我 出差 顺利 不 顺利。",
+						"en": "I ran into the coach at the supermarket. He asked whether my business trip had gone well."
+					},
+					{
+						"zh": "他 看 了 看 我 手里 的 啤酒 和 饼干，然后 看 了 看 我。",
+						"en": "He looked at the beer and cookies in my hands, and then he looked at me."
+					},
+					{
+						"zh": "我 从来 没+有 这么 尴尬[gān gà]{embarrassed} 过。",
+						"en": "I have never been so embarrassed."
+					},
+					{
+						"zh": "可是 他 只 说 了 一 句 话：“明天 早上 七 点，我 等 你。”",
+						"en": "But he said only one thing. \"Tomorrow at seven in the morning. I'll be waiting.\""
+					}
+				],
+				[
+					{
+						"zh": "第+十+九{no. 19} 天，星期+五。晴。",
+						"en": "Day 19, Friday. Sunny."
+					},
+					{
+						"zh": "我 去 了。不+是 因为 有 信心，是 因为 不好意思{embarrassed}。",
+						"en": "I went. Not out of confidence, but out of embarrassment."
+					},
+					{
+						"zh": "教练{coach} 告诉 我，他 以前 比 我 还 胖 二+十{20} 公斤。",
+						"en": "The coach told me that he used to weigh twenty kilos more than me."
+					},
+					{
+						"zh": "“那 你 是 怎么 瘦 的？” 我 吃惊 地 问。",
+						"en": "\"Then how did you lose it?\" I asked, astonished."
+					},
+					{
+						"zh": "“我 也 骗过{have fooled} 很 多 人，” 他 说，“后来 发现，被 骗 的 只有 我 自己。”",
+						"en": "\"I fooled a lot of people, too,\" he said. \"Then I realized that the only one being fooled was me.\""
+					}
+				],
+				[
+					{
+						"zh": "第+二+十+五{no. 25} 天，星期+四。晴。",
+						"en": "Day 25, Thursday. Sunny."
+					},
+					{
+						"zh": "这个 星期 我 去 了 四 次。跑步 的 时候，居然{surprisingly} 能 一边 跑 一边 唱歌 了。",
+						"en": "I went four times this week. To my surprise, I can now sing while I run."
+					},
+					{
+						"zh": "旁边 的 人 希望 我 只 跑步。",
+						"en": "The people next to me would prefer it if I just ran."
+					}
+				],
+				[
+					{
+						"zh": "第+三+十{no. 30} 天，星期+二。晴。",
+						"en": "Day 30, Tuesday. Sunny."
+					},
+					{
+						"zh": "体重[tǐ zhòng]{weight}：八+十+四{84} 公斤。一 个 月{month}，只 瘦 了 一 公斤。",
+						"en": "Weight: eighty-four kilos. In a month, I lost only one kilo."
+					},
+					{
+						"zh": "按照 原来{original} 的 计划，我 失败 了。",
+						"en": "According to the original plan, I have failed."
+					},
+					{
+						"zh": "但是，我 睡 得 更 好 了，上 楼 也 不 累 了，心情 比 以前 轻松 多 了。",
+						"en": "But I sleep better, I'm no longer out of breath on the stairs, and my mood is much lighter than before."
+					},
+					{
+						"zh": "我 把 体重秤[tǐ zhòng chèng]{scale} 放 到 了 床[chuáng]{bed} 下面，决定 不再 每+天 看 它。",
+						"en": "I put the scale under the bed and decided to stop looking at it every day."
+					},
+					{
+						"zh": "今天 小刘 又 请{invite, ask} 大家 吃 蛋糕。他 说，这 次 是 他 的 猫 过{celebrate} 生日。",
+						"en": "Today Xiao Liu treated everyone to cake again. He says this time it's his cat's birthday."
+					},
+					{
+						"zh": "我 吃 了 一 块{piece}。只 吃 了 一 块{piece}。",
+						"en": "I had a piece. Only one piece."
+					}
+				]
+			],
+			"questions": [
+				{
+					"question": "Why does he call the coach on day 12?",
+					"options": ["To ask about food", "To book more lessons", "To invent an excuse"],
+					"answer": 2
+				},
+				{
+					"question": "What makes him return to the gym?",
+					"options": [
+						"His friend pays for him",
+						"The scale shows 90 kilos",
+						"He is embarrassed after being caught"
+					],
+					"answer": 2
+				},
+				{
+					"question": "What has he really gained after thirty days?",
+					"options": ["Five kilos less", "A new job", "Better sleep, energy and mood"],
+					"answer": 2
+				}
+			]
+		}
+	]
+}

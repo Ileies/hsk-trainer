@@ -1,0 +1,294 @@
+{
+	"title": {
+		"zh": "三 句[jù]{[sentence]} 话{words}",
+		"en": "Three Sentences"
+	},
+	"hskLevel": 1,
+	"description": "The new student Tom knows exactly three Chinese sentences. He is determined to get through the day with them.",
+	"words": {
+		"汤姆": {
+			"pinyin": "Tāngmǔ",
+			"en": "Tom"
+		},
+		"小雨": {
+			"pinyin": "Xiǎoyǔ",
+			"en": "Xiaoyu"
+		}
+	},
+	"chapters": [
+		{
+			"title": {
+				"zh": "上午",
+				"en": "Morning"
+			},
+			"paragraphs": [
+				[
+					{
+						"zh": "汤姆 是 新 学生。今天 他 来 中国 学校 学习。",
+						"en": "Tom is a new student. Today he comes to study at a Chinese school."
+					},
+					{
+						"zh": "他 会 说 三 句[jù]{[sentence]} 话{words}。",
+						"en": "He can say three sentences."
+					},
+					{
+						"zh": "一：“你 好！”",
+						"en": "One: \"Hello!\""
+					},
+					{
+						"zh": "二：“谢谢！”",
+						"en": "Two: \"Thank you!\""
+					},
+					{
+						"zh": "三：“没关系。”",
+						"en": "Three: \"It doesn't matter.\""
+					},
+					{
+						"zh": "他 想：“三 句[jù]{[sentence]} 话{words}，很 多 了！”",
+						"en": "He thinks, \"Three sentences, that's plenty!\""
+					}
+				],
+				[
+					{
+						"zh": "老师 来 了。“同学+们，你们 好！”",
+						"en": "The teacher comes in. \"Hello, class!\""
+					},
+					{
+						"zh": "“你 好！” 汤姆 说。",
+						"en": "\"Hello!\" says Tom."
+					},
+					{
+						"zh": "“你 是 新 同学 吗？你 叫 什么 名字？”",
+						"en": "\"Are you the new classmate? What's your name?\""
+					},
+					{
+						"zh": "汤姆 想 了 想，说：“谢谢！”",
+						"en": "Tom thinks for a moment and says, \"Thank you!\""
+					},
+					{
+						"zh": "同学+们 都 看 他。",
+						"en": "All the classmates look at him."
+					},
+					{
+						"zh": "“你 叫 ‘谢谢’？” 老师 说。",
+						"en": "\"Your name is 'Thank You'?\" says the teacher."
+					},
+					{
+						"zh": "“没关系。” 汤姆 说。",
+						"en": "\"It doesn't matter,\" says Tom."
+					},
+					{
+						"zh": "老师 写 了 两 个 字：谢谢。",
+						"en": "The teacher writes two characters: \"Thank You\"."
+					},
+					{
+						"zh": "“谢谢 同学，请 坐！”",
+						"en": "\"Please sit down, Thank You!\""
+					}
+				]
+			],
+			"questions": [
+				{
+					"question": "How many Chinese sentences can Tom say?",
+					"options": ["Three", "One", "Ten"],
+					"answer": 0
+				},
+				{
+					"question": "What does the teacher think Tom's name is?",
+					"options": ["Hello", "Thank You", "Tom"],
+					"answer": 1
+				}
+			]
+		},
+		{
+			"title": {
+				"zh": "中午",
+				"en": "Noon"
+			},
+			"paragraphs": [
+				[
+					{
+						"zh": "中午，汤姆 去 吃+饭。",
+						"en": "At noon, Tom goes to eat."
+					},
+					{
+						"zh": "“你 好！” 汤姆 说。",
+						"en": "\"Hello!\" says Tom."
+					},
+					{
+						"zh": "“你 好！你 吃 什么？”",
+						"en": "\"Hello! What will you have?\""
+					},
+					{
+						"zh": "“谢谢！”",
+						"en": "\"Thank you!\""
+					},
+					{
+						"zh": "“你 吃 米饭 吗？”",
+						"en": "\"Do you want rice?\""
+					},
+					{
+						"zh": "“谢谢！”",
+						"en": "\"Thank you!\""
+					},
+					{
+						"zh": "“菜 呢{[and...?]}？”",
+						"en": "\"And vegetables?\""
+					},
+					{
+						"zh": "“谢谢！”",
+						"en": "\"Thank you!\""
+					},
+					{
+						"zh": "“水果 呢{[and...?]}？苹果 呢{[and...?]}？茶 呢{[and...?]}？”",
+						"en": "\"And fruit? And apples? And tea?\""
+					},
+					{
+						"zh": "“谢谢！谢谢！谢谢！”",
+						"en": "\"Thank you! Thank you! Thank you!\""
+					}
+				],
+				[
+					{
+						"zh": "汤姆 的 桌子 上 有 很 多 东西。",
+						"en": "There are a lot of things on Tom's table."
+					},
+					{
+						"zh": "有 三 个 菜，四 个 苹果，五 杯{cup of} 茶。",
+						"en": "There are three dishes, four apples and five cups of tea."
+					},
+					{
+						"zh": "“六+十 块 钱。”",
+						"en": "\"Sixty yuan.\""
+					},
+					{
+						"zh": "汤姆 说：“没关系。”",
+						"en": "Tom says, \"It doesn't matter.\""
+					},
+					{
+						"zh": "“有 关系{importance}！六+十 块 钱！”",
+						"en": "\"It does matter! Sixty yuan!\""
+					}
+				],
+				[
+					{
+						"zh": "一 个 同学 来 了。她 叫 小雨。",
+						"en": "A classmate comes over. Her name is Xiaoyu."
+					},
+					{
+						"zh": "“你 一+个+人{alone} 能 吃 这么 多 吗？”",
+						"en": "\"Can you eat this much by yourself?\""
+					},
+					{
+						"zh": "汤姆 看 了 看 小雨，看 了 看 桌子。",
+						"en": "Tom looks at Xiaoyu, then at the table."
+					},
+					{
+						"zh": "“谢谢？” 他 说。",
+						"en": "\"Thank you?\" he says."
+					},
+					{
+						"zh": "小雨 坐+下{sit down} 了。她 很 喜欢 吃 苹果。",
+						"en": "Xiaoyu sits down. She really likes apples."
+					}
+				]
+			],
+			"questions": [
+				{
+					"question": "Why does Tom end up with so much food?",
+					"options": [
+						"He is very hungry",
+						"Xiaoyu ordered for him",
+						"He answers every question with \"Thank you\""
+					],
+					"answer": 2
+				},
+				{
+					"question": "What does Tom's lunch cost?",
+					"options": ["Six yuan", "Sixty yuan", "Sixteen yuan"],
+					"answer": 1
+				}
+			]
+		},
+		{
+			"title": {
+				"zh": "下午",
+				"en": "Afternoon"
+			},
+			"paragraphs": [
+				[
+					{
+						"zh": "下午，小雨 和 汤姆 坐 在 学校 前面。",
+						"en": "In the afternoon, Xiaoyu and Tom sit in front of the school."
+					},
+					{
+						"zh": "小雨 有 一 本 汉语 书。",
+						"en": "Xiaoyu has a Chinese book."
+					},
+					{
+						"zh": "“听 我 说：我 叫 小雨。你 叫 什么 名字？”",
+						"en": "\"Listen to me: my name is Xiaoyu. What's your name?\""
+					},
+					{
+						"zh": "“我…… 叫…… 汤姆。”",
+						"en": "\"My... name is... Tom.\""
+					},
+					{
+						"zh": "“你 不 叫 ‘谢谢’？”",
+						"en": "\"Your name isn't 'Thank You'?\""
+					},
+					{
+						"zh": "“不！我 不 叫 ‘谢谢’，我 叫 汤姆！”",
+						"en": "\"No! My name isn't 'Thank You', my name is Tom!\""
+					},
+					{
+						"zh": "小雨 很 高兴：“你 会 说 汉语 了！”",
+						"en": "Xiaoyu is delighted. \"You can speak Chinese now!\""
+					},
+					{
+						"zh": "汤姆 写 了 一 个 句子：“我 想 学习 汉语。”",
+						"en": "Tom writes a sentence: \"I want to learn Chinese.\""
+					}
+				],
+				[
+					{
+						"zh": "星期+二，老师 说：“谢谢 同学，你 好！”",
+						"en": "On Tuesday, the teacher says, \"Hello, Thank You!\""
+					},
+					{
+						"zh": "“老师 好！” 汤姆 说，“我 不 叫 ‘谢谢’，我 叫 汤姆。”",
+						"en": "\"Hello, teacher!\" says Tom. \"My name isn't 'Thank You', it's Tom.\""
+					},
+					{
+						"zh": "“对不起，汤姆！” 老师 说。",
+						"en": "\"I'm sorry, Tom!\" says the teacher."
+					},
+					{
+						"zh": "汤姆 很 高兴。这 句[jù]{[sentence]} 话{words}，他 会 说！",
+						"en": "Tom is very happy. This is a sentence he can say!"
+					},
+					{
+						"zh": "“没关系！”",
+						"en": "\"It doesn't matter!\""
+					}
+				]
+			],
+			"questions": [
+				{
+					"question": "Who helps Tom?",
+					"options": ["The teacher", "The cook", "His classmate Xiaoyu"],
+					"answer": 2
+				},
+				{
+					"question": "Why is Tom happy at the end?",
+					"options": [
+						"The teacher gives him apples",
+						"He has no classes",
+						"One of his three sentences finally fits"
+					],
+					"answer": 2
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,251 @@
+{
+	"title": {
+		"zh": "最后 一 班{[scheduled ride]} 地铁",
+		"en": "The Last Subway Train"
+	},
+	"hskLevel": 4,
+	"description": "Half past eleven at night. A lawyer who works too much, an old man with a cake, and a conversation between six stations.",
+	"words": {
+		"陈静": {
+			"pinyin": "Chén Jìng",
+			"en": "Chen Jing"
+		},
+		"孙": {
+			"pinyin": "Sūn",
+			"en": "Sun"
+		},
+		"小雨": {
+			"pinyin": "Xiǎoyǔ",
+			"en": "Xiaoyu"
+		}
+	},
+	"chapters": [
+		{
+			"paragraphs": [
+				[
+					{
+						"zh": "晚上 十一 点 半，陈静 才 离开 办公室。",
+						"en": "It was half past eleven at night when Chen Jing finally left the office."
+					},
+					{
+						"zh": "她 是 一 名{[person]} 律师，这 个 星期 已经 加班 四 次 了。",
+						"en": "She was a lawyer, and she had already worked overtime four times that week."
+					},
+					{
+						"zh": "她 跑+进 地铁 站{station}，刚好{just in time} 赶+上{catch} 最后 一 班{[scheduled ride]} 车。",
+						"en": "She ran into the subway station and just caught the last train."
+					},
+					{
+						"zh": "车+厢[xiāng]{carriage} 里 几乎 是 空[kōng]{empty} 的，只有 一 位 老+人 坐 在 对面。",
+						"en": "The carriage was almost empty. Only an old man sat opposite her."
+					},
+					{
+						"zh": "他 穿 得 很 整齐，手 里 抱 着 一 个 蛋糕 盒子。",
+						"en": "He was neatly dressed and held a cake box in his arms."
+					}
+				],
+				[
+					{
+						"zh": "手机 响 了，是 母亲 发+来{send} 的 短信：“这个 周末 回+家 吗？”",
+						"en": "Her phone buzzed. It was a message from her mother: \"Are you coming home this weekend?\""
+					},
+					{
+						"zh": "陈静 写：“工作 太 忙，下 个 月{month} 吧。” 她 上{last} 个 月{month} 也 是 这样 写 的。",
+						"en": "Chen Jing wrote, \"Too much work. Next month, maybe.\" She had written the same thing the month before."
+					},
+					{
+						"zh": "她 叹[tàn]{sigh} 了 一 口 气，把 手机 放+进 包 里。",
+						"en": "She sighed and put the phone into her bag."
+					}
+				],
+				[
+					{
+						"zh": "“这么 晚 才 下班{get off work}，辛苦 了。” 老+人 忽然 说。",
+						"en": "\"You're only getting off work now? You must be tired,\" the old man said suddenly."
+					},
+					{
+						"zh": "“还+好{it's okay}，习惯 了。” 陈静 礼貌 地 笑+了+笑，“今天 是 您 的 生日 吗？”",
+						"en": "\"It's okay, I'm used to it.\" Chen Jing smiled politely. \"Is it your birthday today?\""
+					},
+					{
+						"zh": "“不是，是 我 女儿 的。” 老+人 看 着 蛋糕，“她 今天 三+十+五{35} 岁。”",
+						"en": "\"No, my daughter's.\" The old man looked at the cake. \"She turns thirty-five today.\""
+					},
+					{
+						"zh": "“那 您 怎么 这么 晚 才 回+去？”",
+						"en": "\"Then why are you going home so late?\""
+					},
+					{
+						"zh": "“我 去 了 她 的 公司。她 在 开会[kāi huì]{in a meeting}，让 我 等+一+等{wait a bit}。”",
+						"en": "\"I went to her office. She was in a meeting and asked me to wait a little.\""
+					},
+					{
+						"zh": "“您 等 了 多久？”",
+						"en": "\"How long did you wait?\""
+					},
+					{
+						"zh": "“五 个 小时。” 老+人 说，好像 这 是 一 件 很 正常 的 事。",
+						"en": "\"Five hours,\" said the old man, as if it were the most normal thing in the world."
+					}
+				],
+				[
+					{
+						"zh": "地铁 停 了 一 站{stop}，没+有{no} 人 上+来，也 没+有{no} 人 下车。",
+						"en": "The train stopped at a station. Nobody got on, and nobody got off."
+					},
+					{
+						"zh": "“后来 她 出+来 了 吗？” 陈静 忍不住{can't help} 问。",
+						"en": "\"Did she come out in the end?\" Chen Jing couldn't help asking."
+					},
+					{
+						"zh": "“出+来 了，待[dāi]{stay} 了 五 分钟。她 说：‘爸，您 先 回+去，我 今天 实在 没+有 时间。’”",
+						"en": "\"She did, for five minutes. She said, 'Dad, you go on home, I really don't have time today.'\""
+					},
+					{
+						"zh": "陈静 不 知道 应该 说 什么。",
+						"en": "Chen Jing did not know what to say."
+					},
+					{
+						"zh": "“您 不 生气 吗？”",
+						"en": "\"Aren't you angry?\""
+					},
+					{
+						"zh": "老+人 摇+了+摇+头：“我 没+有 资格{right} 生气。”",
+						"en": "The old man shook his head. \"I have no right to be.\""
+					}
+				],
+				[
+					{
+						"zh": "“她 小时候，我 是 火车 司机，一 年 有 三+百{300} 天 不 在 家。”",
+						"en": "\"When she was little, I was a train driver. Three hundred days a year I wasn't home.\""
+					},
+					{
+						"zh": "“每 次 她 过{celebrate} 生日，我 都 在 电话 里 说：‘爸爸 实在 没+有 时间，明年 吧。’”",
+						"en": "\"Every time she had a birthday, I said on the phone, 'Dad really doesn't have time. Next year.'\""
+					},
+					{
+						"zh": "“今天 听 她 说 那 句 话，我 才 明白，那 是 我 教 她 的。”",
+						"en": "\"Today, when I heard her say it, I finally understood that she learned it from me.\""
+					},
+					{
+						"zh": "陈静 低+下{lower} 头，看 着 自己 的 包。包 里 的 手机 没+有 再 响。",
+						"en": "Chen Jing lowered her head and looked at her bag. The phone inside did not buzz again."
+					}
+				],
+				[
+					{
+						"zh": "“下{next} 一 站{stop}，人民[rén mín]{people} 公园。” 广播 里 说。",
+						"en": "\"Next stop, People's Park,\" said the loudspeaker."
+					},
+					{
+						"zh": "“我 要 下车 了。” 老+人 站+起来，想+了+想，又 坐+下 了。",
+						"en": "\"This is my stop.\" The old man stood up, thought for a moment, and sat down again."
+					},
+					{
+						"zh": "“姑娘{young lady}，这个 蛋糕，你 愿意 吃 一点儿 吗？明天 它 就 不 新鲜 了。”",
+						"en": "\"Young lady, would you like some of this cake? Tomorrow it won't be fresh anymore.\""
+					},
+					{
+						"zh": "“现在？在 地铁 上？”",
+						"en": "\"Now? On the subway?\""
+					},
+					{
+						"zh": "“今天 还 剩 十 分钟。十 分钟 以后，就 不 是 她 的 生日 了。”",
+						"en": "\"There are ten minutes left of today. After that, it won't be her birthday anymore.\""
+					}
+				],
+				[
+					{
+						"zh": "于是，在 最后 一 班{[scheduled ride]} 地铁 上，两 个 陌生人[mò shēng rén]{stranger} 打开 了 一 个 蛋糕。",
+						"en": "And so, on the last subway train, two strangers opened a cake."
+					},
+					{
+						"zh": "蛋糕 上 写 着：“小雨，对不起。”",
+						"en": "On the cake was written: \"Xiaoyu, I'm sorry.\""
+					},
+					{
+						"zh": "陈静 看 了 很 久。然后 她 拿+出 手机，给 蛋糕 照 了 一 张 相[xiàng]{photo}。",
+						"en": "Chen Jing looked at it for a long time. Then she took out her phone and took a picture of the cake."
+					},
+					{
+						"zh": "“您 女儿 的 电话 号码 是 多少？” 她 问。",
+						"en": "\"What's your daughter's phone number?\" she asked."
+					},
+					{
+						"zh": "老+人 犹豫{hesitate} 了 一下，还是 告诉 了 她。",
+						"en": "The old man hesitated a little, and then he told her."
+					},
+					{
+						"zh": "陈静 把 照片 发 了 过去，只 写 了 一 句 话：“他 等 了 五 个 小时。”",
+						"en": "Chen Jing sent off the picture with just one line: \"He waited five hours.\""
+					}
+				],
+				[
+					{
+						"zh": "一 分钟，两 分钟，手机 没+有{no} 反应{reaction}。",
+						"en": "One minute, two minutes. No reaction."
+					},
+					{
+						"zh": "地铁 到 了 最后 一 站{stop}。门 开 的 时候，老+人 的 电话 响 了。",
+						"en": "The train reached the last station. When the doors opened, the old man's phone rang."
+					},
+					{
+						"zh": "“爸，” 电话 里 的 人 在{is ...ing} 哭，“您 在 哪儿？别 动，我 去 接 您。”",
+						"en": "\"Dad,\" said someone on the phone, crying, \"where are you? Don't move, I'm coming to get you.\""
+					},
+					{
+						"zh": "老+人 激动 得 说 不 出 话 来，只是 不+停{without stopping} 地 点+头{nod}。",
+						"en": "The old man was so moved that he could not speak. He just kept nodding."
+					}
+				],
+				[
+					{
+						"zh": "陈静 一+个+人 走+出 地铁 站{station}。外面 很 冷，天上[tiān shàng]{in the sky} 有 很 多 星星{stars}。",
+						"en": "Chen Jing walked out of the station alone. It was cold outside, and the sky was full of stars."
+					},
+					{
+						"zh": "她 拿+出 手机，给 母亲 重新 写 了 一 条 短信。",
+						"en": "She took out her phone and wrote her mother a new message."
+					},
+					{
+						"zh": "“妈，睡 了 吗？我 明天 就 回+家。”",
+						"en": "\"Mom, are you asleep? I'm coming home tomorrow.\""
+					},
+					{
+						"zh": "不+到{less than} 十 秒{second}，母亲 就 回答 了：“还 没 睡。你 想 吃 什么？”",
+						"en": "Less than ten seconds later, her mother replied. \"Not yet. What would you like to eat?\""
+					}
+				]
+			],
+			"questions": [
+				{
+					"question": "Why does the old man say he has no right to be angry?",
+					"options": [
+						"His daughter is ill",
+						"He came without an invitation",
+						"He used to put work first himself"
+					],
+					"answer": 2
+				},
+				{
+					"question": "What does Chen Jing do for him?",
+					"options": [
+						"She drives him home",
+						"She buys a new cake",
+						"She sends his daughter a photo of the cake"
+					],
+					"answer": 2
+				},
+				{
+					"question": "How does the evening change Chen Jing?",
+					"options": [
+						"She quits her job",
+						"She decides to visit her mother the next day",
+						"She buys a car"
+					],
+					"answer": 1
+				}
+			]
+		}
+	]
+}

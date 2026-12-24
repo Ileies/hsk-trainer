@@ -1,0 +1,222 @@
+{
+	"title": {
+		"zh": "最后 一 个 守塔人[shǒu tǎ rén]{keeper}",
+		"en": "The Last Lighthouse Keeper"
+	},
+	"hskLevel": 6,
+	"description": "A computer is about to replace the old man who has kept the light burning for thirty-seven years. One night remains.",
+	"words": {
+		"老魏": {
+			"pinyin": "Lǎo Wèi",
+			"en": "Old Wei"
+		},
+		"方舟": {
+			"pinyin": "Fāng Zhōu",
+			"en": "Fang Zhou"
+		}
+	},
+	"chapters": [
+		{
+			"paragraphs": [
+				[
+					{
+						"zh": "在 东海[Dōng hǎi]{East China Sea} 的 一 个 偏僻 的 岛屿 上，有 一 座 灯塔，已经 屹立[yì lì]{stand tall} 了 一+百{100} 二+十{20} 年。",
+						"en": "On a remote island in the East China Sea stands a lighthouse that has towered there for a hundred and twenty years."
+					},
+					{
+						"zh": "守塔人[shǒu tǎ rén]{keeper} 老魏 在 这里 度过 了 三+十+七{37} 个 春节，陪伴 他 的 只有 海鸥[hǎi ōu]{seagulls}、风浪[fēng làng]{wind and waves} 和 一 台 杂音[zá yīn]{static} 不断 的 收音机[shōu yīn jī]{radio}。",
+						"en": "Its keeper, Old Wei, had spent thirty-seven Spring Festivals there, with only the seagulls, the wind and waves and a crackling radio for company."
+					},
+					{
+						"zh": "今年 秋天，上级 派 来 了 一 位 工程师，名叫[míng jiào]{be named} 方舟，任务 是 安装 一 套 自动化[zì dòng huà]{automation} 系统。",
+						"en": "That autumn, his superiors sent an engineer by the name of Fang Zhou to install an automatic system."
+					},
+					{
+						"zh": "“以后 灯 会 自己 亮，自己 灭[miè]{go out}，出现 故障 还 会 自动 报警。” 方舟 兴致勃勃 地 介绍，“从此 再 也 不 需要 人 守 在 这里 了。”",
+						"en": "\"From now on the light will switch itself on and off, and if there's a fault it will send an alarm,\" explained Fang Zhou with great enthusiasm. \"Nobody will ever have to keep watch here again.\""
+					},
+					{
+						"zh": "话 一 出口{be spoken}，他 就 意识 到 不妥[bù tuǒ]{inappropriate}，尴尬 地 咳嗽 了 一 声。",
+						"en": "The moment the words were out, he realized how tactless they were, and he gave an embarrassed cough."
+					},
+					{
+						"zh": "老魏 倒[dào]{however} 不 介意[jiè yì]{mind}，慢吞吞[màn tūn tūn]{unhurriedly} 地 点燃[diǎn rán]{light} 了 一 支 烟[yān]{cigarette}：“好 事。这 种 苦，不 该 再 让 年轻人 吃。”",
+						"en": "But Old Wei did not mind. Unhurriedly he lit a cigarette. \"That's a good thing. No young person should have to put up with this hardship again.\""
+					}
+				],
+				[
+					{
+						"zh": "安装 进行 得 十分 顺利。",
+						"en": "The installation went very smoothly."
+					},
+					{
+						"zh": "闲暇[xián xiá]{leisure} 时，方舟 随手[suí shǒu]{casually} 翻阅[fān yuè]{leaf through} 起 灯塔 的 日志[rì zhì]{logbook}。",
+						"en": "In a quiet moment, Fang Zhou began to leaf through the lighthouse logbooks."
+					},
+					{
+						"zh": "厚厚[hòu hòu]{thick} 的 几+十{dozens of} 本，每 一 页 都 写 得 工工整整[gōng gōng zhěng zhěng]{neatly}：日期、风力[fēng lì]{wind force}、能见度[néng jiàn dù]{visibility}、过往[guò wǎng]{passing} 的 船只[chuán zhī]{vessels}。",
+						"en": "There were dozens of thick volumes, every page neatly written: the date, the force of the wind, the visibility, the passing ships."
+					},
+					{
+						"zh": "然而，每 隔[gé]{at intervals of} 几 页，就 会 出现 一 句 与 工作 毫不相干[háo bù xiāng gān]{totally unrelated} 的 话。",
+						"en": "Yet every few pages there was a sentence that had nothing whatsoever to do with work."
+					},
+					{
+						"zh": "“有 一 条 渔船[yú chuán]{fishing boat}，对{to, toward} 着 灯塔 鸣[míng]{sound} 了 三 声 笛[dí]{horn}。”",
+						"en": "\"A fishing boat sounded its horn three times at the lighthouse.\""
+					},
+					{
+						"zh": "“今天 又 是 三 声。”",
+						"en": "\"Three times again today.\""
+					},
+					{
+						"zh": "“大雾[dà wù]{thick fog}，没+有{did not} 看见 船，但是 听见 了。三 声。”",
+						"en": "\"Thick fog. Could not see a boat, but I heard it. Three times.\""
+					},
+					{
+						"zh": "“是 什么 人？” 方舟 好奇 地 问。",
+						"en": "\"Who was it?\" asked Fang Zhou, curious."
+					},
+					{
+						"zh": "老魏 摇+了+摇+头：“不 认识。三+十{30} 多 年 了，从来 没+有 见过 面{face}。”",
+						"en": "Old Wei shook his head. \"I don't know. In more than thirty years we've never met.\""
+					}
+				],
+				[
+					{
+						"zh": "系统 正式 启用[qǐ yòng]{put into use} 的 前夕[qián xī]{eve}，天气 骤然[zhòu rán]{suddenly} 恶化。",
+						"en": "On the eve of the system's launch, the weather suddenly turned."
+					},
+					{
+						"zh": "狂风[kuáng fēng]{gale} 夹杂 着 暴雨[bào yǔ]{rainstorm}，海浪[hǎi làng]{waves} 像 墙壁[qiáng bì]{walls} 一样 迎面[yíng miàn]{head-on} 扑+来{rush at}。",
+						"en": "A gale mixed with driving rain, and the waves came rushing in like walls."
+					},
+					{
+						"zh": "夜 里 十一 点，一 道 闪电 击中[jī zhòng]{strike} 了 设备，全 岛 顿时 陷入 一片[yī piàn]{all} 漆黑[qī hēi]{pitch black}。",
+						"en": "At eleven at night, lightning struck the equipment, and the whole island was plunged into darkness."
+					},
+					{
+						"zh": "方舟 手忙脚乱[shǒu máng jiǎo luàn]{frantically} 地 检查 线路[xiàn lù]{circuit}，屏幕 上 却 只有 一 行[háng]{line} 冷冰冰[lěng bīng bīng]{icy} 的 字：系统 错误。",
+						"en": "Fang Zhou frantically checked the circuits, but on the screen there was only one cold line: System error."
+					},
+					{
+						"zh": "“备用[bèi yòng]{backup} 电源[diàn yuán]{power supply} 也 烧坏[shāo huài]{burn out} 了！” 他 绝望[jué wàng]{desperately} 地 喊，“至少 要 等到 天亮[tiān liàng]{daybreak}！”",
+						"en": "\"The backup power is burned out, too!\" he shouted in despair. \"It'll take at least until daybreak!\""
+					},
+					{
+						"zh": "这时，风雨[fēng yǔ]{wind and rain} 之中 隐约 传来[chuán lái]{come through} 一 声 汽笛[qì dí]{ship's horn}，又 一 声，第+三 声 却 迟迟[chí chí]{for a long time} 没+有 响+起{sound}。",
+						"en": "Just then, through the storm, came the faint sound of a horn, and then another. But the third did not come."
+					}
+				],
+				[
+					{
+						"zh": "老魏 的 脸色[liǎn sè]{expression} 变 了。",
+						"en": "Old Wei's expression changed."
+					},
+					{
+						"zh": "他 二话不说[èr huà bù shuō]{without a word}，从 仓库 里 搬+出{carry out} 一 盏[zhǎn]{[lamp]} 生锈 的 旧 油灯[yóu dēng]{oil lamp}，用 袖子 擦+了+擦，扛 着 它 就 往 塔顶[tǎ dǐng]{top of the tower} 爬。",
+						"en": "Without a word he fetched a rusty old oil lamp from the storeroom, wiped it with his sleeve, hoisted it on his shoulder and began to climb to the top of the tower."
+					},
+					{
+						"zh": "二+百{200} 一+十+六{16} 级[jí]{step} 台阶，他 闭 着 眼睛 也 不 会 走 错。",
+						"en": "Two hundred and sixteen steps: he could have climbed them blindfolded."
+					},
+					{
+						"zh": "玻璃 被 风 震碎[zhèn suì]{shatter} 了 一 块{piece}，雨水[yǔ shuǐ]{rainwater} 直+往 里 灌。",
+						"en": "The wind had shattered a pane, and the rain came pouring in."
+					},
+					{
+						"zh": "方舟 用 身体 挡住[dǎng zhù]{block} 缺口，老魏 一 只[zhī]{[hand]} 手 护 着 火苗[huǒ miáo]{flame}，一 只[zhī]{[hand]} 手 一 下{[stroke]} 一 下{[stroke]} 地 转动[zhuàn dòng]{turn} 沉重 的 透镜[tòu jìng]{lens}。",
+						"en": "Fang Zhou blocked the gap with his body, while Old Wei sheltered the flame with one hand and turned the heavy lens with the other, stroke by stroke."
+					},
+					{
+						"zh": "微弱[wēi ruò]{faint} 的 光芒 划破[huá pò]{cut through} 黑暗[hēi àn]{darkness}，每 隔[gé]{at intervals of} 十 秒，闪烁[shǎn shuò]{flash} 一 次。",
+						"en": "A faint gleam cut through the darkness, flashing once every ten seconds."
+					},
+					{
+						"zh": "他们 就 这样 轮流 转[zhuàn]{turn} 了 一 夜，谁 也 没+有 说话。",
+						"en": "They took turns like this all night, and neither of them spoke."
+					}
+				],
+				[
+					{
+						"zh": "天亮[tiān liàng]{daybreak} 时，风 停 了。",
+						"en": "At daybreak the wind dropped."
+					},
+					{
+						"zh": "海面[hǎi miàn]{sea surface} 上 静静[jìng jìng]{quietly} 地 停泊 着 一 条 旧 渔船[yú chuán]{fishing boat}。",
+						"en": "On the water an old fishing boat lay quietly at anchor."
+					},
+					{
+						"zh": "一 位 白发苍苍[bái fà cāng cāng]{white-haired} 的 船长[chuán zhǎng]{captain} 踏[tà]{step} 上 码头，后面 跟 着 他 的 儿子 和 孙子。",
+						"en": "A white-haired captain stepped onto the pier, followed by his son and his grandson."
+					},
+					{
+						"zh": "“三+十+七{37} 年 前，我 差+点儿{almost} 死 在 这 片{[expanse]} 礁石[jiāo shí]{reef} 上，是 这 盏[zhǎn]{[lamp]} 灯 把 我 领+回+来{lead back} 的。” 他 说，“我 儿子 那天 刚刚 出生。”",
+						"en": "\"Thirty-seven years ago I nearly died on this reef, and it was this light that led me back,\" he said. \"My son had been born that very day.\""
+					},
+					{
+						"zh": "“所以 每 次 经过，我 都 鸣[míng]{sound} 三 声：我 一 声，妻子 一 声，孩子 一 声。”",
+						"en": "\"So every time I pass, I sound my horn three times: once for me, once for my wife, once for my child.\""
+					},
+					{
+						"zh": "“昨天 夜 里，喇叭 只 响+了 两 声，就 被 海水[hǎi shuǐ]{seawater} 泡[pào]{soak} 坏 了。”",
+						"en": "\"Last night the horn sounded only twice, and then the seawater ruined it.\""
+					},
+					{
+						"zh": "老魏 握 着 他 的 手，嘴唇 哆嗦 了 半天，才 说+出{say} 一 句 话：“我 以为…… 少{be missing} 了 一 个 人。”",
+						"en": "Old Wei held his hand. His lips trembled for a long while before he could say, \"I thought... that one of you was missing.\""
+					}
+				],
+				[
+					{
+						"zh": "一 个 星期 以后，新 的 系统 重新 启动[qǐ dòng]{start up}。",
+						"en": "A week later, the new system was started up again."
+					},
+					{
+						"zh": "方舟 离开 前，悄悄 在 程序 里 添加[tiān jiā]{add} 了 一 行[háng]{line}：凡是 听到 三 声 汽笛[qì dí]{ship's horn}，灯塔 就 多 闪[shǎn]{flash} 三 下{[times]}。",
+						"en": "Before Fang Zhou left, he quietly added one line to the program: whenever three blasts of a horn are heard, the lighthouse gives three extra flashes."
+					},
+					{
+						"zh": "在 说明 一 栏[lán]{column} 里，他 写+道[dào]{write}：“此 功能 与 工作 毫不相干[háo bù xiāng gān]{totally unrelated}，请 勿 删除。”",
+						"en": "In the comment field he wrote: \"This function has nothing whatsoever to do with work. Please do not delete.\""
+					}
+				]
+			],
+			"questions": [
+				{
+					"question": "What strange entries does Fang Zhou find in the logbook?",
+					"options": [
+						"Notes about a boat that sounds its horn three times",
+						"Complaints about the food",
+						"Letters to a wife"
+					],
+					"answer": 0
+				},
+				{
+					"question": "Why does Old Wei turn pale during the storm?",
+					"options": [
+						"The tower is collapsing",
+						"He hears only two blasts of the horn",
+						"He has lost his lamp"
+					],
+					"answer": 1
+				},
+				{
+					"question": "What do the three blasts stand for?",
+					"options": [
+						"Help, danger, fire",
+						"The three islands",
+						"The captain, his wife and his child"
+					],
+					"answer": 2
+				},
+				{
+					"question": "What does Fang Zhou leave behind?",
+					"options": ["A new oil lamp", "A useless line of code out of respect", "A broken system"],
+					"answer": 1
+				}
+			]
+		}
+	]
+}

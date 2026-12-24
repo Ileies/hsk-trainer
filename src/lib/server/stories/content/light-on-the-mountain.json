@@ -1,0 +1,478 @@
+{
+	"title": {
+		"zh": "山 上 的 灯",
+		"en": "The Light on the Mountain"
+	},
+	"hskLevel": 3,
+	"description": "Two friends lose their way on a mountain at night. An old man and his black dog open the door to them. A mystery in four chapters.",
+	"words": {
+		"小方": {
+			"pinyin": "Xiǎofāng",
+			"en": "Xiaofang"
+		},
+		"黑子": {
+			"pinyin": "Hēizi",
+			"en": "Heizi"
+		}
+	},
+	"chapters": [
+		{
+			"title": {
+				"zh": "上山",
+				"en": "The Way Up"
+			},
+			"paragraphs": [
+				[
+					{
+						"zh": "去年 秋天{autumn}，我 和 小方 去 北方 爬山。",
+						"en": "Last autumn, Xiaofang and I went hiking in the north."
+					},
+					{
+						"zh": "我们 住 在 山 下 的 一 个 小 宾馆 里。",
+						"en": "We stayed at a small guesthouse at the foot of the mountain."
+					},
+					{
+						"zh": "宾馆 的 阿姨 很 热情，早上 给 我们 做 了 面条 和 鸡蛋。",
+						"en": "The landlady was very warm. In the morning she made us noodles and eggs."
+					},
+					{
+						"zh": "“你们 打算 走 哪 条 路？” 她 问。",
+						"en": "\"Which path do you plan to take?\" she asked."
+					},
+					{
+						"zh": "“左边 那 条，听+说{hear that} 那边 的 花 很 漂亮。”",
+						"en": "\"The one on the left, we hear the flowers are beautiful there.\""
+					},
+					{
+						"zh": "阿姨 突然 不 笑 了。“下午 三 点 以前，一定 要 下山。”",
+						"en": "Suddenly she stopped smiling. \"You must be down before three in the afternoon.\""
+					},
+					{
+						"zh": "“为什么？”",
+						"en": "\"Why?\""
+					},
+					{
+						"zh": "“山 上 的 天气 变化 很 快。” 她 说，“而且，天黑{nightfall} 以后，左边 的 路 很 危险{dangerous}。”",
+						"en": "\"The weather changes fast up there,\" she said. \"And after dark, the left path is very dangerous.\""
+					}
+				],
+				[
+					{
+						"zh": "那天 的 天气 好 极 了，天 很 蓝，没+有{without} 云。",
+						"en": "The weather that day was perfect, the sky blue, without a cloud."
+					},
+					{
+						"zh": "我们 一边 爬，一边 唱歌，一边 照相{take photos}。",
+						"en": "We climbed, sang and took pictures."
+					},
+					{
+						"zh": "中午 十二{12} 点，我们 就 到 了 山 上 最 高 的 地方。",
+						"en": "At twelve noon we had already reached the top."
+					},
+					{
+						"zh": "“时间 还 早，” 小方 说，“我们 再 走 远 一点儿 吧。”",
+						"en": "\"It's still early,\" said Xiaofang. \"Let's walk a little farther.\""
+					},
+					{
+						"zh": "这+时候，一 只[zhī] 很 大 的 白 鸟 从 我们 头 上 飞+过{fly past}。",
+						"en": "Just then a big white bird flew over our heads."
+					},
+					{
+						"zh": "小方 是 一 个 特别 爱 照相{take photos} 的 人。",
+						"en": "Xiaofang loves taking pictures more than anything."
+					},
+					{
+						"zh": "他 拿 着 照相机，跟 着{following} 那 只[zhī] 鸟，离开 了 小 路。",
+						"en": "Holding his camera, he followed the bird and left the path."
+					},
+					{
+						"zh": "我 当然 也 跟 着{following} 他 去 了。",
+						"en": "And I, of course, followed him."
+					}
+				]
+			],
+			"questions": [
+				{
+					"question": "What does the landlady warn them about?",
+					"options": ["Wild birds", "Being on the mountain after dark", "The food on the mountain"],
+					"answer": 1
+				},
+				{
+					"question": "Why do they leave the path?",
+					"options": [
+						"They are looking for water",
+						"It starts to rain",
+						"Xiaofang wants to photograph a bird"
+					],
+					"answer": 2
+				}
+			]
+		},
+		{
+			"title": {
+				"zh": "天{sky} 黑 了",
+				"en": "Darkness Falls"
+			},
+			"paragraphs": [
+				[
+					{
+						"zh": "下午 四 点，我们 发现 找 不 到 路 了。",
+						"en": "At four in the afternoon, we realized that we could not find the path."
+					},
+					{
+						"zh": "“应该 向 南 走。” 小方 说。",
+						"en": "\"We should go south,\" said Xiaofang."
+					},
+					{
+						"zh": "“哪边{which way} 是 南？” 我 问。他 没+有 回答。",
+						"en": "\"Which way is south?\" I asked. He did not answer."
+					},
+					{
+						"zh": "太阳 不见 了，山 上 起 雾{fog} 了。",
+						"en": "The sun was gone, and fog came up on the mountain."
+					},
+					{
+						"zh": "五 米 以外{beyond} 的 东西，我们 都 看 不 清楚。",
+						"en": "We could not make out anything more than five meters away."
+					},
+					{
+						"zh": "“别 担心，手机 里 有 地图。”",
+						"en": "\"Don't worry, there's a map on my phone.\""
+					},
+					{
+						"zh": "小方 拿+出 手机，看 了 一会儿，脸 慢慢 变 白 了。",
+						"en": "Xiaofang took out his phone, looked at it for a while, and slowly his face turned pale."
+					},
+					{
+						"zh": "“没+有{no} 电 了。你 的 呢{[and...?]}？”",
+						"en": "\"The battery's dead. What about yours?\""
+					},
+					{
+						"zh": "“在 宾馆 的 桌子 上。” 我 说。",
+						"en": "\"It's on the table at the guesthouse,\" I said."
+					}
+				],
+				[
+					{
+						"zh": "天{sky} 越 来 越 黑，也 越 来 越 冷。",
+						"en": "It grew darker and darker, and colder and colder."
+					},
+					{
+						"zh": "我们 只 有 半 个 面包 和 一点儿 水。",
+						"en": "All we had was half a loaf of bread and a little water."
+					},
+					{
+						"zh": "“都 是 我 不 好，” 小方 说，“如果 我 没+有 去 照 那 只[zhī] 鸟……”",
+						"en": "\"It's all my fault,\" said Xiaofang. \"If I hadn't gone after that bird...\""
+					},
+					{
+						"zh": "“别 说 了，留{save} 点儿 力气{strength} 走 路。”",
+						"en": "\"Don't. Save your strength for walking.\""
+					},
+					{
+						"zh": "突然，我 听见 了 一 个 声音。",
+						"en": "Suddenly I heard a sound."
+					},
+					{
+						"zh": "“你 听！是 狗！”",
+						"en": "\"Listen! It's a dog!\""
+					},
+					{
+						"zh": "我们 向 那个 声音 走+去，走 了 大概{about} 十 分钟。",
+						"en": "We walked toward the sound for about ten minutes."
+					},
+					{
+						"zh": "雾{fog} 里 出现 了 一点儿 黄色 的 光{light}。",
+						"en": "A faint yellow light appeared in the fog."
+					},
+					{
+						"zh": "那 是 一 个 很 小 的 房子{house}，窗户 里 有 灯。",
+						"en": "It was a very small house with a light in the window."
+					}
+				]
+			],
+			"questions": [
+				{
+					"question": "Why can't they use a map?",
+					"options": [
+						"They lost the map in the fog",
+						"The map is wrong",
+						"One phone is empty, the other at the guesthouse"
+					],
+					"answer": 2
+				},
+				{
+					"question": "What leads them to the house?",
+					"options": ["A bird", "The barking of a dog", "A song"],
+					"answer": 1
+				}
+			]
+		},
+		{
+			"title": {
+				"zh": "老+人 和 狗",
+				"en": "The Old Man and the Dog"
+			},
+			"paragraphs": [
+				[
+					{
+						"zh": "我们 还 没+有 敲{knock} 门，门 就 开 了。",
+						"en": "We had not even knocked when the door opened."
+					},
+					{
+						"zh": "一 个 老+人 站 在 门口，旁边 是 一 只[zhī] 黑色 的 大 狗。",
+						"en": "An old man stood in the doorway, a big black dog beside him."
+					},
+					{
+						"zh": "“进+来 吧，” 他 说，“我 知道 你们 会 来。”",
+						"en": "\"Come in,\" he said. \"I knew you would come.\""
+					},
+					{
+						"zh": "“您 怎么 知道？” 小方 问。",
+						"en": "\"How did you know?\" asked Xiaofang."
+					},
+					{
+						"zh": "“黑子 告诉 我 的。” 老+人 看 了 看 狗。",
+						"en": "\"Heizi told me.\" The old man glanced at the dog."
+					}
+				],
+				[
+					{
+						"zh": "房子{house} 里 没+有{was no} 电视，也 没+有{was no} 电话，但是 非常 干净。",
+						"en": "There was no TV in the house, and no telephone, but it was very clean."
+					},
+					{
+						"zh": "老+人 给 我们 做 了 两 碗 面条。",
+						"en": "The old man made us two bowls of noodles."
+					},
+					{
+						"zh": "那 是 我 吃过 的 最 好吃 的 面条。",
+						"en": "They were the best noodles I have ever eaten."
+					},
+					{
+						"zh": "“您 一+个+人 住 在 这儿 吗？” 我 问。",
+						"en": "\"Do you live here all by yourself?\" I asked."
+					},
+					{
+						"zh": "“我 有 黑子。” 他 说，“以前，我 在 山 下 有 一 个 家，还 有 一 个 女儿。”",
+						"en": "\"I have Heizi,\" he said. \"I used to have a home at the foot of the mountain, and a daughter.\""
+					},
+					{
+						"zh": "“您 不 想{miss} 她 吗？”",
+						"en": "\"Don't you miss her?\""
+					},
+					{
+						"zh": "“每+天 都 想{miss}。但是 山 上 总是 有人 迷路，我 不 能 走{leave}。”",
+						"en": "\"Every day. But there is always someone getting lost up here. I can't leave.\""
+					}
+				],
+				[
+					{
+						"zh": "外面 开始 下{fall} 雪。黑子 睡 在 我 的 脚 边，很 暖和{warm}。",
+						"en": "Outside it began to snow. Heizi slept by my feet, nice and warm."
+					},
+					{
+						"zh": "“明天 早上，走 右边 的 路。” 老+人 说，“记住{remember}，别 走 左边。”",
+						"en": "\"Tomorrow morning, take the path on the right,\" said the old man. \"Remember, not the left one.\""
+					},
+					{
+						"zh": "“谢谢 您！我们 怎么 感谢{thank} 您 呢{[question]}？”",
+						"en": "\"Thank you! How can we ever repay you?\""
+					},
+					{
+						"zh": "他 想 了 很 久。",
+						"en": "He thought for a long time."
+					},
+					{
+						"zh": "“如果 遇到 我 女儿，告诉 她，那天 我 没+有 忘记 她 的 生日。”",
+						"en": "\"If you meet my daughter, tell her that I did not forget her birthday that day.\""
+					}
+				],
+				[
+					{
+						"zh": "第+二+天 我们 起床 的 时候，老+人 和 狗 都 不 在 了。",
+						"en": "When we got up the next day, the old man and the dog were gone."
+					},
+					{
+						"zh": "桌子 上 还 有 两 碗 热 面条。",
+						"en": "On the table stood two bowls of hot noodles."
+					},
+					{
+						"zh": "小方 写 了 一 张 字条{note}：“谢谢！”",
+						"en": "Xiaofang wrote a note: \"Thank you!\""
+					},
+					{
+						"zh": "他 把 字条{note} 跟 一+百{hundred} 块 钱 一起 放 在 碗 下面。",
+						"en": "He put it under the bowls together with a hundred yuan."
+					},
+					{
+						"zh": "然后，我们 走 了 右边 的 路。",
+						"en": "Then we took the path on the right."
+					}
+				]
+			],
+			"questions": [
+				{
+					"question": "Why does the old man stay on the mountain?",
+					"options": [
+						"He has no family",
+						"He helps people who get lost",
+						"He does not like the village"
+					],
+					"answer": 1
+				},
+				{
+					"question": "What message does he give them for his daughter?",
+					"options": [
+						"He will be home soon",
+						"She should sell the house",
+						"He did not forget her birthday"
+					],
+					"answer": 2
+				},
+				{
+					"question": "What do the friends leave behind?",
+					"options": ["A note and money", "Their camera", "A map"],
+					"answer": 0
+				}
+			]
+		},
+		{
+			"title": {
+				"zh": "一 张 旧 照片",
+				"en": "An Old Photograph"
+			},
+			"paragraphs": [
+				[
+					{
+						"zh": "中午，我们 终于 回到 了 宾馆。",
+						"en": "At noon we were finally back at the guesthouse."
+					},
+					{
+						"zh": "阿姨 跑+出来{run out}，差+点儿{almost} 哭 了：“你们 昨天 晚上 在 哪儿？”",
+						"en": "The landlady came running out, almost in tears. \"Where were you last night?\""
+					},
+					{
+						"zh": "“山 上 有 一 个 老+人 帮助 了 我们，” 小方 说，“他 有 一 只[zhī] 黑 狗。”",
+						"en": "\"An old man on the mountain helped us,\" said Xiaofang. \"He has a black dog.\""
+					},
+					{
+						"zh": "阿姨 手 里 的 盘子 掉{fall} 在 了 地[dì]{ground} 上。",
+						"en": "The plate in her hand fell to the floor."
+					},
+					{
+						"zh": "“你们 说 什么？”",
+						"en": "\"What did you say?\""
+					}
+				],
+				[
+					{
+						"zh": "她 走+进 房间，拿 来 了 一 张 很 旧 的 照片。",
+						"en": "She went into a room and brought out a very old photograph."
+					},
+					{
+						"zh": "照片 上 有 一 个 老+人、一 个 年轻 的 女人 和 一 只[zhī] 黑色 的 大 狗。",
+						"en": "It showed an old man, a young woman and a big black dog."
+					},
+					{
+						"zh": "“就+是{that's exactly} 他！” 我 说，“还 有 黑子！”",
+						"en": "\"That's him!\" I said. \"And Heizi!\""
+					},
+					{
+						"zh": "“这 个 女人 是 我，” 阿姨 说，“这 个 老+人 是 我 爸爸。”",
+						"en": "\"The woman is me,\" said the landlady. \"The old man is my father.\""
+					},
+					{
+						"zh": "“三+十{30} 年 以前，有 两 个 学生 在 山 上 迷路 了。”",
+						"en": "\"Thirty years ago, two students got lost on the mountain.\""
+					},
+					{
+						"zh": "“那天 晚上 下{fall} 大雪{heavy snow}，爸爸 带 着 黑子 去 找 他们。”",
+						"en": "\"It was snowing hard that night. Dad took Heizi and went looking for them.\""
+					},
+					{
+						"zh": "“学生 回+来 了。爸爸 和 黑子 没+有 回+来。”",
+						"en": "\"The students came back. Dad and Heizi did not.\""
+					}
+				],
+				[
+					{
+						"zh": "我们 都 不 说话 了。",
+						"en": "None of us said a word."
+					},
+					{
+						"zh": "“那天，” 我 小声 地 问，“是 不 是 您 的 生日？”",
+						"en": "\"That day,\" I asked quietly, \"was it your birthday?\""
+					},
+					{
+						"zh": "阿姨 看 着 我，眼睛 红 了：“你 怎么 知道？”",
+						"en": "The landlady looked at me, and her eyes turned red. \"How do you know?\""
+					},
+					{
+						"zh": "“他 让 我 告诉 您，他 没+有 忘记。”",
+						"en": "\"He asked me to tell you that he didn't forget.\""
+					}
+				],
+				[
+					{
+						"zh": "下午，我们 又 跟 阿姨 一起 上山 了。",
+						"en": "In the afternoon we went up the mountain again, together with her."
+					},
+					{
+						"zh": "那个 小 房子{house} 还 在，但是 门 坏 了，窗户 也 没+有 了。",
+						"en": "The little house was still there, but the door was broken and the windows were gone."
+					},
+					{
+						"zh": "里面 都 是 草 和 叶子{leaves}，很 多 年 没+有{no} 人 住 了。",
+						"en": "Inside it was all grass and leaves. Nobody had lived there for many years."
+					},
+					{
+						"zh": "“我们 是 不 是 找 错 了 地方？” 小方 说。",
+						"en": "\"Maybe we've got the wrong place,\" said Xiaofang."
+					},
+					{
+						"zh": "我 没+有 回答。我 在{is ...ing} 看 那 张 旧 桌子。",
+						"en": "I did not answer. I was looking at the old table."
+					},
+					{
+						"zh": "桌子 上 有 两 个 干净 的 碗。",
+						"en": "On the table stood two clean bowls."
+					},
+					{
+						"zh": "碗 下面，是 一+百{hundred} 块 钱 和 那 张 字条{note}。",
+						"en": "Under them were a hundred yuan and a thank-you note."
+					},
+					{
+						"zh": "很 远 的 地方，有 一 只[zhī] 狗 在{is ...ing} 叫{bark}。",
+						"en": "Somewhere far away, a dog was barking."
+					}
+				]
+			],
+			"questions": [
+				{
+					"question": "Who is the landlady?",
+					"options": ["The old man's daughter", "The old man's sister", "One of the lost students"],
+					"answer": 0
+				},
+				{
+					"question": "What happened thirty years ago?",
+					"options": [
+						"The father went to rescue two students and never returned",
+						"The house burned down",
+						"The landlady got lost"
+					],
+					"answer": 0
+				},
+				{
+					"question": "What proves that the friends were really there?",
+					"options": [
+						"The photograph",
+						"The dog's footprints",
+						"The bowls, the money and the note"
+					],
+					"answer": 2
+				}
+			]
+		}
+	]
+}

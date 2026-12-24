@@ -1,0 +1,502 @@
+{
+	"title": {
+		"zh": "寄 错 的 信",
+		"en": "Letters to the Wrong Address"
+	},
+	"hskLevel": 4,
+	"description": "Every month, a letter arrives for a woman who no longer lives here. One day Zhou Hai answers it. A story in four chapters.",
+	"words": {
+		"周海": {
+			"pinyin": "Zhōu Hǎi",
+			"en": "Zhou Hai"
+		},
+		"林": {
+			"pinyin": "Lín",
+			"en": "Lin"
+		},
+		"林秀": {
+			"pinyin": "Lín Xiù",
+			"en": "Lin Xiu"
+		},
+		"春生": {
+			"pinyin": "Chūnshēng",
+			"en": "Chunsheng"
+		}
+	},
+	"chapters": [
+		{
+			"title": {
+				"zh": "第一 封 信",
+				"en": "The First Letter"
+			},
+			"paragraphs": [
+				[
+					{
+						"zh": "周海 是 一 个 翻译，去年 冬天 搬+进 了 一 个 旧 小区[xiǎo qū]{residential area}。",
+						"en": "Zhou Hai was a translator. Last winter he moved into an old apartment complex."
+					},
+					{
+						"zh": "房子 很 小，但是 阳光 很 好，价格 也 合适。",
+						"en": "The apartment was small, but it was sunny and the price was right."
+					},
+					{
+						"zh": "他 性格 安静，平时 除了 工作 和 散步，几乎 不 跟 别人 来往[lái wǎng]{have contact}。",
+						"en": "He was a quiet man. Apart from work and walks, he had hardly any contact with others."
+					}
+				],
+				[
+					{
+						"zh": "搬+进+来 的 第+二 个 星期，他 收+到{receive} 了 一 封 信。",
+						"en": "In his second week there, he received a letter."
+					},
+					{
+						"zh": "现在 还 有 谁 写 信 呢{[question]}？他 好奇{curious} 地 看 了 看 信封{envelope}。",
+						"en": "Who still writes letters nowadays? Curious, he looked at the envelope."
+					},
+					{
+						"zh": "地址 完全 正确，可是 名字 不对{wrong}：“林秀 收”。",
+						"en": "The address was entirely correct, but the name was wrong: \"For Lin Xiu\"."
+					},
+					{
+						"zh": "周海 去 问 房东{landlord}。房东{landlord} 说，林 奶奶 以前 住 在 这里，半 年 前 已经 去世{pass away} 了。",
+						"en": "Zhou Hai asked the landlord. The landlord said that Grandma Lin used to live here and had passed away six months ago."
+					},
+					{
+						"zh": "信封{envelope} 上 没+有{was no} 寄信人[jì xìn rén]{sender} 的 地址，所以 他 没+有 办法 把 信 寄 回+去。",
+						"en": "There was no sender's address on the envelope, so he had no way of sending it back."
+					},
+					{
+						"zh": "他 把 信 放+进 抽屉{drawer}，很 快 就 忘+了 这 件 事。",
+						"en": "He put the letter in a drawer and soon forgot about it."
+					}
+				],
+				[
+					{
+						"zh": "可是 一 个 月{month} 以后，又 来 了 一 封。",
+						"en": "But a month later, another one came."
+					},
+					{
+						"zh": "然后 是 第+三 封、第+四 封。",
+						"en": "Then a third, and a fourth."
+					},
+					{
+						"zh": "每 个 月{month} 五 号{[date]}，准时 得 像 地铁 一样。",
+						"en": "On the fifth of every month, as punctual as the subway."
+					},
+					{
+						"zh": "第+五 封 信 到 的 时候，周海 坐 在 桌子 前面，犹豫{hesitate} 了 很 久。",
+						"en": "When the fifth letter arrived, Zhou Hai sat at his desk and hesitated for a long time."
+					},
+					{
+						"zh": "“打开 别人 的 信 是 不对{wrong} 的。” 他 对{to, toward} 自己 说，“但是，如果 是 重要 的 事 呢{[question]}？”",
+						"en": "\"It's wrong to open other people's letters,\" he told himself. \"But what if it's something important?\""
+					},
+					{
+						"zh": "最后，他 打开 了 第一 封。",
+						"en": "In the end, he opened the first one."
+					}
+				]
+			],
+			"questions": [
+				{
+					"question": "Why does Zhou Hai not send the letter back?",
+					"options": [
+						"He has no stamps",
+						"The landlord forbids it",
+						"There is no sender's address"
+					],
+					"answer": 2
+				},
+				{
+					"question": "What do we learn about Lin Xiu?",
+					"options": [
+						"She died half a year ago",
+						"She moved to another city",
+						"She is the landlord's sister"
+					],
+					"answer": 0
+				},
+				{
+					"question": "What is remarkable about the letters?",
+					"options": [
+						"They are all empty",
+						"They arrive on the same day every month",
+						"They are written in English"
+					],
+					"answer": 1
+				}
+			]
+		},
+		{
+			"title": {
+				"zh": "春生",
+				"en": "Chunsheng"
+			},
+			"paragraphs": [
+				[
+					{
+						"zh": "“姐姐，你 好！” 信 是 这样 开始 的。",
+						"en": "\"Dear sister,\" the letter began."
+					},
+					{
+						"zh": "“我 的 腿 比 去年 好 多 了，不用 担心。院子[yuàn zi]{yard} 里 的 苹果 树 今年 结[jiē]{bear (fruit)} 了 很 多 苹果。”",
+						"en": "\"My leg is much better than last year, don't worry. The apple tree in the yard bore lots of apples this year.\""
+					},
+					{
+						"zh": "“你 的 眼睛 怎么样 了？如果 看 字 太 累，就 请{invite, ask} 邻居 读 给 你 听。”",
+						"en": "\"How are your eyes? If reading is too tiring, ask a neighbor to read to you.\""
+					},
+					{
+						"zh": "“我 知道 你 不 方便 写 信，没关系，我 写 给 你 就 行 了。”",
+						"en": "\"I know it's not easy for you to write. That's all right, I'll do the writing.\""
+					},
+					{
+						"zh": "“我们 俩 这么 大 年龄 了，能 知道 对方[duì fāng]{the other person} 还 活 着，就 很 幸福。弟弟 春生。”",
+						"en": "\"At our age, simply knowing that the other is still alive is happiness. Your brother, Chunsheng.\""
+					}
+				],
+				[
+					{
+						"zh": "周海 又 打开 了 其他 的 信。",
+						"en": "Zhou Hai opened the other letters, too."
+					},
+					{
+						"zh": "春生 住 在 离 这里 两+千{2000} 公里 的 农村，一+个+人 生活。",
+						"en": "Chunsheng lived alone in the countryside, two thousand kilometers away."
+					},
+					{
+						"zh": "他 写 天气，写 他 养{keep} 的 两 只[zhī] 羊[yáng]{sheep}，写 小时候 的 回忆。",
+						"en": "He wrote about the weather, about the two sheep he kept, about childhood memories."
+					},
+					{
+						"zh": "“你 还 记得 吗？那 年 冬天 没+有 吃 的，你 把 自己 的 饺子 都 给 了 我，说 你 不 饿。”",
+						"en": "\"Do you remember? That winter when there was nothing to eat, you gave me all your dumplings and said you weren't hungry.\""
+					},
+					{
+						"zh": "“我 当时 相信 了。后来 我 才 知道，你 晚上 饿 得 睡 不 着[zháo]{fall asleep}。”",
+						"en": "\"I believed you then. Only later did I find out that you were too hungry to sleep that night.\""
+					},
+					{
+						"zh": "周海 读 着 读 着，眼睛 湿 了。",
+						"en": "As Zhou Hai read on, his eyes grew moist."
+					}
+				],
+				[
+					{
+						"zh": "春生 不 知道 姐姐 已经 不 在 了。没+有{no} 人 通知 他。",
+						"en": "Chunsheng did not know that his sister was gone. Nobody had told him."
+					},
+					{
+						"zh": "周海 应该 告诉 他 真相[zhēn xiàng]{truth}。他 拿+出 纸 和 笔，写+下{write down}：“春生 先生，很 抱歉……”",
+						"en": "Zhou Hai ought to tell him the truth. He took out paper and pen and wrote, \"Dear Chunsheng, I'm very sorry...\""
+					},
+					{
+						"zh": "写+到 这里，他 停+下来{stop} 了。",
+						"en": "There he stopped."
+					},
+					{
+						"zh": "一 个 八+十{80} 岁 的 老+人，一+个+人 住 在 农村，收+到{receive} 这样 一 封 信，会 怎么样？",
+						"en": "An eighty-year-old man, alone in the countryside, receiving a letter like this: what would happen to him?"
+					},
+					{
+						"zh": "他 把 纸 扔+进 垃圾桶，重新 拿 了 一 张。",
+						"en": "He threw the paper into the trash and took a new sheet."
+					},
+					{
+						"zh": "“弟弟，你 好！” 他 慢慢 地 写。",
+						"en": "\"Dear brother,\" he wrote slowly."
+					}
+				]
+			],
+			"questions": [
+				{
+					"question": "Who writes the letters?",
+					"options": ["Lin Xiu's younger brother", "Lin Xiu's son", "An old friend of Zhou Hai"],
+					"answer": 0
+				},
+				{
+					"question": "What did the sister do as a child?",
+					"options": [
+						"She gave him all her dumplings and went hungry",
+						"She taught him to write",
+						"She planted the apple tree"
+					],
+					"answer": 0
+				},
+				{
+					"question": "What does Zhou Hai finally do?",
+					"options": [
+						"He answers as if he were the sister",
+						"He tells the truth",
+						"He throws the letters away"
+					],
+					"answer": 0
+				}
+			]
+		},
+		{
+			"title": {
+				"zh": "一 年 的 信",
+				"en": "A Year of Letters"
+			},
+			"paragraphs": [
+				[
+					{
+						"zh": "从 那 以后，周海 每 个 月{month} 都 给 春生 写 一 封 信。",
+						"en": "From then on, Zhou Hai wrote to Chunsheng once a month."
+					},
+					{
+						"zh": "开始 的 时候，他 十分 紧张，害怕 自己 说 错 话。",
+						"en": "At first he was very nervous and afraid of saying something wrong."
+					},
+					{
+						"zh": "他 解释 说：“我 眼睛 不 好，这 些 信 是 请{ask} 邻居 帮 我 写 的。”",
+						"en": "He explained, \"My eyes are bad, so I've asked a neighbor to write these letters for me.\""
+					},
+					{
+						"zh": "春生 高兴 极 了：“姐姐，你 终于 回 信 了！请 替[tì]{on behalf of} 我 感谢 你 的 邻居！”",
+						"en": "Chunsheng was overjoyed. \"Sister, you've finally written back! Please thank your neighbor for me!\""
+					}
+				],
+				[
+					{
+						"zh": "为了 写+好{write well} 信，周海 开始 注意 生活 里 的 小+事{little things}。",
+						"en": "To have something good to write, Zhou Hai began to pay attention to the little things in life."
+					},
+					{
+						"zh": "以前 他 从来 不 知道 楼下 的 花 是 什么 颜色，现在 他 知道 了。",
+						"en": "He had never known what color the flowers downstairs were. Now he did."
+					},
+					{
+						"zh": "他 向 邻居+们 打听[dǎ ting]{ask about} 林 奶奶 以前 的 事，大家 都 很 愿意 聊天。",
+						"en": "He asked the neighbors about Grandma Lin's past, and they were all happy to chat."
+					},
+					{
+						"zh": "“她 脾气 不 小，但是 心 很 软。” 一 个 阿姨 说。",
+						"en": "\"She had quite a temper, but a soft heart,\" said one woman."
+					},
+					{
+						"zh": "“她 每 年 都 做 苹果 酱[jiàng]{jam}，送 给 整个 楼 的 人。” 另 一 个 说。",
+						"en": "\"Every year she made apple jam for the whole building,\" said another."
+					},
+					{
+						"zh": "慢慢 地，邻居+们 开始 请{invite, ask} 他 吃+饭，他 也 开始 帮 他们 修理{repair} 电脑。",
+						"en": "Little by little the neighbors began to invite him for meals, and he began to repair their computers."
+					},
+					{
+						"zh": "周海 发现，这个 冬天 没+有 去年 那么 冷。",
+						"en": "Zhou Hai noticed that this winter was not as cold as the last."
+					}
+				],
+				[
+					{
+						"zh": "有 一 次，他 工作 上 遇到 了 很 大 的 困难，差+点儿{almost} 想 放弃。",
+						"en": "Once he ran into serious trouble at work and was close to giving up."
+					},
+					{
+						"zh": "他 在 信 里 写：“弟弟，如果 一 个 人 很 累，应该 继续，还是{or} 应该 停+下来{stop}？”",
+						"en": "He wrote in a letter, \"Brother, if a person is very tired, should they go on, or should they stop?\""
+					},
+					{
+						"zh": "春生 的 回答 只 有 一 行[háng]{line}：“姐姐，你 以前 告诉 我：累 了 就 坐+一+会儿{sit for a while}，但是 要 坐 在 路 边，别 回+家。”",
+						"en": "Chunsheng's answer was just one line: \"Sister, you once told me: when you're tired, sit down for a while, but sit by the road, don't go home.\""
+					},
+					{
+						"zh": "周海 把 这 句 话 挂 在 了 墙 上。",
+						"en": "Zhou Hai hung that sentence on his wall."
+					}
+				],
+				[
+					{
+						"zh": "第+二 年 春天[chūn tiān]{spring}，又 一 封 信 到 了。",
+						"en": "The following spring, another letter arrived."
+					},
+					{
+						"zh": "“姐姐，医生 说 我 的 腿 好 多 了，可以 坐 火车 了。”",
+						"en": "\"Sister, the doctor says my leg is much better and I can take the train.\""
+					},
+					{
+						"zh": "“下{next} 个 月{month} 五 号{[date]}，我 去 看{see, visit} 你。”",
+						"en": "\"On the fifth of next month, I'm coming to see you.\""
+					},
+					{
+						"zh": "信 从 周海 的 手里 掉 了 下来。",
+						"en": "The letter slipped from Zhou Hai's hand."
+					}
+				]
+			],
+			"questions": [
+				{
+					"question": "How does Zhou Hai explain the unfamiliar handwriting?",
+					"options": [
+						"A neighbor writes for the sister",
+						"The sister uses a computer",
+						"He says nothing about it"
+					],
+					"answer": 0
+				},
+				{
+					"question": "How does writing the letters change his life?",
+					"options": [
+						"He moves to the countryside",
+						"He loses his job",
+						"He gets to know his neighbors"
+					],
+					"answer": 2
+				},
+				{
+					"question": "Why does he drop the letter?",
+					"options": ["Chunsheng is ill", "Chunsheng announces his visit", "The letter is a bill"],
+					"answer": 1
+				}
+			]
+		},
+		{
+			"title": {
+				"zh": "五 号{[date]}",
+				"en": "The Fifth"
+			},
+			"paragraphs": [
+				[
+					{
+						"zh": "那 三+十{30} 天，周海 几乎 没+有 睡+过{have slept} 一 个 好 觉[jiào]{sleep}。",
+						"en": "In those thirty days, Zhou Hai hardly had one good night's sleep."
+					},
+					{
+						"zh": "他 写 了 十 几 封 道歉 的 信，一 封 都 没+有 寄+出去{send out}。",
+						"en": "He wrote more than ten letters of apology and did not send a single one."
+					},
+					{
+						"zh": "五 号{[date]} 下午，他 站 在 火车站 的 出口{exit}，手里 拿 着 一 张 纸，上面 写 着 “春生”。",
+						"en": "On the afternoon of the fifth, he stood at the station exit holding a piece of paper that said \"Chunsheng\"."
+					}
+				],
+				[
+					{
+						"zh": "人 越 来 越 少。最后，一 个 又{both} 矮 又{and} 瘦 的 老+人 走 了 过来。",
+						"en": "The crowd grew thinner. Finally, a short, thin old man came toward him."
+					},
+					{
+						"zh": "他 背[bēi]{carry on one's back} 着 一 个 大 包，手里 拿 着 一 袋[dài]{bag of} 苹果。",
+						"en": "He carried a big bag on his back and a sack of apples in his hand."
+					},
+					{
+						"zh": "“您 是…… 春生 爷爷 吗？”",
+						"en": "\"Are you... Grandpa Chunsheng?\""
+					},
+					{
+						"zh": "“你 就+是 那个 邻居 吧？” 老+人 看 着 他，笑 了，“你 比 我 想+的{imagined} 年轻。”",
+						"en": "\"You must be the neighbor.\" The old man looked at him and smiled. \"You're younger than I imagined.\""
+					},
+					{
+						"zh": "周海 的 脸 一下子[yī xià zi]{all at once} 红 了。他 准备 了 一 个 月{month} 的 话，现在 一 句 也 想 不 起来{recall}。",
+						"en": "Zhou Hai blushed at once. He had been preparing his words for a month, and now he could not remember a single one."
+					},
+					{
+						"zh": "“对不起，” 他 终于 说，“我 骗 了 您。您 的 姐姐 她……”",
+						"en": "\"I'm sorry,\" he finally said. \"I deceived you. Your sister, she...\""
+					},
+					{
+						"zh": "“我 知道。” 老+人 平静{calm} 地 说。",
+						"en": "\"I know,\" said the old man calmly."
+					}
+				],
+				[
+					{
+						"zh": "周海 吃惊 地 抬+起{raise} 头。",
+						"en": "Zhou Hai looked up in astonishment."
+					},
+					{
+						"zh": "“我 姐姐 不 认识 字。” 春生 说，“她 一辈子{all her life} 都 没+有 学+会。以前 都 是 一 个 老 邻居 读 信 给 她 听，后来 那个 邻居 也 搬+走 了。”",
+						"en": "\"My sister couldn't read,\" said Chunsheng. \"She never learned in all her life. An old neighbor used to read my letters to her, but he moved away, too.\""
+					},
+					{
+						"zh": "“可是 您 的 第一 封 信 里 说，她 眼睛 不 好，‘看 字 太 累’。”",
+						"en": "\"But in your first letter you wrote that her eyes were bad and that reading was too tiring.\""
+					},
+					{
+						"zh": "“那 句 话 是 我 跟 姐姐 开{make} 的 玩笑[wán xiào]{joke}。姐姐 听到 了 会 笑，别人 看到 了 会 相信。”",
+						"en": "\"That line was a joke between my sister and me. She would have laughed at it. Anyone else would have believed it.\""
+					},
+					{
+						"zh": "“那 您 为什么 还 继续 给 我 写 信？”",
+						"en": "\"Then why did you go on writing to me?\""
+					}
+				],
+				[
+					{
+						"zh": "老+人 把 苹果 放 在 地[dì]{ground} 上，想+了+想。",
+						"en": "The old man set the apples down and thought for a moment."
+					},
+					{
+						"zh": "“收+到{receive} 你 的 第一 封 信，我 哭 了 一 个 晚上。我 知道，姐姐 走{pass away} 了。”",
+						"en": "\"When I got your first letter, I cried a whole night. I knew then that my sister was gone.\""
+					},
+					{
+						"zh": "“第+二+天 早上，我 又 读 了 一 遍。写 信 的 这个 人，不 认识 我，却 害怕 我 伤心。”",
+						"en": "\"The next morning I read it again. Whoever wrote this did not know me, and yet was afraid that I would be sad.\""
+					},
+					{
+						"zh": "“我 想，这个 世界 上，又 有 一 个 人 关心 我 是 不 是 还 活 着 了。”",
+						"en": "\"I thought: once again there is someone in this world who cares whether I'm still alive.\""
+					},
+					{
+						"zh": "周海 说 不 出 话 来。他 接+过{take} 老+人 的 包，发现 那个 包 非常 重{heavy}。",
+						"en": "Zhou Hai could not speak. He took the old man's bag and noticed how heavy it was."
+					},
+					{
+						"zh": "“里面 是 什么？”",
+						"en": "\"What's in it?\""
+					},
+					{
+						"zh": "“苹果 酱[jiàng]{jam}。姐姐 的 做法[zuò fǎ]{way of making}。” 老+人 说，“给 整个 楼 的 人。”",
+						"en": "\"Apple jam. My sister's recipe,\" said the old man. \"For the whole building.\""
+					}
+				],
+				[
+					{
+						"zh": "他们 一起 走+出 火车站。外面 的 阳光 很 好。",
+						"en": "They walked out of the station together. The sun was shining outside."
+					},
+					{
+						"zh": "“对了{by the way}，” 老+人 说，“以后 写 信，别 叫{call} 我 ‘弟弟’ 了。”",
+						"en": "\"By the way,\" said the old man, \"when you write from now on, stop calling me 'brother'.\""
+					},
+					{
+						"zh": "“那 我 叫{call} 您 什么？”",
+						"en": "\"Then what should I call you?\""
+					},
+					{
+						"zh": "“叫{call} 爷爷。”",
+						"en": "\"Grandpa.\""
+					}
+				]
+			],
+			"questions": [
+				{
+					"question": "How did Chunsheng know the truth?",
+					"options": [
+						"The landlord had called him",
+						"His sister could not read or write",
+						"He saw a photo of Zhou Hai"
+					],
+					"answer": 1
+				},
+				{
+					"question": "Why did he continue to write?",
+					"options": [
+						"He wanted to catch a liar",
+						"Someone cared about him again",
+						"He needed money"
+					],
+					"answer": 1
+				},
+				{
+					"question": "What is in the heavy bag?",
+					"options": ["Old letters", "Apple jam for the whole building", "Books"],
+					"answer": 1
+				}
+			]
+		}
+	]
+}

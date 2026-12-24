@@ -1,0 +1,151 @@
+{
+	"title": {
+		"zh": "考试 的 早上",
+		"en": "The Morning of the Exam"
+	},
+	"hskLevel": 2,
+	"description": "Xiao Bai opens his eyes and it is already eight o'clock. The exam starts at eight thirty!",
+	"words": {
+		"小白": {
+			"pinyin": "Xiǎobái",
+			"en": "Xiao Bai"
+		}
+	},
+	"chapters": [
+		{
+			"paragraphs": [
+				[
+					{
+						"zh": "小白 睡 得 非常 好。",
+						"en": "Xiao Bai was sleeping very well."
+					},
+					{
+						"zh": "他 看 了 看 手机：八 点！",
+						"en": "He looked at his phone: eight o'clock!"
+					},
+					{
+						"zh": "“八 点 半{half} 有 考试！”",
+						"en": "\"The exam is at eight thirty!\""
+					}
+				],
+				[
+					{
+						"zh": "他 两 分钟 就 穿 好 了 衣服。",
+						"en": "It took him just two minutes to get dressed."
+					},
+					{
+						"zh": "他 没+有{did not} 洗{wash} 脸{face}，也 没+有{did not} 吃 早饭[zǎo fàn]{breakfast}。",
+						"en": "He didn't wash his face, and he didn't eat breakfast either."
+					},
+					{
+						"zh": "“你 去 哪儿？” 妈妈 问。",
+						"en": "\"Where are you going?\" asked his mother."
+					},
+					{
+						"zh": "“去 考试！再见！”",
+						"en": "\"To the exam! Bye!\""
+					},
+					{
+						"zh": "“但是 今天……”",
+						"en": "\"But today...\""
+					},
+					{
+						"zh": "小白 已经 出+去 了。",
+						"en": "Xiao Bai was already out the door."
+					}
+				],
+				[
+					{
+						"zh": "公共汽车 太 慢 了，所以 他 跑+着{running} 去 学校。",
+						"en": "The bus was too slow, so he ran to school."
+					},
+					{
+						"zh": "外面 正在 下{fall} 雪，路 上 人 很 少。",
+						"en": "It was snowing outside, and there were few people on the road."
+					},
+					{
+						"zh": "小白 想：“为什么 今天 人 这么 少？”",
+						"en": "Xiao Bai thought, \"Why are there so few people today?\""
+					},
+					{
+						"zh": "八 点 二+十+八{28} 分，他 到 了 教室。",
+						"en": "At eight twenty-eight, he reached the classroom."
+					},
+					{
+						"zh": "教室 里 没+有{was no} 人！",
+						"en": "There was nobody in the classroom!"
+					},
+					{
+						"zh": "“大家 都 还 没 起床 吗？” 他 笑 了。",
+						"en": "\"Is everybody still in bed?\" He laughed."
+					}
+				],
+				[
+					{
+						"zh": "他 坐+下，准备 好 了 笔{pen}。",
+						"en": "He sat down and got his pen ready."
+					},
+					{
+						"zh": "等 了 十 分钟，没+有{no} 老师 来。",
+						"en": "He waited ten minutes. No teacher came."
+					},
+					{
+						"zh": "等 了 二+十{20} 分钟，同学 也 没+有{did not} 来。",
+						"en": "He waited twenty minutes. No classmates came either."
+					},
+					{
+						"zh": "这+时候，门 开 了。",
+						"en": "Just then, the door opened."
+					},
+					{
+						"zh": "一 个 老师 进+来 问：“同学，你 在 这儿 做 什么？”",
+						"en": "A teacher came in and asked, \"What are you doing here?\""
+					},
+					{
+						"zh": "“我 在{is ...ing} 等 考试 开始。”",
+						"en": "\"I'm waiting for the exam to start.\""
+					},
+					{
+						"zh": "“考试？今天 是 星期+天！”",
+						"en": "\"The exam? Today is Sunday!\""
+					}
+				],
+				[
+					{
+						"zh": "小白 回到{back to} 家，妈妈 正在 喝 咖啡。",
+						"en": "When Xiao Bai got back home, his mother was drinking coffee."
+					},
+					{
+						"zh": "“我 想 告诉 你，” 妈妈 笑+着 说，“但是 你 跑 得 太 快 了。”",
+						"en": "\"I wanted to tell you,\" said his mother with a smile, \"but you ran too fast.\""
+					}
+				]
+			],
+			"questions": [
+				{
+					"question": "Why was the classroom empty?",
+					"options": [
+						"It was Sunday",
+						"Everyone was late because of the snow",
+						"The exam was in another room"
+					],
+					"answer": 0
+				},
+				{
+					"question": "What did his mother try to do?",
+					"options": [
+						"Tell him there was no exam",
+						"Give him money for the bus",
+						"Drive him to school"
+					],
+					"answer": 0
+				},
+				{
+					"question": "How did Xiao Bai get to school?",
+					"options": ["By bus", "By bicycle", "He ran"],
+					"answer": 2
+				}
+			]
+		}
+	]
+}

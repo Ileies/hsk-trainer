@@ -1,0 +1,488 @@
+{
+	"title": {
+		"zh": "消失 的 名画[míng huà]{famous painting}",
+		"en": "The Vanished Painting"
+	},
+	"hskLevel": 5,
+	"description": "A famous painting disappears from a locked museum overnight. No broken window, no alarm. A detective story in four chapters.",
+	"words": {
+		"秦": {
+			"pinyin": "Qín",
+			"en": "Qin"
+		},
+		"沈": {
+			"pinyin": "Shěn",
+			"en": "Shen"
+		},
+		"罗": {
+			"pinyin": "Luó",
+			"en": "Luo"
+		},
+		"小叶": {
+			"pinyin": "Xiǎo Yè",
+			"en": "Xiao Ye"
+		},
+		"警官": {
+			"pinyin": "jǐng guān",
+			"en": "officer"
+		},
+		"馆长": {
+			"pinyin": "guǎn zhǎng",
+			"en": "director"
+		},
+		"画家": {
+			"pinyin": "huà jiā",
+			"en": "painter"
+		}
+	},
+	"chapters": [
+		{
+			"title": {
+				"zh": "空白[kòng bái]{blank} 的 墙",
+				"en": "The Empty Wall"
+			},
+			"paragraphs": [
+				[
+					{
+						"zh": "星期+一 早上 七 点 半，城市 博物馆 的 电话 吵醒[chǎo xǐng]{wake up} 了 秦 警官。",
+						"en": "At half past seven on Monday morning, a call from the City Museum woke Officer Qin."
+					},
+					{
+						"zh": "“《雪夜[xuě yè]{snowy night}》 不见 了！” 沈 馆长 的 声音 在 发抖。",
+						"en": "\"'Snowy Night' is gone!\" Director Shen's voice was trembling."
+					},
+					{
+						"zh": "《雪夜[xuě yè]{snowy night}》 是 三+百{300} 年 前 的 作品，价值 至少 八+千+万{80 million}，是 博物馆 最 宝贵 的 财产。",
+						"en": "\"Snowy Night\" is three hundred years old, worth at least eighty million, and the museum's most precious possession."
+					},
+					{
+						"zh": "二+十{20} 分钟 后，秦 警官 站 在 了 三 楼 的 展厅[zhǎn tīng]{exhibition hall} 里。",
+						"en": "Twenty minutes later, Officer Qin stood in the exhibition hall on the third floor."
+					},
+					{
+						"zh": "墙 上 只 剩+下{remain} 一 块{piece} 浅色[qiǎn sè]{light-colored} 的 长方形[cháng fāng xíng]{rectangle}。",
+						"en": "All that was left on the wall was a pale rectangle."
+					},
+					{
+						"zh": "“昨天 晚上 最后 看见 这 幅{[picture]} 画{painting} 的 人 是 谁？” 他 问。",
+						"en": "\"Who was the last to see the painting last night?\" he asked."
+					},
+					{
+						"zh": "“是 我。” 保安[bǎo ān]{security guard} 老 罗 往 前 走+了 一 步{step}，“十 点 我 检查 的 时候，它 还 在 墙 上。”",
+						"en": "\"I was.\" The guard, old Luo, stepped forward. \"When I made my round at ten, it was still on the wall.\""
+					},
+					{
+						"zh": "“六 点 我 再 来 的 时候，墙 已经 空[kōng]{empty} 了。”",
+						"en": "\"When I came again at six, the wall was empty.\""
+					}
+				],
+				[
+					{
+						"zh": "秦 警官 仔细 观察 了 四周[sì zhōu]{all around}。",
+						"en": "Officer Qin examined the surroundings carefully."
+					},
+					{
+						"zh": "窗户 完好[wán hǎo]{intact}，门 锁 也 没+有{no} 被 破坏 的 痕迹[hén jì]{trace}。",
+						"en": "The windows were intact, and the door lock showed no sign of damage."
+					},
+					{
+						"zh": "“报警器[bào jǐng qì]{alarm} 呢{[and...?]}？”",
+						"en": "\"What about the alarm?\""
+					},
+					{
+						"zh": "“整+夜{all night} 都 没+有 响。” 馆长 擦+了+擦{wipe} 头 上 的 汗，“录像[lù xiàng]{video footage} 我们 也 看 了，没+有{no} 人 进 出。”",
+						"en": "\"It didn't go off all night.\" The director wiped the sweat from his forehead. \"We've checked the video, too. Nobody went in or out.\""
+					},
+					{
+						"zh": "“也就是说[yě jiù shì shuō]{in other words}，” 秦 警官 慢慢 地 说，“一 幅{[picture]} 一 米 宽 的 画{painting}，自己 走+出+去 了。”",
+						"en": "\"In other words,\" said Officer Qin slowly, \"a painting one meter wide walked out by itself.\""
+					}
+				],
+				[
+					{
+						"zh": "他 蹲+下来{crouch down}，发现 地板[dì bǎn]{floor} 上 有 几 滴 透明 的 液体。",
+						"en": "He crouched down and noticed a few drops of a clear liquid on the floor."
+					},
+					{
+						"zh": "他 用 手指 碰{touch} 了 一下，闻+了+闻。",
+						"en": "He touched it with a finger and smelled it."
+					},
+					{
+						"zh": "“胶水。” 他 说，“而且 还 没+有 干[gān]{dry}。”",
+						"en": "\"Glue,\" he said. \"And it's not dry yet.\""
+					}
+				]
+			],
+			"questions": [
+				{
+					"question": "What is odd about the disappearance?",
+					"options": [
+						"All the windows are broken",
+						"The alarm rang all night",
+						"There is no sign of a break-in"
+					],
+					"answer": 2
+				},
+				{
+					"question": "Who saw the painting last?",
+					"options": ["The director, at six", "A visitor", "The guard, at ten o'clock"],
+					"answer": 2
+				},
+				{
+					"question": "What does Officer Qin find on the floor?",
+					"options": ["Blood", "Water", "Fresh glue"],
+					"answer": 2
+				}
+			]
+		},
+		{
+			"title": {
+				"zh": "三 个 嫌疑人[xián yí rén]{suspect}",
+				"en": "Three Suspects"
+			},
+			"paragraphs": [
+				[
+					{
+						"zh": "有 钥匙 的 人 一共 只有 三 个：沈 馆长、老 罗，还 有 负责 修复[xiū fù]{restore} 古[gǔ]{ancient} 画{painting} 的 小叶。",
+						"en": "Only three people had keys: Director Shen, old Luo, and Xiao Ye, who restored the old paintings."
+					},
+					{
+						"zh": "秦 警官 分别 跟 他们 谈+了+谈{have a talk}。",
+						"en": "Officer Qin talked to each of them separately."
+					}
+				],
+				[
+					{
+						"zh": "沈 馆长 坐立不安[zuò lì bù ān]{fidgety}，一 杯 水 喝+了 又 倒[dào]{pour}。",
+						"en": "Director Shen was fidgety and poured himself one glass of water after another."
+					},
+					{
+						"zh": "“博物馆 最近 缺乏 资金，这 我 承认。” 他 说，“可是 我 怎么 可能 偷[tōu]{steal} 自己 的 画{painting}？”",
+						"en": "\"The museum has been short of money lately, I admit it,\" he said. \"But why would I steal my own painting?\""
+					},
+					{
+						"zh": "“画{painting} 有 保险 吗？” 秦 警官 问。",
+						"en": "\"Is the painting insured?\" asked Officer Qin."
+					},
+					{
+						"zh": "馆长 的 脸色[liǎn sè]{complexion} 更加 难看 了：“有。八+千+万{80 million}。”",
+						"en": "The director turned even paler. \"Yes. For eighty million.\""
+					}
+				],
+				[
+					{
+						"zh": "老 罗 倒是[dào shì]{on the contrary} 很 平静。",
+						"en": "Old Luo, on the other hand, was very calm."
+					},
+					{
+						"zh": "“我 在 这里 工作+了 四+十+二{42} 年，下 个 月{month} 就 退休 了。”",
+						"en": "\"I've worked here for forty-two years, and next month I retire.\""
+					},
+					{
+						"zh": "“我 对{to, toward} 艺术 一窍不通[yī qiào bù tōng]{know nothing about}，可是 每+天 夜 里，我 都 会 在 那 幅{[picture]} 画{painting} 前面 站 一会儿。”",
+						"en": "\"I know nothing about art, but every night I stop in front of that painting for a while.\""
+					},
+					{
+						"zh": "“为什么？”",
+						"en": "\"Why?\""
+					},
+					{
+						"zh": "“画{painting} 里 有 一 个 小 窗户，亮 着 灯。” 老 罗 说，“我 觉得，里面 有人 在{is ...ing} 等 我 回+家。”",
+						"en": "\"There's a little window in it with a light on,\" said old Luo. \"I always feel that somebody in there is waiting for me to come home.\""
+					}
+				],
+				[
+					{
+						"zh": "小叶 是 最后 一 个。她 二+十+八{28} 岁，手指 上 沾[zhān]{be stained} 着 颜料[yán liào]{paint}。",
+						"en": "Xiao Ye was the last. She was twenty-eight, and her fingers were stained with paint."
+					},
+					{
+						"zh": "“上{last} 个 月{month} 我 向 馆长 提交[tí jiāo]{submit} 了 一 份 报告，” 她 说，“可是 他 一直 没+有 看。”",
+						"en": "\"Last month I handed the director a report,\" she said. \"But he never read it.\""
+					},
+					{
+						"zh": "“什么 报告？”",
+						"en": "\"What kind of report?\""
+					},
+					{
+						"zh": "小叶 犹豫 了 一下，看+了+看 关 着 的 门。",
+						"en": "Xiao Ye hesitated and glanced at the closed door."
+					},
+					{
+						"zh": "“关于 那 幅{[picture]} 画{painting} 的 真实 情况。”",
+						"en": "\"About the truth behind that painting.\""
+					}
+				]
+			],
+			"questions": [
+				{
+					"question": "Why is the director under suspicion?",
+					"options": [
+						"He was seen on the video",
+						"He has glue on his fingers",
+						"The museum needs money and the painting is insured"
+					],
+					"answer": 2
+				},
+				{
+					"question": "Why does old Luo love the painting?",
+					"options": [
+						"It is worth millions",
+						"He painted it himself",
+						"A lit window makes him feel expected"
+					],
+					"answer": 2
+				},
+				{
+					"question": "What did Xiao Ye do last month?",
+					"options": [
+						"She sold a copy",
+						"She asked for more money",
+						"She wrote a report nobody read"
+					],
+					"answer": 2
+				}
+			]
+		},
+		{
+			"title": {
+				"zh": "报告 里 的 秘密",
+				"en": "The Secret in the Report"
+			},
+			"paragraphs": [
+				[
+					{
+						"zh": "报告 就 压 在 馆长 桌 上 的 一 堆 文件 下面，连 信封 都 没+有 拆。",
+						"en": "The report was lying under a pile of documents on the director's desk, its envelope not even opened."
+					},
+					{
+						"zh": "秦 警官 当{in front of} 着 大家 的 面{face}，把 它 打开 了。",
+						"en": "Officer Qin opened it in front of everyone."
+					},
+					{
+						"zh": "里面 只有 两 页 纸 和 一 张 放大[fàng dà]{enlarge} 的 照片。",
+						"en": "It held only two pages and an enlarged photograph."
+					},
+					{
+						"zh": "“根据 我 的 分析，”小叶 念[niàn]{read aloud} 道[dào]{say}，“展厅[zhǎn tīng]{exhibition hall} 里 的 《雪夜[xuě yè]{snowy night}》 是 一 幅{[picture]} 复制品[fù zhì pǐn]{copy}。”",
+						"en": "\"According to my analysis,\" read Xiao Ye, \"the 'Snowy Night' in the exhibition hall is a copy.\""
+					},
+					{
+						"zh": "“假 的？” 馆长 差+点儿{almost} 从 椅子 上 掉+下来{fall down}。",
+						"en": "\"A fake?\" The director almost fell off his chair."
+					},
+					{
+						"zh": "“颜料[yán liào]{paint} 的 成分 证明，它 画 于[yú]{in, at} 四+十{40} 年 前，不+是 三+百{300} 年 前。”",
+						"en": "\"The composition of the paint proves that it was painted forty years ago, not three hundred.\""
+					}
+				],
+				[
+					{
+						"zh": "房间 里 一片[yī piàn]{all} 沉默。",
+						"en": "The whole room fell silent."
+					},
+					{
+						"zh": "“那么，” 秦 警官 说，“小偷 拿+走{take away} 的，是 一 幅{[picture]} 不 值 钱 的 画{painting}。”",
+						"en": "\"So,\" said Officer Qin, \"the thief took a painting that is worth nothing.\""
+					},
+					{
+						"zh": "“真正{real} 的 那 幅{[picture]} 在 哪儿 呢{[question]}？” 馆长 绝望[jué wàng]{in despair} 地 问。",
+						"en": "\"Then where is the real one?\" asked the director in despair."
+					},
+					{
+						"zh": "秦 警官 没+有 回答，他 在{is ...ing} 看 那 张 放大[fàng dà]{enlarge} 的 照片。",
+						"en": "Officer Qin did not answer. He was looking at the enlarged photograph."
+					},
+					{
+						"zh": "照片 上 是 画{painting} 的 一 个 角落[jiǎo luò]{corner}：那 扇[shàn]{[window]} 亮 着 灯 的 小 窗户。",
+						"en": "It showed a corner of the painting: the little window with the light in it."
+					},
+					{
+						"zh": "窗户 里，竟然 有 一 个 人 的 影子。",
+						"en": "In the window, there was the shadow of a person."
+					},
+					{
+						"zh": "“原来{original} 的 画{painting} 里 没+有 这个 影子，” 小叶 说，“是 复制[fù zhì]{copy} 的 人 自己 加+上去{add} 的。”",
+						"en": "\"The original doesn't have that shadow,\" said Xiao Ye. \"Whoever made the copy added it.\""
+					}
+				],
+				[
+					{
+						"zh": "秦 警官 忽然 抬头[tái tóu]{look up}：“四+十{40} 年 前，谁 在 这里 负责 修复[xiū fù]{restore} 古[gǔ]{ancient} 画{painting}？”",
+						"en": "Officer Qin looked up. \"Who was in charge of restoring paintings here forty years ago?\""
+					},
+					{
+						"zh": "馆长 翻+了 很 久 的 旧 记录。",
+						"en": "The director leafed through the old records for a long time."
+					},
+					{
+						"zh": "“一 位 年轻 的 女 画家。可是 她 三+十{30} 年 前 就 去世 了。”",
+						"en": "\"A young woman, a painter. But she died thirty years ago.\""
+					},
+					{
+						"zh": "“她 叫 什么 名字？”",
+						"en": "\"What was her name?\""
+					},
+					{
+						"zh": "“姓 苏[Sū]，” 馆长 念[niàn]{read aloud} 道[dào]{say}，然后 停+住 了，“她 的 丈夫 姓 罗…… 也 在 博物馆 工作。”",
+						"en": "\"Su,\" read the director, and then he stopped. \"Her husband's name is Luo... He works at the museum, too.\""
+					},
+					{
+						"zh": "所有 的 人 都 转+过{turn around} 头 去。",
+						"en": "Everyone turned around."
+					},
+					{
+						"zh": "老 罗 刚才 坐 的 椅子，已经 空[kōng]{empty} 了。",
+						"en": "The chair where old Luo had been sitting was empty."
+					}
+				]
+			],
+			"questions": [
+				{
+					"question": "What did the report say?",
+					"options": [
+						"The museum was broke",
+						"The guard was the thief",
+						"The painting on the wall was a copy"
+					],
+					"answer": 2
+				},
+				{
+					"question": "What had the copyist added?",
+					"options": ["The shadow of a person in the window", "Her signature", "More snow"],
+					"answer": 0
+				},
+				{
+					"question": "Why does everyone look for old Luo?",
+					"options": [
+						"The copyist was his wife",
+						"He had asked for the report",
+						"He had the insurance papers"
+					],
+					"answer": 0
+				}
+			]
+		},
+		{
+			"title": {
+				"zh": "窗户 里 的 人",
+				"en": "The Person in the Window"
+			},
+			"paragraphs": [
+				[
+					{
+						"zh": "秦 警官 在 老 罗 的 家里 找到 了 他。",
+						"en": "Officer Qin found old Luo at his home."
+					},
+					{
+						"zh": "房间 很 小，也 很 整齐。《雪夜[xuě yè]{snowy night}》 就 挂 在 床[chuáng]{bed} 对面 的 墙 上。",
+						"en": "The room was small and tidy. \"Snowy Night\" was hanging on the wall opposite the bed."
+					},
+					{
+						"zh": "“请 坐，警官。” 老 罗 倒[dào]{pour} 了 两 杯 茶，“我 知道 您 会 来。”",
+						"en": "\"Have a seat, Officer.\" Old Luo poured two cups of tea. \"I knew you would come.\""
+					},
+					{
+						"zh": "“胶水 是 您 修 画框[huà kuàng]{picture frame} 的 时候 滴 在 地板[dì bǎn]{floor} 上 的 吧？”",
+						"en": "\"The glue on the floor, that was from when you mended the frame, wasn't it?\""
+					},
+					{
+						"zh": "“框[kuàng]{frame} 的 角 松[sōng]{loose} 了。” 老 罗 不好意思{embarrassed} 地 说，“我 怕 路上 把 它 弄 坏。”",
+						"en": "\"The corner of the frame was loose,\" said old Luo, embarrassed. \"I was afraid of damaging it on the way.\""
+					},
+					{
+						"zh": "“录像[lù xiàng]{video footage} 呢{[and...?]}？”",
+						"en": "\"And the video?\""
+					},
+					{
+						"zh": "“我 在 那里 四+十+二{42} 年 了，知道 摄像头[shè xiàng tóu]{camera} 每+天 夜 里 会 重新 启动[qǐ dòng]{start up}，有 三 分钟 不 录像[lù xiàng]{record}。”",
+						"en": "\"I've been there for forty-two years. I know that the cameras restart every night and record nothing for three minutes.\""
+					}
+				],
+				[
+					{
+						"zh": "“那 年 冬天，博物馆 让 我 妻子 复制[fù zhì]{copy} 这 幅{[picture]} 画{painting}。” 老 罗 说。",
+						"en": "\"That winter, the museum asked my wife to copy the painting,\" said old Luo."
+					},
+					{
+						"zh": "“原来{original} 的 那 幅{[picture]} 太 脆弱[cuì ruò]{fragile}，不 能 见 光，必须 放 在 地下[dì xià]{underground} 的 仓库[cāng kù]{storeroom} 里。”",
+						"en": "\"The original was too fragile to be exposed to light and had to be kept in the storeroom underground.\""
+					},
+					{
+						"zh": "“后来，知道 这 件 事 的 人 都 离开 了，大家 就 把 复制品[fù zhì pǐn]{copy} 当+成{take for} 了 真{real} 的。”",
+						"en": "\"Later, everyone who knew about it left, and people took the copy for the real one.\""
+					},
+					{
+						"zh": "“我 每+天 上 夜班[yè bān]{night shift}，她 就 在 灯 下 等 我。她 说，她 把 自己 画+进+去{paint into it} 了。”",
+						"en": "\"I was always on the night shift, and she used to wait for me under the lamp. She told me she had painted herself into it.\""
+					},
+					{
+						"zh": "老 罗 望[wàng]{gaze} 着 那 扇[shàn]{[window]} 小 窗户。",
+						"en": "Old Luo gazed at the little window."
+					},
+					{
+						"zh": "“下{next} 个 月{month} 我 就 退休 了。退休 以后，我 就 不 能 每+天 晚上 去 看{see, visit} 她 了。”",
+						"en": "\"Next month I retire. Then I won't be able to go and see her every evening anymore.\""
+					}
+				],
+				[
+					{
+						"zh": "秦 警官 喝+完 了 茶，很 久 没+有 说话。",
+						"en": "Officer Qin finished his tea and said nothing for a long time."
+					},
+					{
+						"zh": "然后 他 拿+起{pick up} 电话：“馆长，请 您 去 检查 一下 地下[dì xià]{underground} 的 仓库[cāng kù]{storeroom}。”",
+						"en": "Then he picked up the phone. \"Director, please check the storeroom in the basement.\""
+					},
+					{
+						"zh": "一 个 小时 以后，馆长 激动 得 几乎 说 不 出 话 来：真正{real} 的 《雪夜[xuě yè]{snowy night}》 就 在 一 个 旧 木头 箱子 里，保存 得 非常 完好[wán hǎo]{intact}。",
+						"en": "An hour later, the director was so excited he could hardly speak. The real \"Snowy Night\" was in an old wooden crate, perfectly preserved."
+					}
+				],
+				[
+					{
+						"zh": "“偷[tōu]{steal} 东西 毕竟 是 违反 法律 的。” 秦 警官 对{to, toward} 老 罗 说。",
+						"en": "\"Stealing is against the law, after all,\" Officer Qin said to old Luo."
+					},
+					{
+						"zh": "“我 明白。” 老 罗 伸+出{hold out} 双 手。",
+						"en": "\"I understand.\" Old Luo held out both hands."
+					},
+					{
+						"zh": "“不过，馆长 刚刚 告诉 我，博物馆 决定 送 给 每 位 退休 的 老 员工[yuán gōng]{employee} 一 件 礼物。”",
+						"en": "\"However, the director has just told me that the museum has decided to give every retiring employee a present.\""
+					},
+					{
+						"zh": "“今年 的 礼物，” 他 微笑 着 站+起来，“是 一 幅{[picture]} 不 值 钱 的 复制品[fù zhì pǐn]{copy}。”",
+						"en": "\"This year's present,\" he said with a smile as he got up, \"is a copy that is worth nothing.\""
+					}
+				]
+			],
+			"questions": [
+				{
+					"question": "Where was the real painting all along?",
+					"options": ["In Luo's bedroom", "In the museum's storeroom", "In another country"],
+					"answer": 1
+				},
+				{
+					"question": "Why did Luo take the copy?",
+					"options": [
+						"He wanted to sell it",
+						"To warn the museum",
+						"His late wife had painted herself into it"
+					],
+					"answer": 2
+				},
+				{
+					"question": "How does the story end for Luo?",
+					"options": [
+						"He goes to prison",
+						"He becomes the director",
+						"He may keep the copy as a retirement gift"
+					],
+					"answer": 2
+				}
+			]
+		}
+	]
+}

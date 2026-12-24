@@ -1,0 +1,228 @@
+{
+	"title": {
+		"zh": "胡同 里 的 修 表 店",
+		"en": "The Watch Shop in the Alley"
+	},
+	"hskLevel": 5,
+	"description": "A young man brings his grandfather's watch to be repaired. It runs five minutes slow, and the watchmaker refuses to fix it.",
+	"words": {
+		"顾": {
+			"pinyin": "Gù",
+			"en": "Gu"
+		},
+		"江南": {
+			"pinyin": "Jiāng Nán",
+			"en": "Jiang Nan"
+		}
+	},
+	"chapters": [
+		{
+			"paragraphs": [
+				[
+					{
+						"zh": "北京 有 一 条 很 窄 的 胡同，胡同 的 尽头[jìn tóu]{end} 有 一 家{[shop]} 修 表 的 小 店。",
+						"en": "In Beijing there is a very narrow alley, and at the end of it there is a little watch repair shop."
+					},
+					{
+						"zh": "店 里 的 墙 上 挂 满 了 钟，它们 滴答[dī dā]{tick tock} 滴答[dī dā]{tick tock} 地 响，却 没+有{no} 两 个 走{run} 得 完全 一样。",
+						"en": "The walls are covered with clocks. They tick and tock, but no two of them run exactly alike."
+					},
+					{
+						"zh": "主人 姓 顾，七+十{70} 多 岁，头发 全 白 了，手指 却 稳[wěn]{steady} 得 像 年轻人 的 一样。",
+						"en": "The owner is called Gu. He is over seventy and his hair is all white, but his fingers are as steady as a young man's."
+					}
+				],
+				[
+					{
+						"zh": "一 个 下{fall} 着 小+雨{light rain} 的 傍晚，一 个 小伙子 匆忙 地 推+开{push open} 了 门。",
+						"en": "One drizzly evening, a young man hurriedly pushed open the door."
+					},
+					{
+						"zh": "“师傅，您 还 营业 吗？这 块{[watch]} 表 总是 慢 五 分钟。”",
+						"en": "\"Are you still open, sir? This watch is always five minutes slow.\""
+					},
+					{
+						"zh": "他 叫 江南，在 一 家{[company]} 贸易 公司 上班，说话 和 走路 都 很 快。",
+						"en": "His name was Jiang Nan. He worked for a trading company, and he talked and walked fast."
+					},
+					{
+						"zh": "顾 师傅 戴+上 眼镜，把 表 翻+过来{turn over}，看+了+看 背面[bèi miàn]{back side}。",
+						"en": "Master Gu put on his glasses, turned the watch over and looked at the back."
+					},
+					{
+						"zh": "他 的 表情 忽然 变 了。",
+						"en": "Suddenly his expression changed."
+					},
+					{
+						"zh": "“这 块{[watch]} 表 是 谁 的？”",
+						"en": "\"Whose watch is this?\""
+					},
+					{
+						"zh": "“我 爷爷 的。他 上{last} 个 月{month} 去世 了，把 表 留 给 了 我。”",
+						"en": "\"My grandfather's. He passed away last month and left it to me.\""
+					},
+					{
+						"zh": "顾 师傅 沉默 了 一会儿，把 表 轻轻[qīng qīng]{gently} 地 放+回{put back} 桌 上。",
+						"en": "Master Gu was silent for a moment and gently put the watch back on the table."
+					},
+					{
+						"zh": "“这 块{[watch]} 表 没+有 坏。我 不 能 修。”",
+						"en": "\"This watch isn't broken. I can't repair it.\""
+					}
+				],
+				[
+					{
+						"zh": "“怎么 可能？” 江南 不 耐烦[nài fán]{patient} 地 说，“它 明明[míng míng]{clearly} 每+天 都 慢 五 分钟！”",
+						"en": "\"How can that be?\" said Jiang Nan impatiently. \"It clearly runs five minutes slow every day!\""
+					},
+					{
+						"zh": "“它 不 是 慢 五 分钟，” 顾 师傅 纠正[jiū zhèng]{correct} 道[dào]{say}，“它 是 被 调[tiáo]{set} 慢 了 五 分钟。这 是 我 亲手[qīn shǒu]{with my own hands} 做 的。”",
+						"en": "\"It doesn't run slow,\" Master Gu corrected him. \"It was set five minutes slow. I did it with my own hands.\""
+					},
+					{
+						"zh": "“您 认识 我 爷爷？”",
+						"en": "\"You knew my grandfather?\""
+					},
+					{
+						"zh": "“坐+下 吧，” 老+人 指+了+指{point at} 椅子，“外面 的 雨 一时[yī shí]{for now} 停 不 了[liǎo]{able to}。”",
+						"en": "\"Sit down,\" said the old man, pointing to a chair. \"The rain won't stop anytime soon.\""
+					}
+				],
+				[
+					{
+						"zh": "“四+十{40} 年 前，你 爷爷 也 像 你 一样，总是 匆忙 得 不得了。”",
+						"en": "\"Forty years ago your grandfather was just like you, always in a terrible hurry.\""
+					},
+					{
+						"zh": "“他 在 火车站 工作，对 时间 的 要求 非常 严格，连 一 秒 也 不 能 差。”",
+						"en": "\"He worked at the train station and was extremely strict about time, down to the second.\""
+					},
+					{
+						"zh": "“有+一+天 早上，他 跟 你 奶奶 吵架 了。原因 我 忘+了，大概 他 自己 也 忘+了。”",
+						"en": "\"One morning he quarreled with your grandmother. I've forgotten why. He had probably forgotten, too.\""
+					},
+					{
+						"zh": "“他 看+了 一 眼{[glance]} 表，说：‘我 要 迟到 了，回+来 再 说。’ 然后 就 走{leave} 了。”",
+						"en": "\"He glanced at his watch and said, 'I'll be late, we'll talk when I get back.' And he left.\""
+					},
+					{
+						"zh": "“那天 他 准时 到 了 车站[chē zhàn]{station}。可是 中午，医院 打+来 了 电话。”",
+						"en": "\"He was at the station on time that day. But at noon, the hospital called.\""
+					},
+					{
+						"zh": "江南 的 手 停 在 了 半空[bàn kōng]{midair}：“奶奶 出事[chū shì]{have an accident} 了？”",
+						"en": "Jiang Nan's hand stopped in midair. \"Something had happened to Grandma?\""
+					},
+					{
+						"zh": "“一 场[cháng] 交通 事故[shì gù]{accident}。幸亏 抢救[qiǎng jiù]{rescue} 得 及时，她 恢复+了+过来{recover}。”",
+						"en": "\"A traffic accident. Fortunately they treated her in time, and she recovered.\""
+					},
+					{
+						"zh": "“但是 在 医院 的 走廊[zǒu láng]{corridor} 里，你 爷爷 整整[zhěng zhěng]{a full} 坐+了 一 夜。”",
+						"en": "\"But your grandfather sat in the hospital corridor the whole night.\""
+					}
+				],
+				[
+					{
+						"zh": "“第+二 个 星期，他 拿 着 这 块{[watch]} 表 来 找 我。”",
+						"en": "\"The following week he came to me with this watch.\""
+					},
+					{
+						"zh": "“他 说：‘请 帮 我 调[tiáo]{set} 慢 五 分钟。’”",
+						"en": "\"He said, 'Please set it five minutes slow for me.'\""
+					},
+					{
+						"zh": "“我 说：‘那 你 会 天天[tiān tiān]{every day} 迟到 的。’”",
+						"en": "\"I said, 'Then you'll be late every day.'\""
+					},
+					{
+						"zh": "“他 说：‘不 会。我 知道 它 慢，所以 会 提前 出门[chū mén]{leave the house}。’”",
+						"en": "\"He said, 'I won't. I know that it's slow, so I'll leave the house early.'\""
+					},
+					{
+						"zh": "“‘可是 每 次 我 想 说 “来不及 了” 的 时候，它 都 会 提醒 我：你 还 有 五 分钟。’”",
+						"en": "\"'But every time I want to say \"there's no time\", it will remind me: you still have five minutes.'\""
+					}
+				],
+				[
+					{
+						"zh": "店 里 只+剩下{only remain} 钟 的 声音。",
+						"en": "Only the sound of the clocks remained in the shop."
+					},
+					{
+						"zh": "江南 想+起 小时候，爷爷 出门[chū mén]{leave the house} 以前 总要[zǒng yào]{always} 在 门口 站 一会儿。",
+						"en": "Jiang Nan remembered how, when he was little, his grandfather always stood at the door for a while before leaving."
+					},
+					{
+						"zh": "他 会 问 奶奶 要 不 要 买 菜，会 摸摸[mō mo]{stroke} 江南 的 头，会 听+完 一 个 毫无[háo wú]{without any} 意义 的 笑话。",
+						"en": "He would ask Grandma if she needed any groceries, he would stroke Jiang Nan's head, he would listen to a completely pointless joke to the end."
+					},
+					{
+						"zh": "他 一直 以为 爷爷 是 一 个 动作 很 慢 的 人。",
+						"en": "He had always believed that his grandfather was simply a slow person."
+					}
+				],
+				[
+					{
+						"zh": "“这 五 分钟，他 用+了 四+十{40} 年。” 顾 师傅 说，“你 现在 还 想 修 吗？”",
+						"en": "\"He used those five minutes for forty years,\" said Master Gu. \"Do you still want it repaired?\""
+					},
+					{
+						"zh": "江南 低头[dī tóu]{look down} 看+了+看 手机：七 点，还 有 一 个 重要 的 聚会 在{is ...ing} 等 他。",
+						"en": "Jiang Nan looked down at his phone: seven o'clock, and an important gathering was waiting for him."
+					},
+					{
+						"zh": "他 把 手机 放+回{put back} 口袋，把 表 戴 在 了 手 上。",
+						"en": "He put the phone back in his pocket and strapped the watch to his wrist."
+					},
+					{
+						"zh": "“师傅，” 他 问，“您 吃+饭 了 吗？”",
+						"en": "\"Master,\" he asked, \"have you eaten yet?\""
+					},
+					{
+						"zh": "“没+有。怎么 了？”",
+						"en": "\"No. Why?\""
+					},
+					{
+						"zh": "“我 还 有 五 分钟。” 江南 笑 着 说，“如果 您 走 得 慢，可能 需要 十 分钟。”",
+						"en": "\"I've got five minutes,\" said Jiang Nan with a smile. \"If you walk slowly, perhaps we'll need ten.\""
+					}
+				]
+			],
+			"questions": [
+				{
+					"question": "Why does Master Gu refuse to repair the watch?",
+					"options": ["He has lost his tools", "It is too old", "It was set slow on purpose"],
+					"answer": 2
+				},
+				{
+					"question": "What happened after the quarrel forty years ago?",
+					"options": [
+						"The grandfather lost his job",
+						"The watch was stolen",
+						"The grandmother had an accident"
+					],
+					"answer": 2
+				},
+				{
+					"question": "What are the five minutes for?",
+					"options": [
+						"Time for the people who matter",
+						"Being the first at work",
+						"Resting before a meeting"
+					],
+					"answer": 0
+				},
+				{
+					"question": "What does Jiang Nan do at the end?",
+					"options": [
+						"He sells the watch",
+						"He hurries to the gathering",
+						"He invites the old man to dinner"
+					],
+					"answer": 2
+				}
+			]
+		}
+	]
+}

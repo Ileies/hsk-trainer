@@ -1,0 +1,185 @@
+{
+	"title": {
+		"zh": "红色 的 自行车",
+		"en": "The Red Bicycle"
+	},
+	"hskLevel": 2,
+	"description": "Her bicycle is gone. Two days later it is back, with a letter and two movie tickets. Who took it, and why?",
+	"words": {
+		"小雪": {
+			"pinyin": "Xiǎoxuě",
+			"en": "Xiaoxue"
+		},
+		"小红": {
+			"pinyin": "Xiǎohóng",
+			"en": "Little Red"
+		}
+	},
+	"chapters": [
+		{
+			"paragraphs": [
+				[
+					{
+						"zh": "小雪 有 一 辆 红色 的 自行车。",
+						"en": "Xiaoxue had a red bicycle."
+					},
+					{
+						"zh": "自行车 是 姐姐 送 给 她 的，她 非常 喜欢。",
+						"en": "It was a present from her older sister, and she loved it."
+					},
+					{
+						"zh": "她 每+天 骑{ride} 自行车 去 上班。",
+						"en": "Every day she rode it to work."
+					}
+				],
+				[
+					{
+						"zh": "星期+三 早上，小雪 出 门，自行车 不+见{gone} 了！",
+						"en": "On Wednesday morning Xiaoxue went out, and the bicycle was gone!"
+					},
+					{
+						"zh": "左边 没+有，右边 也 没+有。",
+						"en": "It was not on the left, and not on the right either."
+					},
+					{
+						"zh": "她 问 旁边 商店 的 服务员：“您 看见 我 的 自行车 了 吗？”",
+						"en": "She asked the assistant in the shop next door, \"Have you seen my bicycle?\""
+					},
+					{
+						"zh": "“没+有{no}。昨天 晚上 我 没 上班。”",
+						"en": "\"No. I wasn't working last night.\""
+					},
+					{
+						"zh": "小雪 很 不 高兴，坐 公共汽车 去 公司 了。",
+						"en": "Xiaoxue was very unhappy and took the bus to work."
+					},
+					{
+						"zh": "公共汽车 又{both... and} 慢 又{and} 贵，她 到 公司 的 时候 已经 九 点 半{half} 了。",
+						"en": "The bus was slow and expensive, and it was already half past nine when she got to the office."
+					}
+				],
+				[
+					{
+						"zh": "星期+五 早上，小雪 开+门，看见 了 一 辆 红色 的 自行车。",
+						"en": "On Friday morning, Xiaoxue opened the door and saw a red bicycle."
+					},
+					{
+						"zh": "是 她 的 自行车！它 回+来 了！",
+						"en": "It was hers! It had come back!"
+					},
+					{
+						"zh": "自行车 很 新，很 漂亮！有人 洗 了 它。",
+						"en": "It looked new and beautiful! Somebody had washed it."
+					},
+					{
+						"zh": "车{bike} 上 有 一 张 纸{paper}，还 有 两 张 电影 票。",
+						"en": "On it was a piece of paper, and two movie tickets."
+					},
+					{
+						"zh": "纸{paper} 上 写+着{is written}：",
+						"en": "On the paper it said:"
+					}
+				],
+				[
+					{
+						"zh": "“对不起！我 不 认识 您，但是 我 用{use} 了 您 的 自行车。”",
+						"en": "\"I'm sorry! I don't know you, but I used your bicycle.\""
+					},
+					{
+						"zh": "“那+天{that day} 晚上，我 妻子 要 生{give birth} 孩子 了，外面 没+有{were no} 出租车。”",
+						"en": "\"That night, my wife was about to have our baby, and there were no taxis outside.\""
+					},
+					{
+						"zh": "“我 骑{ride} 您 的 车{bike}，送 她 去 了 医院。”",
+						"en": "\"I took her to the hospital on your bike.\""
+					},
+					{
+						"zh": "“现在 妻子 和 孩子 都 很 好。谢谢 您！”",
+						"en": "\"Now my wife and the child are both doing well. Thank you!\""
+					},
+					{
+						"zh": "“这 两 张 票 送 给 您。”",
+						"en": "\"These two tickets are for you.\""
+					}
+				],
+				[
+					{
+						"zh": "小雪 笑 了。她 打电话 告诉 姐姐。",
+						"en": "Xiaoxue smiled. She called her sister and told her."
+					},
+					{
+						"zh": "“你 说 他 说 的 是 真 的 吗？” 姐姐 问。",
+						"en": "\"Do you think what he says is true?\" asked her sister."
+					},
+					{
+						"zh": "“我 不 知道。但是 我 希望 是 真 的。”",
+						"en": "\"I don't know. But I hope it is.\""
+					}
+				],
+				[
+					{
+						"zh": "星期+六 晚上，她们 一起 去 看 电影。",
+						"en": "On Saturday evening, they went to the movie together."
+					},
+					{
+						"zh": "小雪 的 左边 是 姐姐，右边 坐+着{sitting} 一 个 男人。",
+						"en": "On Xiaoxue's left was her sister, and on her right sat a man."
+					},
+					{
+						"zh": "电影 开始 以前{before}，男人 问 她：“您 有 一 辆 红色 的 自行车，对 吗？”",
+						"en": "Before the movie began, the man asked her, \"You have a red bicycle, don't you?\""
+					},
+					{
+						"zh": "“您 是……”",
+						"en": "\"You are...\""
+					},
+					{
+						"zh": "“是 我。我 想 见见[jiàn jian]{meet} 您，对 您 说 ‘谢谢’。”",
+						"en": "\"It's me. I wanted to meet you and say thank you.\""
+					},
+					{
+						"zh": "他 给 小雪 看 手机 里 的 孩子。",
+						"en": "He showed Xiaoxue the baby on his phone."
+					},
+					{
+						"zh": "孩子 很 小，眼睛 很 大，在{is ...ing} 笑。",
+						"en": "The baby was tiny, with big eyes, and was smiling."
+					},
+					{
+						"zh": "“真 漂亮！是 儿子 还是{or} 女儿？叫 什么 名字？”",
+						"en": "\"How beautiful! Is it a boy or a girl? What's the name?\""
+					},
+					{
+						"zh": "男人 笑+着 说：“是 女儿。她 叫 ‘小红’。”",
+						"en": "\"A girl,\" said the man with a smile. \"Her name is 'Little Red'.\""
+					}
+				]
+			],
+			"questions": [
+				{
+					"question": "What was different about the bicycle when it came back?",
+					"options": ["It was blue", "It had a new bell", "It had been washed"],
+					"answer": 2
+				},
+				{
+					"question": "Why did the man need the bicycle?",
+					"options": [
+						"To go to the cinema",
+						"To deliver a letter",
+						"To get his wife to the hospital"
+					],
+					"answer": 2
+				},
+				{
+					"question": "Why is the baby called \"Little Red\"?",
+					"options": [
+						"After the red bicycle",
+						"Because she was born in winter",
+						"After Xiaoxue's sister"
+					],
+					"answer": 0
+				}
+			]
+		}
+	]
+}

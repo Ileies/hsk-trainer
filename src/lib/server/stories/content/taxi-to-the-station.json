@@ -1,0 +1,185 @@
+{
+	"title": {
+		"zh": "我 的 火车 几 点 开？",
+		"en": "When Does My Train Leave?"
+	},
+	"hskLevel": 1,
+	"description": "Mr. Wang jumps into a taxi: his train leaves in forty minutes. The driver is very relaxed. Too relaxed?",
+	"words": {
+		"王": {
+			"pinyin": "Wáng",
+			"en": "Wang"
+		}
+	},
+	"chapters": [
+		{
+			"paragraphs": [
+				[
+					{
+						"zh": "“你 好！请 去 火车站！”",
+						"en": "\"Hello! To the train station, please!\""
+					},
+					{
+						"zh": "“好。先生，请 坐。”",
+						"en": "\"All right. Take a seat, sir.\""
+					},
+					{
+						"zh": "王 先生 坐 在 后面。他 有 很 多 东西。",
+						"en": "Mr. Wang sat in the back. He had a lot of things with him."
+					}
+				],
+				[
+					{
+						"zh": "“现在 几 点？”",
+						"en": "\"What time is it now?\""
+					},
+					{
+						"zh": "“现在 两 点 二+十{twenty} 分。”",
+						"en": "\"It's two twenty now.\""
+					},
+					{
+						"zh": "“我 的 火车 三 点 开！我们 能 到 吗？”",
+						"en": "\"My train leaves at three! Will we make it?\""
+					},
+					{
+						"zh": "“能。火车站 不 远，二+十{twenty} 分钟。”",
+						"en": "\"We will. The station isn't far, twenty minutes.\""
+					}
+				],
+				[
+					{
+						"zh": "出租车 开 了。天气 很 热。",
+						"en": "The taxi set off. The weather was very hot."
+					},
+					{
+						"zh": "“先生，你 去 哪儿？”",
+						"en": "\"Where are you going, sir?\""
+					},
+					{
+						"zh": "“我 去 北京，我 女儿 在 北京 工作。”",
+						"en": "\"I'm going to Beijing. My daughter works in Beijing.\""
+					},
+					{
+						"zh": "“你 女儿 做 什么 工作？”",
+						"en": "\"What does your daughter do?\""
+					},
+					{
+						"zh": "“她 是 医生。”",
+						"en": "\"She's a doctor.\""
+					},
+					{
+						"zh": "“很 好！我 儿子 是 老师。”",
+						"en": "\"Very good! My son is a teacher.\""
+					}
+				],
+				[
+					{
+						"zh": "前面 有 很 多 车，出租车 开 得 很 慢。",
+						"en": "There were many cars ahead, and the taxi drove very slowly."
+					},
+					{
+						"zh": "“现在 几 点？”",
+						"en": "\"What time is it now?\""
+					},
+					{
+						"zh": "“两 点 四+十{forty} 分。”",
+						"en": "\"Two forty.\""
+					},
+					{
+						"zh": "“车 太 多 了！” 王 先生 说。",
+						"en": "\"There are too many cars!\" said Mr. Wang."
+					},
+					{
+						"zh": "“没关系。你 喝 水 吗？”",
+						"en": "\"Never mind. Would you like some water?\""
+					},
+					{
+						"zh": "“我 不 想 喝 水！我 想 去 火车站！”",
+						"en": "\"I don't want water! I want to go to the train station!\""
+					}
+				],
+				[
+					{
+						"zh": "三 点，他们 到 火车站 了。",
+						"en": "At three, they arrived at the station."
+					},
+					{
+						"zh": "“我 的 火车！我 的 火车 开 了！”",
+						"en": "\"My train! My train has left!\""
+					},
+					{
+						"zh": "“先生，我 能 看 你 的 票 吗？”",
+						"en": "\"Sir, may I see your ticket?\""
+					},
+					{
+						"zh": "他 看 了 看 票，说：“今天 几 月{month} 几 日？”",
+						"en": "He looked at the ticket and said, \"What's the date today?\""
+					},
+					{
+						"zh": "“今天 八 月{month} 五 日。”",
+						"en": "\"Today is August fifth.\""
+					},
+					{
+						"zh": "“你 的 火车 是 八 月{month} 六 日。”",
+						"en": "\"Your train is on August sixth.\""
+					}
+				],
+				[
+					{
+						"zh": "王 先生 看 了 看 票。",
+						"en": "Mr. Wang looked at the ticket."
+					},
+					{
+						"zh": "八 月{month} 六 日，三 点。",
+						"en": "August sixth, three o'clock."
+					},
+					{
+						"zh": "“是 明天！” 他 说，“太 好 了…… 太 不 好 了……”",
+						"en": "\"It's tomorrow!\" he said. \"That's great... that's terrible...\""
+					},
+					{
+						"zh": "“没关系，先生。”",
+						"en": "\"Never mind, sir.\""
+					},
+					{
+						"zh": "“你 现在 想 去 哪儿？”",
+						"en": "\"Where would you like to go now?\""
+					},
+					{
+						"zh": "“回+家。”",
+						"en": "\"Home.\""
+					},
+					{
+						"zh": "“明天 我 几 点 去 你 家？”",
+						"en": "\"What time shall I come to your place tomorrow?\""
+					},
+					{
+						"zh": "“一 点！” 王 先生 说。",
+						"en": "\"One o'clock!\" said Mr. Wang."
+					}
+				]
+			],
+			"questions": [
+				{
+					"question": "What does Mr. Wang's daughter do?",
+					"options": ["She is a teacher", "She drives a taxi", "She is a doctor"],
+					"answer": 2
+				},
+				{
+					"question": "What is wrong with the train?",
+					"options": [
+						"It left ten minutes early",
+						"It does not go to Beijing",
+						"It leaves tomorrow, not today"
+					],
+					"answer": 2
+				},
+				{
+					"question": "What time will the driver come tomorrow?",
+					"options": ["Three o'clock", "Two twenty", "One o'clock"],
+					"answer": 2
+				}
+			]
+		}
+	]
+}

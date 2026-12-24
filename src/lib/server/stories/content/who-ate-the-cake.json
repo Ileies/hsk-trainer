@@ -1,0 +1,338 @@
+{
+	"title": {
+		"zh": "谁 吃 了 蛋糕？",
+		"en": "Who Ate the Cake?"
+	},
+	"hskLevel": 3,
+	"description": "The manager's birthday cake has disappeared from the office refrigerator. A colleague with a talent for detective work investigates.",
+	"words": {
+		"小林": {
+			"pinyin": "Xiǎo Lín",
+			"en": "Xiao Lin"
+		},
+		"老马": {
+			"pinyin": "Lǎo Mǎ",
+			"en": "Lao Ma"
+		},
+		"安娜": {
+			"pinyin": "Ānnà",
+			"en": "Anna"
+		},
+		"张": {
+			"pinyin": "Zhāng",
+			"en": "Zhang"
+		}
+	},
+	"chapters": [
+		{
+			"title": {
+				"zh": "冰箱 里 没+有{is no} 蛋糕",
+				"en": "No Cake in the Refrigerator"
+			},
+			"paragraphs": [
+				[
+					{
+						"zh": "今天 是 张 经理 的 生日。",
+						"en": "Today is Manager Zhang's birthday."
+					},
+					{
+						"zh": "同事+们 昨天 下班{after work} 以前 买 了 一 个 大 蛋糕，放 在 办公室 的 冰箱 里。",
+						"en": "Yesterday before leaving, his colleagues bought a big cake and put it in the office refrigerator."
+					},
+					{
+						"zh": "这 件 事 只有{only} 三 个 人 知道：小林、老马 和 安娜。",
+						"en": "Only three people know about it: Xiao Lin, Lao Ma and Anna."
+					},
+					{
+						"zh": "早上 九 点，安娜 打开 冰箱，突然 大声 地 叫{shout} 了 起来{[start to]}。",
+						"en": "At nine in the morning, Anna opens the refrigerator and lets out a scream."
+					},
+					{
+						"zh": "“蛋糕 呢{[and...?]}？蛋糕 不见 了！”",
+						"en": "\"Where's the cake? The cake is gone!\""
+					},
+					{
+						"zh": "冰箱 里 只 有 一 个 盘子，盘子 上 还 有 一点儿 奶油{cream}。",
+						"en": "In the refrigerator there is only a plate, with a little cream on it."
+					}
+				],
+				[
+					{
+						"zh": "小林 走+过来{come over}。她 最 喜欢 看 关于 警察{police} 的 故事。",
+						"en": "Xiao Lin comes over. She loves detective stories."
+					},
+					{
+						"zh": "“谁 都 别 动{move}！” 她 说，“这 件 事情 我 来 解决。”",
+						"en": "\"Nobody move!\" she says. \"I'll solve this.\""
+					},
+					{
+						"zh": "“好吧{all right}，” 老马 说，“但是 要 快 一点儿。下午 三 点 我们 要 给 经理 过{celebrate} 生日。”",
+						"en": "\"All right,\" says Lao Ma, \"but be quick. We're celebrating the manager's birthday at three.\""
+					}
+				],
+				[
+					{
+						"zh": "小林 先 检查 了 冰箱，然后 检查 了 盘子。",
+						"en": "First Xiao Lin examines the refrigerator, then the plate."
+					},
+					{
+						"zh": "“盘子 旁边 有 一 双 筷子。” 她 说，“很 奇怪。”",
+						"en": "\"There's a pair of chopsticks next to the plate,\" she says. \"Very odd.\""
+					},
+					{
+						"zh": "“为什么 奇怪？”",
+						"en": "\"Why is that odd?\""
+					},
+					{
+						"zh": "“谁 会 用 筷子 吃 蛋糕？”",
+						"en": "\"Who eats cake with chopsticks?\""
+					}
+				]
+			],
+			"questions": [
+				{
+					"question": "Who knew about the cake?",
+					"options": ["The whole office", "Only the manager", "Three colleagues"],
+					"answer": 2
+				},
+				{
+					"question": "What does Xiao Lin find strange?",
+					"options": [
+						"The plate is broken",
+						"The refrigerator is open",
+						"Someone ate the cake with chopsticks"
+					],
+					"answer": 2
+				}
+			]
+		},
+		{
+			"title": {
+				"zh": "三 个 人，三 个 故事",
+				"en": "Three People, Three Stories"
+			},
+			"paragraphs": [
+				[
+					{
+						"zh": "小林 请 老马 坐+下。",
+						"en": "Xiao Lin asks Lao Ma to sit down."
+					},
+					{
+						"zh": "“昨天 晚上 你 是 几 点 离开 办公室 的？”",
+						"en": "\"What time did you leave the office last night?\""
+					},
+					{
+						"zh": "“六 点。你 不 会 以为 是 我 吧？”",
+						"en": "\"Six. You don't think it was me, do you?\""
+					},
+					{
+						"zh": "“你 特别 喜欢 吃 甜 的。”",
+						"en": "\"You're very fond of sweet things.\""
+					},
+					{
+						"zh": "“那 是 以前！” 老马 着急 了，“医生 不 让 我 吃 糖。你 看，我 已经 瘦 了 三 公斤！”",
+						"en": "\"That was before!\" Lao Ma is getting nervous. \"The doctor won't let me eat sugar. Look, I've already lost three kilos!\""
+					},
+					{
+						"zh": "小林 看 了 看 他 的 肚子{belly}，没+有{did not} 说话。",
+						"en": "Xiao Lin looks at his belly and says nothing."
+					}
+				],
+				[
+					{
+						"zh": "第+二+个{the second one} 是 安娜。",
+						"en": "The second one is Anna."
+					},
+					{
+						"zh": "“你 的 裙子 上 有 白色 的 东西，” 小林 说，“是 不 是 奶油{cream}？”",
+						"en": "\"There's something white on your skirt,\" says Xiao Lin. \"Is it cream?\""
+					},
+					{
+						"zh": "“这 是 牛奶！我 早上 喝 牛奶 的 时候 太 着急 了。”",
+						"en": "\"It's milk! I was in too much of a hurry when I drank my milk this morning.\""
+					},
+					{
+						"zh": "“昨天 你 是 最后{last} 一 个 走 的 吗？”",
+						"en": "\"Were you the last one to leave yesterday?\""
+					},
+					{
+						"zh": "“不 是。我 走{leave} 的 时候，经理 办公室 的 灯 还 亮 着。”",
+						"en": "\"No. When I left, the light in the manager's office was still on.\""
+					}
+				],
+				[
+					{
+						"zh": "小林 的 眼睛 突然 亮{light up} 了。",
+						"en": "Xiao Lin's eyes light up."
+					},
+					{
+						"zh": "“你 还 记得 什么？”",
+						"en": "\"What else do you remember?\""
+					},
+					{
+						"zh": "“我 记得 他 在{is ...ing} 打电话。他 说：‘我 今天 又 要 加班{work overtime}，还 没 吃 晚饭{dinner}。’”",
+						"en": "\"I remember that he was on the phone. He said, 'I have to work late again today, and I haven't had dinner yet.'\""
+					}
+				],
+				[
+					{
+						"zh": "小林 又 去 问 了 打扫 办公室 的 阿姨。",
+						"en": "Then Xiao Lin goes and asks the cleaning lady."
+					},
+					{
+						"zh": "“阿姨，办公室 里 谁 有 筷子？”",
+						"en": "\"Auntie, who in the office has chopsticks?\""
+					},
+					{
+						"zh": "“大家 都 去 外面 吃，” 阿姨 说，“只有{only} 一 个 人 总是 在 办公室 吃 面条。”",
+						"en": "\"Everybody goes out to eat,\" says the cleaning lady. \"Only one person always eats noodles in the office.\""
+					},
+					{
+						"zh": "“谁？”",
+						"en": "\"Who?\""
+					},
+					{
+						"zh": "“你们 经理。”",
+						"en": "\"Your manager.\""
+					}
+				]
+			],
+			"questions": [
+				{
+					"question": "Why does Lao Ma say he is innocent?",
+					"options": ["He does not like cake", "He is not allowed to eat sugar", "He left at nine"],
+					"answer": 1
+				},
+				{
+					"question": "What did Anna see when she left?",
+					"options": [
+						"An open refrigerator",
+						"The cleaning lady eating",
+						"A light in the manager's office"
+					],
+					"answer": 2
+				},
+				{
+					"question": "Who has chopsticks in the office?",
+					"options": ["Lao Ma", "The manager", "Anna"],
+					"answer": 1
+				}
+			]
+		},
+		{
+			"title": {
+				"zh": "生日 快乐",
+				"en": "Happy Birthday"
+			},
+			"paragraphs": [
+				[
+					{
+						"zh": "“所以 是 经理 自己 吃 了 自己 的 生日 蛋糕！” 老马 说。",
+						"en": "\"So the manager ate his own birthday cake!\" says Lao Ma."
+					},
+					{
+						"zh": "“而且 他 不 知道 那 是 他 的。” 安娜 说，“现在 怎么 办{do}？”",
+						"en": "\"And he doesn't know it was his,\" says Anna. \"What do we do now?\""
+					},
+					{
+						"zh": "“再 去 买 一 个 吧，” 小林 说，“别 告诉 他。”",
+						"en": "\"Let's go and buy another one,\" says Xiao Lin. \"Don't tell him.\""
+					},
+					{
+						"zh": "可是{but} 他们 去 了 三 个 蛋糕 店，都 没+有{there were none} 蛋糕 了。",
+						"en": "But they go to three cake shops, and all of them are sold out."
+					},
+					{
+						"zh": "三 点 了。没+有{no} 蛋糕，大家 都 很 难过。",
+						"en": "It is three o'clock. There is no cake, and everybody is sad."
+					}
+				],
+				[
+					{
+						"zh": "这+时候，经理 的 门 开 了。",
+						"en": "Just then, the manager's door opens."
+					},
+					{
+						"zh": "他 走+出+来，手里 拿 着 一 个 非常 大 的 蛋糕。",
+						"en": "He comes out, holding a very large cake."
+					},
+					{
+						"zh": "“我 有 一 件 事情 要 告诉 大家。” 他 的 脸 很 红。",
+						"en": "\"I have something to tell you all.\" His face is very red."
+					},
+					{
+						"zh": "“昨天 晚上，我 饿 极 了，打开 冰箱，看见 一 个 蛋糕。”",
+						"en": "\"Last night I was starving. I opened the refrigerator and saw a cake.\""
+					},
+					{
+						"zh": "“我 只 想 吃 一 口{bite}，真的。但是 它 太 好吃 了……”",
+						"en": "\"I only wanted one bite, honestly. But it was so good...\""
+					},
+					{
+						"zh": "“我 不 知道 那 是 谁 的，所以 今天 中午 我 去 买 了 一 个 新 的。对不起！”",
+						"en": "\"I don't know whose it was, so at noon today I went and bought a new one. I'm sorry!\""
+					}
+				],
+				[
+					{
+						"zh": "办公室 里 很 安静。然后，大家 都 笑+了+起来{burst out laughing}。",
+						"en": "The office is very quiet. Then everybody bursts out laughing."
+					},
+					{
+						"zh": "“你们 为什么 笑？” 经理 奇怪 地 问，“这 到底{after all} 是 谁 的 蛋糕？”",
+						"en": "\"Why are you laughing?\" asks the manager, puzzled. \"Whose cake was it, anyway?\""
+					},
+					{
+						"zh": "“是 您 的！” 小林 说，“祝 您 生日 快乐！”",
+						"en": "\"Yours!\" says Xiao Lin. \"Happy birthday!\""
+					},
+					{
+						"zh": "经理 想 了 半天，终于 明白 了。",
+						"en": "The manager thinks for quite a while, and finally he understands."
+					},
+					{
+						"zh": "“今天 是 我 的 生日？” 他 说，“我 工作 太 忙，自己 都 忘+了！”",
+						"en": "\"It's my birthday today?\" he says. \"I've been so busy with work that I forgot it myself!\""
+					},
+					{
+						"zh": "他 给 每 个 人 都 拿 了 一 块{piece} 蛋糕。",
+						"en": "He hands everybody a piece of cake."
+					},
+					{
+						"zh": "“小林，” 他 问，“你 找 什么 呢{[question]}？”",
+						"en": "\"Xiao Lin,\" he asks, \"what are you looking for?\""
+					},
+					{
+						"zh": "“叉子{fork}。” 小林 说。",
+						"en": "\"A fork,\" says Xiao Lin."
+					},
+					{
+						"zh": "“用 筷子 吧，” 经理 说，“很 方便 的。”",
+						"en": "\"Use chopsticks,\" says the manager. \"They're very handy.\""
+					}
+				]
+			],
+			"questions": [
+				{
+					"question": "Why did the manager eat the cake?",
+					"options": [
+						"He wanted to play a joke",
+						"He knew it was for him",
+						"He was working late and very hungry"
+					],
+					"answer": 2
+				},
+				{
+					"question": "What did the manager do at noon?",
+					"options": ["He asked for his cake", "He went home", "He bought a new cake"],
+					"answer": 2
+				},
+				{
+					"question": "What had the manager forgotten?",
+					"options": ["To close the refrigerator", "His chopsticks", "His own birthday"],
+					"answer": 2
+				}
+			]
+		}
+	]
+}

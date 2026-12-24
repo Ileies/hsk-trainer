@@ -1,0 +1,193 @@
+{
+	"title": {
+		"zh": "喂，你 是 谁？",
+		"en": "Hello, Who Is This?"
+	},
+	"hskLevel": 1,
+	"description": "The phone rings, and a mother asks her son to come home for dinner. The trouble is: he is not her son.",
+	"words": {
+		"李明": {
+			"pinyin": "Lǐ Míng",
+			"en": "Li Ming"
+		},
+		"大中": {
+			"pinyin": "Dàzhōng",
+			"en": "Dazhong"
+		}
+	},
+	"chapters": [
+		{
+			"paragraphs": [
+				[
+					{
+						"zh": "李明 是 学生，他 在 北京 学习。",
+						"en": "Li Ming was a student in Beijing."
+					},
+					{
+						"zh": "今天 是 星期+日，他 一+个+人{alone} 在 家。",
+						"en": "It was Sunday, and he was home alone."
+					},
+					{
+						"zh": "下午 五 点，他 的 电话 响 了。",
+						"en": "At five in the afternoon, his phone rang."
+					}
+				],
+				[
+					{
+						"zh": "“喂？”",
+						"en": "\"Hello?\""
+					},
+					{
+						"zh": "“喂，儿子！是 妈妈！你 今天 不 回+家 吃+饭 吗？”",
+						"en": "\"Hello, son! It's Mom! Aren't you coming home for dinner today?\""
+					},
+					{
+						"zh": "“对不起，您 是 谁？”",
+						"en": "\"Sorry, who is this?\""
+					},
+					{
+						"zh": "“我 是 谁？我 是 你 妈妈！”",
+						"en": "\"Who am I? I'm your mother!\""
+					},
+					{
+						"zh": "“您 不 是 我 妈妈。我 妈妈 不 在 北京。”",
+						"en": "\"You're not my mother. My mother isn't in Beijing.\""
+					},
+					{
+						"zh": "“大中，你 怎么{how come} 不 认识 妈妈 了？”",
+						"en": "\"Dazhong, how come you don't know your own mother anymore?\""
+					},
+					{
+						"zh": "“我 不 叫 大中，我 叫 李明。”",
+						"en": "\"My name isn't Dazhong, it's Li Ming.\""
+					}
+				],
+				[
+					{
+						"zh": "她 不 说话 了。",
+						"en": "She stopped talking."
+					},
+					{
+						"zh": "“对不起！” 她 说，“我 打+错{dial wrongly} 电话 了。”",
+						"en": "\"I'm sorry!\" she said. \"I've got the wrong number.\""
+					},
+					{
+						"zh": "“没关系。” 李明 说。",
+						"en": "\"It's all right,\" said Li Ming."
+					},
+					{
+						"zh": "“李明，你 是 学生 吗？”",
+						"en": "\"Li Ming, are you a student?\""
+					},
+					{
+						"zh": "“是，我 是 学生。”",
+						"en": "\"Yes, I'm a student.\""
+					},
+					{
+						"zh": "“你 今天 吃 什么？”",
+						"en": "\"What are you eating today?\""
+					},
+					{
+						"zh": "李明 看 桌子。桌子 上 有 一 个 苹果。",
+						"en": "Li Ming looked at the table. On the table there was one apple."
+					},
+					{
+						"zh": "“我 吃…… 水果。”",
+						"en": "\"I'm having... fruit.\""
+					},
+					{
+						"zh": "“水果？今天 很 冷，你 吃 水果？”",
+						"en": "\"Fruit? It's so cold today, and you're eating fruit?\""
+					}
+				],
+				[
+					{
+						"zh": "她 说：“你 来 我 家 吃+饭！我 做 了 很 多 菜。”",
+						"en": "She said, \"Come to my home for dinner! I've made lots of dishes.\""
+					},
+					{
+						"zh": "“我？我 不 是 您 的 儿子。”",
+						"en": "\"Me? I'm not your son.\""
+					},
+					{
+						"zh": "“我 知道！大中 没+有 来，他 今天 在{is ...ing} 工作。”",
+						"en": "\"I know! Dazhong hasn't come, he's working today.\""
+					},
+					{
+						"zh": "“你 妈妈 不 在 北京，我 的 儿子 不 在 家。”",
+						"en": "\"Your mother isn't in Beijing, and my son isn't home.\""
+					},
+					{
+						"zh": "“你 说，这 些 菜 谁 吃？”",
+						"en": "\"So tell me, who is going to eat all this food?\""
+					}
+				],
+				[
+					{
+						"zh": "李明 想 了 想。",
+						"en": "Li Ming thought about it."
+					},
+					{
+						"zh": "“您 家 在 哪儿？”",
+						"en": "\"Where do you live?\""
+					},
+					{
+						"zh": "“在 北京 医院 后面。你 能 坐 出租车 来 吗？”",
+						"en": "\"Behind Beijing Hospital. Can you come by taxi?\""
+					},
+					{
+						"zh": "“能！”",
+						"en": "\"I can!\""
+					}
+				],
+				[
+					{
+						"zh": "六 点，李明 到 了。",
+						"en": "At six, Li Ming arrived."
+					},
+					{
+						"zh": "桌子 上 有 六 个 菜，有 米饭，有 茶。",
+						"en": "On the table there were six dishes, rice and tea."
+					},
+					{
+						"zh": "“喝 茶！吃 菜！” 她 很 高兴。",
+						"en": "\"Drink some tea! Eat!\" She was very happy."
+					},
+					{
+						"zh": "李明 吃 了 很 多。",
+						"en": "Li Ming ate a lot."
+					},
+					{
+						"zh": "他 说：“谢谢 您！我 能 叫{call} 您 ‘北京 妈妈’ 吗？”",
+						"en": "He said, \"Thank you! Can I call you 'Beijing Mom'?\""
+					}
+				]
+			],
+			"questions": [
+				{
+					"question": "Why does the woman call Li Ming?",
+					"options": [
+						"She dialled the wrong number",
+						"She is his teacher",
+						"She wants to sell him food"
+					],
+					"answer": 0
+				},
+				{
+					"question": "What does Li Ming have at home to eat?",
+					"options": ["Rice and tea", "One apple", "Six dishes"],
+					"answer": 1
+				},
+				{
+					"question": "Why is there so much food at the woman's home?",
+					"options": [
+						"It is her birthday",
+						"Her son is working and not coming home",
+						"She has a restaurant"
+					],
+					"answer": 1
+				}
+			]
+		}
+	]
+}

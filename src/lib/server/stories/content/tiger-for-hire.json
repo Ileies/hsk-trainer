@@ -1,0 +1,215 @@
+{
+	"title": {
+		"zh": "动物园 的 新 老虎",
+		"en": "The Zoo's New Tiger"
+	},
+	"hskLevel": 4,
+	"description": "An unemployed actor finally gets a job offer. The pay is good, but the costume is made of fur, and there is a lion next door.",
+	"words": {
+		"王亮": {
+			"pinyin": "Wáng Liàng",
+			"en": "Wang Liang"
+		},
+		"动物园": {
+			"pinyin": "dòng wù yuán",
+			"en": "zoo"
+		}
+	},
+	"chapters": [
+		{
+			"paragraphs": [
+				[
+					{
+						"zh": "王亮 是 一 个 演员，不过 已经 半 年 没+有 工作 了。",
+						"en": "Wang Liang was an actor, but he had been out of work for half a year."
+					},
+					{
+						"zh": "房租[fáng zū]{rent} 要 交，电话 费[fèi]{fee} 要 交，可是 他 口袋{pocket} 里 只 剩 二+十{20} 块 钱。",
+						"en": "The rent was due, the phone bill was due, and he had only twenty yuan left in his pocket."
+					},
+					{
+						"zh": "一 天 早上，他 在 网站 上 看到 一 条 招聘 广告：“动物园 急{urgently} 招[zhāo]{recruit} 优秀 演员，收入 高，提供 午饭。”",
+						"en": "One morning he saw a job ad on a website: \"Zoo urgently seeks excellent actor. High pay, lunch provided.\""
+					},
+					{
+						"zh": "“动物园 要 演员 做 什么？” 他 觉得 很 奇怪，但 还是 马上 打 了 电话。",
+						"en": "\"What does a zoo need an actor for?\" He thought it was odd, but he called right away."
+					}
+				],
+				[
+					{
+						"zh": "动物园 的 经理 把 他 带+进 办公室，小心 地 关+上 了 门。",
+						"en": "The zoo manager led him into the office and carefully closed the door."
+					},
+					{
+						"zh": "“事情 是 这样 的，” 经理 压+低{lower} 声音 说，“我们 的 老虎 上{last} 个 星期 病 死 了。”",
+						"en": "\"It's like this,\" said the manager, lowering his voice. \"Our tiger fell ill and died last week.\""
+					},
+					{
+						"zh": "“新 的 老虎 一 个 月{month} 以后 才 能 到，但是 游客[yóu kè]{visitor} 都 是 为了 看 老虎 才 买 票 的。”",
+						"en": "\"The new one won't arrive for another month, but the visitors only buy tickets to see the tiger.\""
+					},
+					{
+						"zh": "“所以？” 王亮 有 一 种 不 好 的 感觉。",
+						"en": "\"So?\" Wang Liang had a bad feeling."
+					},
+					{
+						"zh": "经理 打开 一 个 大 箱子，里面 是 一 张 老虎 皮{skin}。",
+						"en": "The manager opened a big box. Inside was a tiger skin."
+					},
+					{
+						"zh": "“您 穿+上 它，在 里面 走+一+走{walk around}，躺+一+躺{lie around}，偶尔 叫{roar} 两 声{[sound]}，就 可以 了。”",
+						"en": "\"You put this on, walk around in there, lie around, and roar once or twice. That's all.\""
+					},
+					{
+						"zh": "“我 是 学 京剧 的！” 王亮 生气 地 说，“我 是 艺术 家{-ist}！”",
+						"en": "\"I was trained in Peking opera!\" said Wang Liang angrily. \"I'm an artist!\""
+					},
+					{
+						"zh": "“一 天 五+百{500} 块。” 经理 说。",
+						"en": "\"Five hundred a day,\" said the manager."
+					},
+					{
+						"zh": "王亮 冷静 地 考虑 了 三 秒{second}。“老虎 几 点 上班？”",
+						"en": "Wang Liang considered it calmly for three seconds. \"What time does the tiger start work?\""
+					}
+				],
+				[
+					{
+						"zh": "第一 天，王亮 非常 紧张。",
+						"en": "On the first day, Wang Liang was very nervous."
+					},
+					{
+						"zh": "他 躺 在 石头{stone} 上，一 动 也 不 敢 动。",
+						"en": "He lay on a rock and did not dare to move."
+					},
+					{
+						"zh": "“妈妈，这 只[zhī] 老虎 是 不 是 死 了？” 一 个 孩子 问。",
+						"en": "\"Mom, is that tiger dead?\" asked a child."
+					},
+					{
+						"zh": "王亮 觉得 受到 了 批评。他 可是{after all} 专业 演员！",
+						"en": "Wang Liang felt criticized. He was a professional, after all!"
+					},
+					{
+						"zh": "他 慢慢 站+起来，抬+起{raise} 头，大声 叫{roar} 了 一 声{[sound]}。",
+						"en": "He slowly got up, raised his head and gave a mighty roar."
+					},
+					{
+						"zh": "孩子+们 吓[xià]{scare} 得 往 后 跑，然后 激动 地 鼓掌。",
+						"en": "The children ran back in fright, and then clapped with excitement."
+					},
+					{
+						"zh": "半 年 了，终于 又 有人 为 他 鼓掌 了。",
+						"en": "After half a year, somebody was applauding him again at last."
+					}
+				],
+				[
+					{
+						"zh": "从 那 以后，王亮 越 来 越 认真。",
+						"en": "From then on, Wang Liang took it more and more seriously."
+					},
+					{
+						"zh": "他 每+天 晚上 看 关于 老虎 的 节目，研究 它+们 的 动作。",
+						"en": "Every evening he watched programs about tigers and studied their movements."
+					},
+					{
+						"zh": "他 会 爬 树，会 游泳，甚至 会 用 尾巴{tail} 跟 观众 打招呼{greet}。",
+						"en": "He could climb trees, he could swim, and he could even greet the audience with his tail."
+					},
+					{
+						"zh": "来 看 老虎 的 人 比 以前 多 了 一 倍，连 记者 都 来 了。",
+						"en": "Twice as many people came to see the tiger as before. Even reporters came."
+					},
+					{
+						"zh": "报纸 上 写 着：“全国{the whole country} 最 聪明 的 老虎！”",
+						"en": "The newspaper wrote: \"The cleverest tiger in the country!\""
+					}
+				],
+				[
+					{
+						"zh": "可是，有 一 件 事 让 王亮 很 害怕。",
+						"en": "But there was one thing that frightened Wang Liang."
+					},
+					{
+						"zh": "老虎 的 旁边 住 着 一 只[zhī] 狮子，中间 只 有 一 面{[flat thing]} 不 太 高 的 墙。",
+						"en": "Next to the tiger lived a lion, and between them was only a wall that was not very high."
+					},
+					{
+						"zh": "那 只[zhī] 狮子 很 大，每+天 都 安静 地 看 着 他。",
+						"en": "The lion was large, and every day it watched him in silence."
+					},
+					{
+						"zh": "“别 担心，” 经理 说，“狮子 不 会 爬 墙。”",
+						"en": "\"Don't worry,\" said the manager. \"Lions can't climb walls.\""
+					}
+				],
+				[
+					{
+						"zh": "第+二+十{no. 20} 天，王亮 决定 表演 一 个 新 的 动作：从 树 上 跳+到 墙 上。",
+						"en": "On the twentieth day, Wang Liang decided to perform a new move: a jump from the tree onto the wall."
+					},
+					{
+						"zh": "观众 越 来 越 多，大家 都 拿+出 了 手机。",
+						"en": "The crowd grew bigger and bigger, and everyone took out their phones."
+					},
+					{
+						"zh": "他 用 全部 的 力气 一 跳……",
+						"en": "He jumped with all his strength..."
+					},
+					{
+						"zh": "墙 是 湿 的。他 没+有 站稳[zhàn wěn]{stand firm}，掉+到{fall to} 了 狮子 那边。",
+						"en": "The wall was wet. He slipped and fell in on the lion's side."
+					}
+				],
+				[
+					{
+						"zh": "所有 的 声音 都 停 了。",
+						"en": "Every sound stopped."
+					},
+					{
+						"zh": "狮子 站+起来，一 步{step} 一 步{step} 向 他 走+过来。",
+						"en": "The lion got up and walked toward him, step by step."
+					},
+					{
+						"zh": "王亮 的 腿 都 软 了，汗 流{flow} 到 了 眼睛 里。",
+						"en": "Wang Liang's legs went weak, and sweat ran into his eyes."
+					},
+					{
+						"zh": "他 忘+了 自己 是 老虎，大声 叫{shout}：“救命[jiù mìng]{help!}！救命[jiù mìng]{help!} 啊！”",
+						"en": "He forgot that he was a tiger and screamed, \"Help! Help!\""
+					},
+					{
+						"zh": "狮子 走+到 他 旁边，低+下{lower} 头，用 很 小 的 声音 说：",
+						"en": "The lion came right up to him, lowered its head and said in a very quiet voice:"
+					},
+					{
+						"zh": "“别 叫{shout} 了，兄弟[xiōng di]{brother}！你 想 让 我们 俩 都 丢 工作 吗？”",
+						"en": "\"Stop shouting, brother! Do you want to get us both fired?\""
+					}
+				]
+			],
+			"questions": [
+				{
+					"question": "Why does the zoo need an actor?",
+					"options": [
+						"Its tiger has died and the new one is not there yet",
+						"It is making a film",
+						"It wants to open a theater"
+					],
+					"answer": 0
+				},
+				{
+					"question": "What changes Wang Liang's attitude to the job?",
+					"options": ["A higher salary", "The children's applause", "A letter from the manager"],
+					"answer": 1
+				},
+				{
+					"question": "What is the secret of the lion?",
+					"options": ["It is very old", "It cannot see", "There is a person inside, too"],
+					"answer": 2
+				}
+			]
+		}
+	]
+}

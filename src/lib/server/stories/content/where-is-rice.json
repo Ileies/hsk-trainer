@@ -1,0 +1,169 @@
+{
+	"title": {
+		"zh": "米饭 在 哪儿？",
+		"en": "Where Is Rice?"
+	},
+	"hskLevel": 1,
+	"description": "Xiaomei comes home and cannot find her cat. Everybody says they have just seen Rice. So where is Rice?",
+	"words": {
+		"小美": {
+			"pinyin": "Xiǎoměi",
+			"en": "Xiaomei"
+		}
+	},
+	"chapters": [
+		{
+			"paragraphs": [
+				[
+					{
+						"zh": "小美 家 有 一 只[zhī] 猫。",
+						"en": "Xiaomei's family had a cat."
+					},
+					{
+						"zh": "猫 的 名字 叫{is} “米饭”。",
+						"en": "The cat's name was \"Rice\"."
+					},
+					{
+						"zh": "米饭 很 小，很 漂亮。",
+						"en": "Rice was small and very pretty."
+					},
+					{
+						"zh": "小美 很 爱 米饭。",
+						"en": "Xiaomei loved Rice very much."
+					}
+				],
+				[
+					{
+						"zh": "今天 下午，小美 回+家 了。",
+						"en": "This afternoon, Xiaomei came home."
+					},
+					{
+						"zh": "“米饭！米饭！我 回+来 了！”",
+						"en": "\"Rice! Rice! I'm back!\""
+					},
+					{
+						"zh": "米饭 没+有{did not} 来。",
+						"en": "Rice did not come."
+					},
+					{
+						"zh": "“妈妈，米饭 在 哪儿？”",
+						"en": "\"Mom, where is Rice?\""
+					},
+					{
+						"zh": "妈妈 在{is ...ing} 做 菜。",
+						"en": "Mom was cooking."
+					},
+					{
+						"zh": "她 说：“米饭 在 桌子 上。”",
+						"en": "She said, \"Rice is on the table.\""
+					}
+				],
+				[
+					{
+						"zh": "小美 去 看 桌子。",
+						"en": "Xiaomei went to look at the table."
+					},
+					{
+						"zh": "桌子 上 有 茶，有 菜，有 很 多 米饭。",
+						"en": "On the table there was tea, there were dishes, there was a lot of rice."
+					},
+					{
+						"zh": "桌子 上 没+有 猫。",
+						"en": "There was no cat on the table."
+					},
+					{
+						"zh": "“妈妈，桌子 上 没+有 我 的 米饭！”",
+						"en": "\"Mom, my Rice isn't on the table!\""
+					},
+					{
+						"zh": "“有！今天 的 米饭 很 多。”",
+						"en": "\"There is! There is a lot of rice today.\""
+					},
+					{
+						"zh": "“很 多？我们 家 有 几 个 米饭？”",
+						"en": "\"A lot? How many Rices do we have?\""
+					}
+				],
+				[
+					{
+						"zh": "爸爸 在{is ...ing} 看 电视。",
+						"en": "Dad was watching TV."
+					},
+					{
+						"zh": "“爸爸，你 看见 米饭 了 吗？”",
+						"en": "\"Dad, have you seen Rice?\""
+					},
+					{
+						"zh": "“看见 了，在 桌子 上。” 爸爸 说，“我 很 想 吃 米饭！”",
+						"en": "\"Yes, on the table,\" said Dad. \"I'd really like to eat rice!\""
+					},
+					{
+						"zh": "“什么？你 想 吃 米饭？” 小美 很 不 高兴。",
+						"en": "\"What? You want to eat Rice?\" Xiaomei was very unhappy."
+					},
+					{
+						"zh": "“爸爸，你 不 能 吃 米饭！米饭 是 我 的 朋友！”",
+						"en": "\"Dad, you can't eat Rice! Rice is my friend!\""
+					}
+				],
+				[
+					{
+						"zh": "妈妈 来 了，爸爸 看 妈妈。",
+						"en": "Mom came, and Dad looked at Mom."
+					},
+					{
+						"zh": "“小美，你 的 朋友 是 米饭？”",
+						"en": "\"Xiaomei, your friend is rice?\""
+					},
+					{
+						"zh": "“是！米饭 是 我 的 猫！”",
+						"en": "\"Yes! Rice is my cat!\""
+					}
+				],
+				[
+					{
+						"zh": "他们 都 去 看 桌子。",
+						"en": "They all went to look at the table."
+					},
+					{
+						"zh": "桌子 上 有 菜，有 米饭。",
+						"en": "On the table there were dishes and there was rice."
+					},
+					{
+						"zh": "米饭 后面 有 一 只[zhī] 小 猫。",
+						"en": "Behind the rice there was a little cat."
+					},
+					{
+						"zh": "小 猫 在{is ...ing} 做 什么？",
+						"en": "What was the little cat doing?"
+					},
+					{
+						"zh": "米饭 在{is ...ing} 吃 米饭！",
+						"en": "Rice was eating rice!"
+					}
+				]
+			],
+			"questions": [
+				{
+					"question": "What does Mom mean when she says 米饭 is on the table?",
+					"options": ["The cat", "The food", "A cup of tea"],
+					"answer": 1
+				},
+				{
+					"question": "Why is Xiaomei upset with her father?",
+					"options": [
+						"He is watching TV",
+						"He did not greet her",
+						"She thinks he wants to eat her cat"
+					],
+					"answer": 2
+				},
+				{
+					"question": "Where is the cat at the end?",
+					"options": ["On the table, eating", "Under a chair, sleeping", "In the shop"],
+					"answer": 0
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,359 @@
+{
+	"title": {
+		"zh": "记忆 当铺[dàng pù]{pawnshop}",
+		"en": "The Memory Pawnshop"
+	},
+	"hskLevel": 6,
+	"description": "The shop in the alley does not take gold or jewelry. It takes memories, and it pays well. A dark tale in three chapters.",
+	"words": {
+		"许言": {
+			"pinyin": "Xǔ Yán",
+			"en": "Xu Yan"
+		}
+	},
+	"chapters": [
+		{
+			"title": {
+				"zh": "一 桩[zhuāng]{[transaction]} 买卖[mǎi mai]{deal}",
+				"en": "A Deal"
+			},
+			"paragraphs": [
+				[
+					{
+						"zh": "许言 走投无路[zǒu tóu wú lù]{have no way out} 的 那天 晚上，在 一 条 陌生 的 巷+子[zi]{alley} 里 看见 了 一 块{[flat piece]} 招牌[zhāo pái]{shop sign}：记忆 当铺[dàng pù]{pawnshop}。",
+						"en": "On the night when Xu Yan saw no way out, he noticed a sign in an unfamiliar alley: Memory Pawnshop."
+					},
+					{
+						"zh": "母亲 躺 在 医院 里，手术 费用 是 一 个 天文[tiān wén]{astronomical} 数字，而 他 刚刚 失业。",
+						"en": "His mother was in the hospital, the operation cost an astronomical sum, and he had just lost his job."
+					},
+					{
+						"zh": "他 推+开{push open} 那 扇[shàn]{[door]} 沉重 的 木门[mù mén]{wooden door}，门铃[mén líng]{doorbell} 发+出{give off} 一 声 清脆[qīng cuì]{clear} 的 响声[xiǎng shēng]{sound}。",
+						"en": "He pushed open the heavy wooden door, and a bell gave a clear ring."
+					},
+					{
+						"zh": "店 里 没+有{no} 珠宝[zhū bǎo]{jewelry}，也 没+有{no} 古董，架子[jià zi]{shelf} 上 整齐 地 排列 着 成千上万[chéng qiān shàng wàn]{thousands of} 的 玻璃 瓶，每 一 个 都 散发 着 微弱[wēi ruò]{faint} 的 光芒。",
+						"en": "There was no jewelry in the shop, and there were no antiques. Neatly lined up on the shelves stood thousands upon thousands of glass bottles, each giving off a faint glow."
+					}
+				],
+				[
+					{
+						"zh": "“欢迎 光临。” 柜台 后面 的 女人 看不出[kàn bu chū]{can't tell} 年龄，声音 十分 温和，“您 想 当[dàng]{pawn} 什么？”",
+						"en": "\"Welcome.\" The woman behind the counter was of no particular age, and her voice was very gentle. \"What would you like to pawn?\""
+					},
+					{
+						"zh": "“我…… 没+有{do not have} 值 钱 的 东西。”",
+						"en": "\"I... have nothing of value.\""
+					},
+					{
+						"zh": "“每 个 人 都 有。” 她 取+出{take out} 一 个 空瓶[kōng píng]{empty bottle}，“越 是 珍贵 的 记忆，价钱[jià qián]{price} 越 高。”",
+						"en": "\"Everybody does.\" She took out an empty bottle. \"The more precious the memory, the higher the price.\""
+					},
+					{
+						"zh": "许言 以为 遇到 了 骗子[piàn zi]{swindler}，转身[zhuǎn shēn]{turn around} 要 走{leave}。",
+						"en": "Xu Yan thought he had met a swindler and turned to leave."
+					},
+					{
+						"zh": "“比如，” 女人 不慌不忙[bù huāng bù máng]{unhurried} 地 说，“您 七 岁 那 年，学+会{learn} 骑 自行车 的 那个 下午。五+万{50,000}。”",
+						"en": "\"For example,\" said the woman unhurriedly, \"the afternoon when you were seven and learned to ride a bicycle. Fifty thousand.\""
+					},
+					{
+						"zh": "他 的 手 僵[jiāng]{freeze} 在 了 门把[mén bà]{door handle} 上。这 件 事，他 从来 没+有 对{to, toward} 任何 人 提起[tí qǐ]{mention} 过。",
+						"en": "His hand froze on the door handle. He had never mentioned that to anyone."
+					}
+				],
+				[
+					{
+						"zh": "“当掉[dàng diào]{pawn} 以后 会 怎样？”",
+						"en": "\"What happens once it's pawned?\""
+					},
+					{
+						"zh": "“您 不 会 痛苦，因为 您 不 会 知道 自己 失去 了 什么。”",
+						"en": "\"You will feel no pain, because you won't know what you have lost.\""
+					},
+					{
+						"zh": "“可以 赎[shú]{redeem} 回+来 吗？”",
+						"en": "\"Can I redeem it?\""
+					},
+					{
+						"zh": "“可以。但是，” 她 停顿 了 一下，“本人[běn rén]{the person oneself} 不 行。”",
+						"en": "\"It can be redeemed. But,\" she paused, \"not by you.\""
+					},
+					{
+						"zh": "许言 没+有 深究[shēn jiū]{look deeper into} 这 句 话 的 含义。他 想+起 医生 的 催促[cuī cù]{urging}，闭+上{close} 眼睛，点+了+点+头。",
+						"en": "Xu Yan did not pursue what she meant. He thought of the doctor's urging, closed his eyes and nodded."
+					},
+					{
+						"zh": "瓶子 亮+了+起来{light up}。片刻[piàn kè]{a moment} 之后[zhī hòu]{after}，他 手 里 多 了 一 叠[dié]{pile of} 钞票。",
+						"en": "The bottle lit up. A moment later he was holding a stack of banknotes."
+					},
+					{
+						"zh": "回+家 的 路上，他 看见 一 个 孩子 在{is ...ing} 学 骑 车，父亲 在 后面 扶 着。",
+						"en": "On the way home he saw a child learning to ride a bicycle, with the father holding on from behind."
+					},
+					{
+						"zh": "他 觉得 这 个 画面[huà miàn]{scene} 很 温馨[wēn xīn]{heartwarming}，却 不 明白 自己 为什么 停+下+了{stop} 脚步[jiǎo bù]{footsteps}。",
+						"en": "He found the scene touching, but did not understand why he had stopped."
+					}
+				]
+			],
+			"questions": [
+				{
+					"question": "Why does Xu Yan need money?",
+					"options": ["To open a shop", "To pay a swindler", "For his mother's operation"],
+					"answer": 2
+				},
+				{
+					"question": "What determines the price?",
+					"options": [
+						"How old the customer is",
+						"The size of the bottle",
+						"How precious the memory is"
+					],
+					"answer": 2
+				},
+				{
+					"question": "What is the strange rule about redeeming?",
+					"options": [
+						"The customer cannot do it himself",
+						"It costs twice as much",
+						"It must happen within a week"
+					],
+					"answer": 0
+				}
+			]
+		},
+		{
+			"title": {
+				"zh": "代价",
+				"en": "The Price"
+			},
+			"paragraphs": [
+				[
+					{
+						"zh": "手术 只是 开始。随后 的 治疗 像 一 个 无底洞[wú dǐ dòng]{bottomless pit}，不断 吞噬[tūn shì]{swallow up} 着 他 换+来{get in exchange} 的 钱。",
+						"en": "The operation was only the beginning. The treatment that followed was a bottomless pit that kept swallowing the money he got."
+					},
+					{
+						"zh": "许言 一 次 又 一 次 地 走+进 那 条 巷+子[zi]{alley}。",
+						"en": "Again and again Xu Yan walked into that alley."
+					},
+					{
+						"zh": "第一次 看见 大海[dà hǎi]{the sea}：八+万{80,000}。收+到{receive} 大学 录取 通知书[tōng zhī shū]{notice} 的 那天：十+万{100,000}。初恋[chū liàn]{first love} 的 全部：二+十+万{200,000}。",
+						"en": "Seeing the sea for the first time: eighty thousand. The day he was admitted to college: a hundred thousand. All of his first love: two hundred thousand."
+					},
+					{
+						"zh": "母亲 的 身体 一天天[yī tiān tiān]{day by day} 好转[hǎo zhuǎn]{improve}，他 却 一天天[yī tiān tiān]{day by day} 变 得 沉默寡言[chén mò guǎ yán]{taciturn}。",
+						"en": "His mother got better day by day, and day by day he grew more silent."
+					},
+					{
+						"zh": "朋友+们 聚+在一起{gather together} 回忆 往事 时，他 只+能{can only} 尴尬 地 附和[fù hè]{chime in}。",
+						"en": "When his friends got together to talk about old times, he could only chime in awkwardly."
+					},
+					{
+						"zh": "照片 里 的 自己 笑 得 那么 灿烂，他 看 着 却 像 在{is ...ing} 看 一 个 陌生人[mò shēng rén]{stranger}。",
+						"en": "In the photographs he was beaming, but looking at them was like looking at a stranger."
+					}
+				],
+				[
+					{
+						"zh": "最后 一 笔[bǐ]{[sum]} 费用 交+清{pay off} 之前[zhī qián]{before}，女人 对{to, toward} 他 说：“您 剩+下{have left} 的 不 多 了。”",
+						"en": "Before the last bill was paid, the woman said to him, \"You don't have much left.\""
+					},
+					{
+						"zh": "“还 有 什么 值 钱 的？”",
+						"en": "\"What do I still have that's worth something?\""
+					},
+					{
+						"zh": "她 沉思 了 很 久：“有 一 段 记忆，价钱[jià qián]{price} 足以 支付 全部 费用。不过，我 劝 您 慎重。”",
+						"en": "She pondered for a long time. \"There is one memory that would cover everything. But I advise you to think carefully.\""
+					},
+					{
+						"zh": "“是 什么？”",
+						"en": "\"What is it?\""
+					},
+					{
+						"zh": "“六 岁 那 年 冬天，停电[tíng diàn]{power outage} 的 晚上。您 发烧，母亲 背[bēi]{carry on one's back} 着 您，在 雪地[xuě dì]{snow} 里 走 了 两 个 小时 去 医院。”",
+						"en": "\"The winter you were six, the night of the power outage. You had a fever, and your mother carried you on her back for two hours through the snow to the hospital.\""
+					},
+					{
+						"zh": "“一路上[yī lù shang]{all the way}，她 一直 在{is ...ing} 唱歌，怕 您 睡着[shuì zháo]{fall asleep}。”",
+						"en": "\"All the way she kept singing, so that you wouldn't fall asleep.\""
+					}
+				],
+				[
+					{
+						"zh": "许言 感到 胸口[xiōng kǒu]{chest} 一 阵 剧烈 的 疼痛[téng tòng]{pain}。",
+						"en": "Xu Yan felt a violent pain in his chest."
+					},
+					{
+						"zh": "“如果 失去 它，我 会 怎样？”",
+						"en": "\"If I lose it, what will happen to me?\""
+					},
+					{
+						"zh": "“您 会 继续 照顾 她，出于[chū yú]{out of} 责任。” 女人 轻声[qīng shēng]{softly} 说，“只是，您 不 会 记得 为什么。”",
+						"en": "\"You will go on taking care of her, out of duty,\" said the woman softly. \"Only you won't remember why.\""
+					},
+					{
+						"zh": "窗外[chuāng wài]{outside the window} 飘+起+了{begin to drift} 雪花[xuě huā]{snowflakes}。他 仿佛 听见 遥远 的 歌声[gē shēng]{singing}，断断续续[duàn duàn xù xù]{in snatches}，温暖 而 固执。",
+						"en": "Outside, snowflakes began to drift. He seemed to hear distant singing, in snatches, warm and stubborn."
+					},
+					{
+						"zh": "“她 能 活+下+去{live on}，就 够 了。” 他 说。",
+						"en": "\"If she lives, that's enough,\" he said."
+					},
+					{
+						"zh": "瓶子 亮+了+起来{light up}。那 是 整个 店 里 最 耀眼 的 一 道[dào]{[ray]} 光。",
+						"en": "The bottle lit up. It was the most dazzling light in the whole shop."
+					}
+				]
+			],
+			"questions": [
+				{
+					"question": "How does Xu Yan change?",
+					"options": [
+						"He becomes rich and proud",
+						"He becomes a stranger to his own past",
+						"He falls ill himself"
+					],
+					"answer": 1
+				},
+				{
+					"question": "What is his most valuable memory?",
+					"options": ["His mother carrying him through the snow", "His first love", "The sea"],
+					"answer": 0
+				},
+				{
+					"question": "What will be missing afterwards?",
+					"options": ["The reason why he cares", "His sense of duty", "His voice"],
+					"answer": 0
+				}
+			]
+		},
+		{
+			"title": {
+				"zh": "赎[shú]{redeem} 回",
+				"en": "Redeemed"
+			},
+			"paragraphs": [
+				[
+					{
+						"zh": "春天，母亲 出院 了。",
+						"en": "In spring, his mother left the hospital."
+					},
+					{
+						"zh": "许言 每+天 按时 送 饭、按时 提醒 她 吃 药，礼貌 而 周到，像 一 名 称职[chèn zhí]{competent} 的 护士。",
+						"en": "Every day Xu Yan brought her meals on time and reminded her of her medicine on time, polite and attentive, like a competent nurse."
+					},
+					{
+						"zh": "母亲 什么 也 没+有 说，只是 常常 若有所思[ruò yǒu suǒ sī]{lost in thought} 地 望[wàng]{gaze} 着 他 的 背影[bèi yǐng]{figure from behind}。",
+						"en": "His mother said nothing. But she often gazed thoughtfully after him."
+					},
+					{
+						"zh": "一 天 夜 里，她 听见 儿子 在 梦 里 反复 哼[hēng]{hum} 着 几 个 不 成 调[diào]{tune} 的 音符[yīn fú]{note}，却 怎么 也 接 不 下+去{continue}。",
+						"en": "One night she heard her son humming a few broken notes in his sleep, over and over, unable to go on."
+					},
+					{
+						"zh": "她 顿时 明白 了。",
+						"en": "At once she understood."
+					}
+				],
+				[
+					{
+						"zh": "第+二+天，她 拄[zhǔ]{lean on} 着 拐杖，穿过[chuān guò]{pass through} 大半[dà bàn]{more than half} 个 城市，找到 了 那 条 巷+子[zi]{alley}。",
+						"en": "The next day, leaning on her cane, she crossed half the city and found the alley."
+					},
+					{
+						"zh": "“我 来 赎[shú]{redeem} 我 儿子 的 东西。” 她 把 一 本 旧 存折[cún zhé]{bankbook} 放 在 柜台 上。",
+						"en": "\"I've come to redeem what belongs to my son.\" She placed an old bankbook on the counter."
+					},
+					{
+						"zh": "女人 把 存折[cún zhé]{bankbook} 推+了+回去{push back}：“这里 不 收 钱。记忆 只+能{can only} 用 记忆 来 换。”",
+						"en": "The woman pushed the bankbook back. \"We don't take money. A memory can only be exchanged for a memory.\""
+					},
+					{
+						"zh": "“那 就 用 我 的。” 母亲 毫不[háo bù]{not at all} 犹豫，“同+一+个{the same} 晚上，我 也 在 那里。”",
+						"en": "\"Then take mine,\" said his mother without hesitation. \"I was there, too, that same night.\""
+					},
+					{
+						"zh": "“您 会 忘+了 那 场[cháng] 雪，忘+了 那 首[shǒu]{[song]} 歌。”",
+						"en": "\"You will forget that snow, and you will forget that song.\""
+					},
+					{
+						"zh": "“没关系。” 母亲 笑 了，“他 记得，就 等于 我 记得。”",
+						"en": "\"That's all right.\" His mother smiled. \"If he remembers, it's the same as if I did.\""
+					}
+				],
+				[
+					{
+						"zh": "女人 久久[jiǔ jiǔ]{for a long time} 注视 着 她，终于 从 架子[jià zi]{shelf} 上 取+下{take down} 那个 最 亮 的 瓶子。",
+						"en": "The woman looked at her for a long time, and finally took the brightest bottle down from the shelf."
+					},
+					{
+						"zh": "“我 开 店 几+百{several hundred} 年，来 当[dàng]{pawn} 记忆 的 人 络绎不绝[luò yì bù jué]{in an endless stream}，来 赎[shú]{redeem} 的 却 屈指可数[qū zhǐ kě shǔ]{very few}。” 她 说，“知道 为什么 只有 别人 才 能 赎[shú]{redeem} 吗？”",
+						"en": "\"I've kept this shop for several hundred years. People have come in an endless stream to pawn their memories, but those who came to redeem them can be counted on one hand,\" she said. \"Do you know why only someone else can redeem them?\""
+					},
+					{
+						"zh": "“因为 真正 珍贵 的 记忆，从来 就 不 只 属于 一 个 人。”",
+						"en": "\"Because a truly precious memory never belongs to just one person.\""
+					},
+					{
+						"zh": "她 没+有{did not} 拿+走{take away} 母亲 的 任何 东西，只 轻轻[qīng qīng]{gently} 地 拧[nǐng]{twist} 开 了 瓶盖[píng gài]{bottle cap}。",
+						"en": "She took nothing from the mother. She only gently twisted off the cap."
+					}
+				],
+				[
+					{
+						"zh": "那天 傍晚，许言 照常 端 着 药 走+进 房间。",
+						"en": "That evening, Xu Yan came into the room with the medicine, as always."
+					},
+					{
+						"zh": "母亲 坐 在 窗 边，漫不经心[màn bù jīng xīn]{absently} 地 哼[hēng]{hum} 着 一 首[shǒu]{[song]} 老 歌，哼[hēng]{hum} 到 一半，忽然 停+住{stop} 了。",
+						"en": "His mother was sitting by the window, absently humming an old song. Halfway through, she suddenly stopped."
+					},
+					{
+						"zh": "房间 里 安静 了 几 秒。",
+						"en": "For a few seconds the room was silent."
+					},
+					{
+						"zh": "许言 张+开{open} 嘴，不由得 接+着{continuing} 唱+了+下+去{sing on}。",
+						"en": "Xu Yan opened his mouth and, without meaning to, sang on."
+					},
+					{
+						"zh": "药 洒 了 一 地[dì]{floor}，他 却 浑然不觉[hún rán bù jué]{not notice at all}。",
+						"en": "The medicine had spilled all over the floor, but he did not notice."
+					},
+					{
+						"zh": "“妈，” 他 泣不成声[qì bù chéng shēng]{choke with sobs}，“那天 的 雪，真 大 啊。”",
+						"en": "\"Mom,\" he sobbed, \"how it snowed that day.\""
+					}
+				]
+			],
+			"questions": [
+				{
+					"question": "How does his mother notice what he has done?",
+					"options": [
+						"The doctor tells her",
+						"He hums a tune he cannot finish in his sleep",
+						"She finds the banknotes"
+					],
+					"answer": 1
+				},
+				{
+					"question": "What does his mother offer?",
+					"options": ["Her own memory of the same night", "Her house", "A bottle from home"],
+					"answer": 0
+				},
+				{
+					"question": "Why can only someone else redeem a memory?",
+					"options": [
+						"The owner has no money",
+						"Precious memories are always shared",
+						"It is a legal rule"
+					],
+					"answer": 1
+				}
+			]
+		}
+	]
+}

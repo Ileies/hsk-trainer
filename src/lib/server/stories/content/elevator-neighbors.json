@@ -1,0 +1,211 @@
+{
+	"title": {
+		"zh": "电梯 里 的 邻居",
+		"en": "Neighbors in the Elevator"
+	},
+	"hskLevel": 3,
+	"description": "They meet in the elevator every morning and talk about the weather. Then the elevator stops, and they finally talk about their terrible neighbors.",
+	"words": {
+		"高": {
+			"pinyin": "Gāo",
+			"en": "Gao"
+		},
+		"林": {
+			"pinyin": "Lín",
+			"en": "Lin"
+		}
+	},
+	"chapters": [
+		{
+			"paragraphs": [
+				[
+					{
+						"zh": "每+天 早上 八 点，高 先生 都 会 在 电梯 里 遇到 林 小姐。",
+						"en": "Every morning at eight, Mr. Gao met Miss Lin in the elevator."
+					},
+					{
+						"zh": "电梯 里 总是 有 很 多 人。",
+						"en": "The elevator was always full of people."
+					},
+					{
+						"zh": "“早上 好，今天 天气 不错{not bad}。” 高 先生 说。",
+						"en": "\"Good morning, nice weather today,\" Mr. Gao would say."
+					},
+					{
+						"zh": "“是 啊，不错{not bad}。” 林 小姐 说。",
+						"en": "\"Yes, not bad,\" Miss Lin would say."
+					},
+					{
+						"zh": "然后 他们 就 不 说话 了，一起 看 着 电梯 上 的 数字{number}。",
+						"en": "Then they would stop talking and look at the numbers together."
+					},
+					{
+						"zh": "三 个 星期 了，他们 每+天 都 只 说 这 两 句 话。",
+						"en": "For three weeks they had spoken only these two sentences a day."
+					}
+				],
+				[
+					{
+						"zh": "有+一+天，电梯 里 只 有 他们 两 个 人。",
+						"en": "One day, the two of them were alone in the elevator."
+					},
+					{
+						"zh": "电梯 突然 停{stop} 了，灯 也 坏 了。",
+						"en": "It suddenly stopped, and the light went out too."
+					},
+					{
+						"zh": "“怎么 了？” 林 小姐 有点儿 害怕。",
+						"en": "\"What's going on?\" Miss Lin was a little scared."
+					},
+					{
+						"zh": "“别 担心，我 打 个 电话。”",
+						"en": "\"Don't worry, I'll make a call.\""
+					},
+					{
+						"zh": "高 先生 打+完{finish calling} 电话，说：“他们 说 要 等 一 个 小时。”",
+						"en": "When he was done, Mr. Gao said, \"They say we have to wait an hour.\""
+					},
+					{
+						"zh": "“一 个 小时？那…… 今天 天气 不错{not bad}。”",
+						"en": "\"An hour? Well... nice weather today.\""
+					},
+					{
+						"zh": "两 个 人 都 笑 了。",
+						"en": "They both laughed."
+					}
+				],
+				[
+					{
+						"zh": "“你 看+起来{look} 很 累。” 高 先生 说。",
+						"en": "\"You look tired,\" said Mr. Gao."
+					},
+					{
+						"zh": "“因为 我 的 邻居。” 林 小姐 说，“他 住 在 我 楼下，脾气{temper} 特别 坏。”",
+						"en": "\"It's because of my neighbor,\" said Miss Lin. \"He lives below me and has a terrible temper.\""
+					},
+					{
+						"zh": "“他 做 什么 了？”",
+						"en": "\"What did he do?\""
+					},
+					{
+						"zh": "“每+天 晚上 九 点，他 都 用 东西 敲{knock} 我 家 的 地[dì]{floor}。咚！咚！咚！”",
+						"en": "\"Every evening at nine he knocks on my floor with something. Bang! Bang! Bang!\""
+					},
+					{
+						"zh": "“真 奇怪！” 高 先生 说，“我 的 邻居 也 很 奇怪。”",
+						"en": "\"How strange!\" said Mr. Gao. \"My neighbor is strange too.\""
+					},
+					{
+						"zh": "“是 吗？”",
+						"en": "\"Really?\""
+					},
+					{
+						"zh": "“他 住 在 我 楼上，每+天 晚上 九 点 都 要 搬 桌子！声音 大 极 了！”",
+						"en": "\"He lives above me, and every evening at nine he moves tables around! The noise is awful!\""
+					},
+					{
+						"zh": "“搬 桌子？每+天？”",
+						"en": "\"Moving tables? Every day?\""
+					},
+					{
+						"zh": "“对，每+天。我 觉得 他 应该 去 看{see, visit} 医生。”",
+						"en": "\"Yes, every day. I think he ought to see a doctor.\""
+					}
+				],
+				[
+					{
+						"zh": "林 小姐 想 了 想，慢慢 地 问：“你 住 在 几 楼？”",
+						"en": "Miss Lin thought for a moment and asked slowly, \"Which floor do you live on?\""
+					},
+					{
+						"zh": "“七 楼。你 呢{[and...?]}？”",
+						"en": "\"The seventh. And you?\""
+					},
+					{
+						"zh": "“…… 八 楼。”",
+						"en": "\"...The eighth.\""
+					},
+					{
+						"zh": "电梯 里 突然 特别 安静。",
+						"en": "Suddenly it was very quiet in the elevator."
+					}
+				],
+				[
+					{
+						"zh": "“我 没+有{do not} 搬 桌子，” 林 小姐 的 脸 红 了，“我 在{is ...ing} 练习 跳舞。”",
+						"en": "\"I'm not moving tables,\" said Miss Lin, blushing. \"I'm practicing dancing.\""
+					},
+					{
+						"zh": "“一+个+人 跳{dance}？”",
+						"en": "\"By yourself?\""
+					},
+					{
+						"zh": "“对。下 个 月{month} 我 要 参加 一 个 比赛，但是 我 还 没 找+到 一起 跳{dance} 的 人。”",
+						"en": "\"Yes. I'm entering a competition next month, but I haven't found a partner yet.\""
+					},
+					{
+						"zh": "高 先生 看 着 自己 的 鞋。",
+						"en": "Mr. Gao looked at his shoes."
+					},
+					{
+						"zh": "“其实，” 他 小声 地 说，“我 年轻 的 时候，跳舞 跳{dance} 得 还 可以{not bad}。”",
+						"en": "\"Actually,\" he said quietly, \"when I was young, I wasn't a bad dancer.\""
+					}
+				],
+				[
+					{
+						"zh": "一 个 小时 以后，电梯 的 门 终于 打开 了。",
+						"en": "An hour later, the elevator doors finally opened."
+					},
+					{
+						"zh": "“你们 没事 吧？” 外面 的 人 着急 地 问。",
+						"en": "\"Are you all right?\" asked the people outside anxiously."
+					},
+					{
+						"zh": "他们 没+有{did not} 听见：高 先生 正在 教 林 小姐 怎么 转[zhuàn]{spin}。",
+						"en": "They didn't hear: Mr. Gao was busy showing Miss Lin how to turn."
+					}
+				],
+				[
+					{
+						"zh": "从 那天 开始，八 楼 的 晚上 很 安静。",
+						"en": "From that day on, evenings on the eighth floor were quiet."
+					},
+					{
+						"zh": "但是 六 楼 的 邻居 非常 生气。",
+						"en": "But the neighbor on the sixth floor was furious."
+					},
+					{
+						"zh": "“每+天 晚上 九 点，” 他 说，“楼上 有 两 个 人 在{is ...ing} 搬 桌子！”",
+						"en": "\"Every evening at nine,\" he said, \"two people upstairs are moving tables!\""
+					}
+				]
+			],
+			"questions": [
+				{
+					"question": "What do Mr. Gao and Miss Lin not know at first?",
+					"options": [
+						"They work in the same office",
+						"They are each other's annoying neighbor",
+						"The elevator is broken"
+					],
+					"answer": 1
+				},
+				{
+					"question": "What is the noise at nine o'clock really?",
+					"options": ["Moving tables", "A television", "Dancing"],
+					"answer": 2
+				},
+				{
+					"question": "Why is the neighbor on the sixth floor angry at the end?",
+					"options": [
+						"They now dance together in Mr. Gao's apartment",
+						"The elevator is still broken",
+						"Nobody told him about the competition"
+					],
+					"answer": 0
+				}
+			]
+		}
+	]
+}

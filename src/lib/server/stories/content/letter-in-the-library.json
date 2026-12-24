@@ -1,0 +1,774 @@
+{
+	"title": {
+		"zh": "书 里 的 信",
+		"en": "The Letter in the Book"
+	},
+	"hskLevel": 3,
+	"description": "In an old library book, a student finds a letter that has been waiting for forty years. Who is number 27? A long story in six chapters.",
+	"words": {
+		"李月": {
+			"pinyin": "Lǐ Yuè",
+			"en": "Li Yue"
+		},
+		"陈明": {
+			"pinyin": "Chén Míng",
+			"en": "Chen Ming"
+		},
+		"周": {
+			"pinyin": "Zhōu",
+			"en": "Zhou"
+		},
+		"王": {
+			"pinyin": "Wáng",
+			"en": "Wang"
+		},
+		"白兰": {
+			"pinyin": "Bái Lán",
+			"en": "Bai Lan"
+		},
+		"白": {
+			"pinyin": "Bái",
+			"en": "Bai"
+		}
+	},
+	"chapters": [
+		{
+			"title": {
+				"zh": "四+十{40} 年 以前 的 信",
+				"en": "A Forty-Year-Old Letter"
+			},
+			"paragraphs": [
+				[
+					{
+						"zh": "李月 是 大学生{college student}，周末 在 一 个 老 图书馆 帮忙。",
+						"en": "Li Yue is a college student. On weekends she helps out in an old library."
+					},
+					{
+						"zh": "这个 图书馆 很 旧，下 个 月{month} 就 要 搬+到 一 个 新 的 地方。",
+						"en": "The library is very old, and next month it will move to a new place."
+					},
+					{
+						"zh": "李月 的 工作 是 检查 旧 书，决定 哪些 书 可以 搬 走{away}。",
+						"en": "Li Yue's job is to check the old books and decide which ones can be moved."
+					},
+					{
+						"zh": "星期+六 下午，图书馆 里 很 安静。",
+						"en": "On Saturday afternoon, the library is very quiet."
+					},
+					{
+						"zh": "只有 一 个 老 奶奶 坐 在 窗户 旁边 看 书，她 每 个 星期+六 都 来。",
+						"en": "Only one old lady is sitting by the window, reading. She comes every Saturday."
+					}
+				],
+				[
+					{
+						"zh": "李月 拿 起{up} 一 本 书，名字 叫 《北方 的 鸟》。",
+						"en": "Li Yue picks up a book called \"Birds of the North\"."
+					},
+					{
+						"zh": "书 很 旧，几乎 没+有{no} 人 借。",
+						"en": "The book is very old, and hardly anyone borrows it."
+					},
+					{
+						"zh": "突然，一 张 纸 从 书 里 掉+出来{fall out} 了。",
+						"en": "Suddenly a sheet of paper falls out of the book."
+					},
+					{
+						"zh": "那 是 一 封{[letter]} 信，上面 写 着：“一九八三{1983} 年 五 月{month} 六 日”。",
+						"en": "It is a letter, and on it is written: \"May 6, 1983\"."
+					},
+					{
+						"zh": "“四+十{40} 多 年 以前！” 李月 坐 在 地[dì]{floor} 上，开始 读 信。",
+						"en": "\"More than forty years ago!\" Li Yue sits down on the floor and begins to read."
+					}
+				],
+				[
+					{
+						"zh": "“27 号，你 好！”",
+						"en": "\"Hello, number 27!\""
+					},
+					{
+						"zh": "“我 不 知道 你 的 名字，只 知道 你 的 借+书+卡{library card} 是 27 号。”",
+						"en": "\"I don't know your name, only that your library card is number 27.\""
+					},
+					{
+						"zh": "“每 次 我 借 一 本 书，都 发现 27 号 已经 借过 了。”",
+						"en": "\"Every time I borrow a book, I discover that number 27 has already borrowed it.\""
+					},
+					{
+						"zh": "“关于 鸟 的 书，关于 历史 的 书，关于 月亮 的 书……”",
+						"en": "\"Books about birds, books about history, books about the moon...\""
+					},
+					{
+						"zh": "“这个 城市 里，怎么 会 有 一 个 跟 我 这么 像 的 人？”",
+						"en": "\"How can there be someone in this city who is so much like me?\""
+					},
+					{
+						"zh": "“我 很 想 认识 你，但是 我 不 敢 在 图书馆 里 问。”",
+						"en": "\"I'd very much like to meet you, but I don't dare to ask in the library.\""
+					},
+					{
+						"zh": "“如果 你 也 愿意，就 去 公园 吧。河 边 有 一 把{[chair]} 石头{stone} 椅子，看看 椅子 下面。”",
+						"en": "\"If you'd like to as well, go to the park. There is a stone bench by the river. Look under the bench.\""
+					},
+					{
+						"zh": "信 的 最后{at the end}，没+有{was no} 名字，只 写 着：“19 号”。",
+						"en": "At the end of the letter there is no name, only \"Number 19\"."
+					}
+				]
+			],
+			"questions": [
+				{
+					"question": "How did number 19 notice number 27?",
+					"options": [
+						"They met in the park",
+						"Number 27 had always borrowed the same books before",
+						"They were in the same class"
+					],
+					"answer": 1
+				},
+				{
+					"question": "Why has nobody read the letter until now?",
+					"options": [
+						"It was locked away",
+						"It was written in secret signs",
+						"Hardly anyone borrows the book"
+					],
+					"answer": 2
+				},
+				{
+					"question": "What is about to happen to the library?",
+					"options": [
+						"It is closing for the summer",
+						"It is moving",
+						"It is getting a new manager"
+					],
+					"answer": 1
+				}
+			]
+		},
+		{
+			"title": {
+				"zh": "公园 里 的 椅子",
+				"en": "The Bench in the Park"
+			},
+			"paragraphs": [
+				[
+					{
+						"zh": "李月 马上 给 同学 陈明 打 了 一 个 电话。",
+						"en": "Li Yue immediately calls her classmate Chen Ming."
+					},
+					{
+						"zh": "“你 有 时间 吗？我们 去 公园 找 一 把{[chair]} 椅子。”",
+						"en": "\"Do you have time? Let's go to the park and look for a bench.\""
+					},
+					{
+						"zh": "“公园 里 有 一+百{100} 把{[chair]} 椅子。” 陈明 说。",
+						"en": "\"There are a hundred benches in the park,\" says Chen Ming."
+					},
+					{
+						"zh": "“我 要 找 的 是 四+十{40} 年 以前 的。”",
+						"en": "\"I'm looking for one from forty years ago.\""
+					},
+					{
+						"zh": "陈明 是 一 个 对[duì]{in} 什么 都 感 兴趣 的 人，十 分钟 就 骑 着 自行车 来 了。",
+						"en": "Chen Ming is interested in everything. Ten minutes later he is there on his bicycle."
+					}
+				],
+				[
+					{
+						"zh": "公园 的 变化 很 大。河 边 现在 都 是 新 的 椅子。",
+						"en": "The park has changed a lot. Along the river, all the benches are new now."
+					},
+					{
+						"zh": "他们 找 了 一 个 多 小时，什么 都 没 找+到。",
+						"en": "They search for more than an hour and find nothing."
+					},
+					{
+						"zh": "一 个 叔叔 在 旁边 打扫，李月 就 去 问 他。",
+						"en": "A man is sweeping nearby, so Li Yue asks him."
+					},
+					{
+						"zh": "“石头{stone} 的 椅子？有 一 把{[chair]}，在 那 棵 大 树 后面，没+有{no} 人 坐。”",
+						"en": "\"A stone bench? There is one, behind that big tree. Nobody sits there.\""
+					}
+				],
+				[
+					{
+						"zh": "椅子 上 都 是 叶子{leaves}。陈明 用 手机 的 灯 照{shine on} 椅子 下面。",
+						"en": "The bench is covered in leaves. Chen Ming shines his phone's light underneath."
+					},
+					{
+						"zh": "“有 东西！” 他 大声 说。",
+						"en": "\"There's something here!\" he shouts."
+					},
+					{
+						"zh": "那 是 一 个 小 铁+盒{tin box}，因为 时间 太 久，很 难 打开。",
+						"en": "It is a small tin box. After so long, it is hard to open."
+					},
+					{
+						"zh": "李月 的 手 都 疼 了，盒子{box} 终于 开 了。",
+						"en": "Li Yue's hands are hurting by the time the box finally opens."
+					},
+					{
+						"zh": "里面 有 一 张 黑白{black and white} 照片，照片 上 是 一 个 茶 馆{house}。",
+						"en": "Inside is a black-and-white photograph of a teahouse."
+					},
+					{
+						"zh": "照片 后面 写 着 几 句 话：",
+						"en": "On the back a few lines are written:"
+					},
+					{
+						"zh": "“你 真的 来 了！我 太 高兴 了。”",
+						"en": "\"You really came! I'm so happy.\""
+					},
+					{
+						"zh": "“每 个 星期+六 下午 四 点，我 都 在 这个 茶 馆{house} 等 你。”",
+						"en": "\"Every Saturday at four in the afternoon, I'll be waiting for you in this teahouse.\""
+					},
+					{
+						"zh": "“我 会 坐 在 窗户 旁边，桌子 上 放 一 本 关于 鸟 的 书。”",
+						"en": "\"I'll be sitting by the window, with a book about birds on the table.\""
+					}
+				],
+				[
+					{
+						"zh": "“他 等 了 多久？” 陈明 小声 地 问。",
+						"en": "\"How long did he wait?\" asks Chen Ming quietly."
+					},
+					{
+						"zh": "李月 看 着 照片，没+有 回答。",
+						"en": "Li Yue looks at the photograph and does not answer."
+					},
+					{
+						"zh": "盒子{box} 从来{ever} 没+有{not} 被 打开过。",
+						"en": "The box had never been opened."
+					}
+				]
+			],
+			"questions": [
+				{
+					"question": "Where was the box?",
+					"options": ["In a tree", "In the river", "Under an old stone bench"],
+					"answer": 2
+				},
+				{
+					"question": "What did number 19 promise?",
+					"options": [
+						"To wait in a teahouse every Saturday at four",
+						"To bring a photograph to the library",
+						"To come to the park every day"
+					],
+					"answer": 0
+				},
+				{
+					"question": "What do they learn from the closed box?",
+					"options": [
+						"Someone else had found the letter",
+						"Number 27 never came",
+						"Number 19 took the photo back"
+					],
+					"answer": 1
+				}
+			]
+		},
+		{
+			"title": {
+				"zh": "茶 馆{house} 在 哪儿？",
+				"en": "Where Is the Teahouse?"
+			},
+			"paragraphs": [
+				[
+					{
+						"zh": "第+二+天，他们 拿 着 照片 去 老 城区{old town}。",
+						"en": "The next day they go to the old town with the photograph."
+					},
+					{
+						"zh": "但是 那里 的 街道 跟 照片 上 完全{completely} 不 一样。",
+						"en": "But the streets there look nothing like the picture."
+					},
+					{
+						"zh": "他们 问 了 很 多 人，大家 都 说 不 知道。",
+						"en": "They ask many people, and nobody knows."
+					},
+					{
+						"zh": "“照片 太 旧 了，” 陈明 说，“而且 我 饿 了。我们 先 吃 点儿 东西 吧。”",
+						"en": "\"The photo is too old,\" says Chen Ming. \"And I'm hungry. Let's have something to eat first.\""
+					}
+				],
+				[
+					{
+						"zh": "街 角 有 一 个 小 咖啡 店，他们 走+进+去，坐 在 窗户 旁边。",
+						"en": "On the corner is a small café. They go in and sit down by the window."
+					},
+					{
+						"zh": "李月 把 照片 放 在 桌子 上，突然 不 动 了。",
+						"en": "Li Yue puts the photo on the table and suddenly freezes."
+					},
+					{
+						"zh": "“你 看 这个 窗户，” 她 说，“再 看看 照片。”",
+						"en": "\"Look at this window,\" she says. \"And now look at the photo.\""
+					},
+					{
+						"zh": "一样 的 窗户，一样 的 门，只 是 桌子 变 了。",
+						"en": "The same window, the same door. Only the tables have changed."
+					},
+					{
+						"zh": "“我们 就{right} 坐 在 茶 馆{house} 里！”",
+						"en": "\"We're sitting right in the teahouse!\""
+					}
+				],
+				[
+					{
+						"zh": "咖啡 店 的 经理 是 一 个 年轻 的 女人，她 姓 周。",
+						"en": "The manager of the café is a young woman called Zhou."
+					},
+					{
+						"zh": "“对，这里 以前 是 我 爷爷 的 茶 馆{house}。” 她 说。",
+						"en": "\"That's right, this used to be my grandfather's teahouse,\" she says."
+					},
+					{
+						"zh": "“你 爷爷 是 不 是 很 喜欢 看 书？他 的 借+书+卡{library card} 是 不 是 19 号？” 李月 着急 地 问。",
+						"en": "\"Does your grandfather love reading? Was his library card number 19?\" asks Li Yue eagerly."
+					},
+					{
+						"zh": "周 小姐 笑 了：“你们 自己 问 他 吧，他 就{right} 在 楼上。”",
+						"en": "Miss Zhou laughs. \"Ask him yourselves, he's right upstairs.\""
+					}
+				],
+				[
+					{
+						"zh": "周 爷爷 已经 八+十{80} 多 岁 了，但是 耳朵 很 好。",
+						"en": "Grandpa Zhou is over eighty, but his hearing is excellent."
+					},
+					{
+						"zh": "他 看 着 照片，看 了 很 长 时间。",
+						"en": "He looks at the photograph for a very long time."
+					},
+					{
+						"zh": "“这 张 照片 是 我 照{take (a photo)} 的，” 他 说，“但是 我 不 是 19 号。”",
+						"en": "\"I took this picture,\" he says. \"But I'm not number 19.\""
+					},
+					{
+						"zh": "“19 号 是 我 最 好 的 朋友。”",
+						"en": "\"Number 19 is my best friend.\""
+					}
+				]
+			],
+			"questions": [
+				{
+					"question": "Where was the old teahouse?",
+					"options": ["In the park", "Next to the library", "In the café where they are sitting"],
+					"answer": 2
+				},
+				{
+					"question": "Who took the photograph?",
+					"options": ["Grandpa Zhou", "Number 19", "Miss Zhou"],
+					"answer": 0
+				},
+				{
+					"question": "Is Grandpa Zhou number 19?",
+					"options": ["No, but it was his best friend", "Yes", "No, he does not know him"],
+					"answer": 0
+				}
+			]
+		},
+		{
+			"title": {
+				"zh": "19 号 的 故事",
+				"en": "The Story of Number 19"
+			},
+			"paragraphs": [
+				[
+					{
+						"zh": "“他 姓 王，是 一 个 数学 老师。” 周 爷爷 说。",
+						"en": "\"His name is Wang, and he was a math teacher,\" says Grandpa Zhou."
+					},
+					{
+						"zh": "“他 很 聪明，但是 一 看见 女孩，就 一 句 话 都 说 不 出来{out}。”",
+						"en": "\"He was very clever, but whenever he saw a girl, he couldn't get out a single word.\""
+					},
+					{
+						"zh": "“所以 他 才 写 信？” 陈明 问。",
+						"en": "\"So that's why he wrote a letter?\" asks Chen Ming."
+					},
+					{
+						"zh": "“对。他 写 了 十 几{a few more than} 次 才 写+好{finish writing}。”",
+						"en": "\"Yes. It took him more than ten tries to finish it.\""
+					}
+				],
+				[
+					{
+						"zh": "“他 每 个 星期+六 都 来，坐 在 窗户 旁边，桌子 上 放 着 那 本 书。”",
+						"en": "\"He came every Saturday and sat by the window with that book on the table.\""
+					},
+					{
+						"zh": "“门 一 响，他 就 站+起来{stand up}。但是 进+来 的 总是 别人。”",
+						"en": "\"Whenever the door opened, he stood up. But it was always somebody else.\""
+					},
+					{
+						"zh": "“他 等 了 多久？” 李月 问。",
+						"en": "\"How long did he wait?\" asks Li Yue."
+					},
+					{
+						"zh": "“两 年。”",
+						"en": "\"Two years.\""
+					},
+					{
+						"zh": "房间 里 很 安静。",
+						"en": "The room is very quiet."
+					},
+					{
+						"zh": "“后来{later}，他 的 学校 让 他 去 南方{the south} 工作。”",
+						"en": "\"Later, his school sent him to work in the south.\""
+					},
+					{
+						"zh": "“走{leave} 以前，他 对[duì]{to, toward} 我 说：‘可能 27 号 不 喜欢 我 的 信。’”",
+						"en": "\"Before he left, he said to me, 'Maybe number 27 didn't like my letter.'\""
+					},
+					{
+						"zh": "“我 说：‘可能 她 没+有 看见。’ 但是 他 不 相信。”",
+						"en": "\"I said, 'Maybe she never saw it.' But he didn't believe me.\""
+					}
+				],
+				[
+					{
+						"zh": "“他 现在 在 哪儿？” 陈明 问。",
+						"en": "\"Where is he now?\" asks Chen Ming."
+					},
+					{
+						"zh": "“还 在 南方{the south}。每 年 春节{Chinese New Year}，他 都 给 我 打电话。”",
+						"en": "\"Still in the south. He calls me every year at Chinese New Year.\""
+					},
+					{
+						"zh": "“他…… 结婚 了 吗？” 李月 小心 地 问。",
+						"en": "\"Did he... get married?\" asks Li Yue carefully."
+					},
+					{
+						"zh": "“结 了。他 的 妻子 十 年 以前 去世{pass away} 了。现在 他 一+个+人 住，养{keep} 了 很 多 鸟。”",
+						"en": "\"He did. His wife died ten years ago. Now he lives alone and keeps a lot of birds.\""
+					}
+				],
+				[
+					{
+						"zh": "李月 站+起来{stand up}：“周 爷爷，请 您 先 别 告诉 他。”",
+						"en": "Li Yue stands up. \"Grandpa Zhou, please don't tell him yet.\""
+					},
+					{
+						"zh": "“我们 要 先 找+到 27 号。”",
+						"en": "\"First we have to find number 27.\""
+					}
+				]
+			],
+			"questions": [
+				{
+					"question": "Why did Wang write instead of asking?",
+					"options": [
+						"He was too shy to speak to girls",
+						"He lived far away",
+						"He had lost his voice"
+					],
+					"answer": 0
+				},
+				{
+					"question": "How long did he wait in the teahouse?",
+					"options": ["Two weeks", "Two years", "Forty years"],
+					"answer": 1
+				},
+				{
+					"question": "What did Wang believe in the end?",
+					"options": [
+						"The letter had been stolen",
+						"Number 27 did not like his letter",
+						"Number 27 had moved"
+					],
+					"answer": 1
+				}
+			]
+		},
+		{
+			"title": {
+				"zh": "27 号 是 谁？",
+				"en": "Who Is Number 27?"
+			},
+			"paragraphs": [
+				[
+					{
+						"zh": "星期+一，李月 去 问 图书馆 的 馆长[guǎn zhǎng]{director}。",
+						"en": "On Monday, Li Yue asks the director of the library."
+					},
+					{
+						"zh": "“四+十{40} 年 以前 的 借+书+卡{library card}？在 楼下 的 旧 箱子{box} 里。”",
+						"en": "\"Library cards from forty years ago? In the old boxes downstairs.\""
+					},
+					{
+						"zh": "楼下 有 五+十{50} 多 个 箱子{box}。",
+						"en": "Downstairs there are more than fifty boxes."
+					},
+					{
+						"zh": "李月 和 陈明 找 了 三 个 晚上，他们 的 脸 和 手 都 黑 了。",
+						"en": "Li Yue and Chen Ming search for three evenings. Their faces and hands are black."
+					},
+					{
+						"zh": "“找+到 了！” 陈明 终于 叫+了+起来{cry out}，“27 号，白兰！”",
+						"en": "\"Found it!\" Chen Ming finally shouts. \"Number 27, Bai Lan!\""
+					},
+					{
+						"zh": "李月 觉得 这个 名字 很 熟{familiar}，但是 想 不 起来{recall} 在 哪儿 听过。",
+						"en": "The name sounds familiar to Li Yue, but she can't remember where she has heard it."
+					}
+				],
+				[
+					{
+						"zh": "星期+六 又 到 了。",
+						"en": "Saturday comes around again."
+					},
+					{
+						"zh": "那个 老 奶奶 又 坐 在 窗户 旁边 看 书。",
+						"en": "The old lady is sitting by the window again, reading."
+					},
+					{
+						"zh": "李月 给 她 拿 去 一 杯 热 茶：“奶奶，您 总是 看 关于 鸟 的 书。”",
+						"en": "Li Yue brings her a cup of hot tea. \"You always read books about birds, ma'am.\""
+					},
+					{
+						"zh": "“是 啊，” 奶奶 笑 着 说，“我 年轻 的 时候 就 喜欢。”",
+						"en": "\"Yes,\" says the old lady with a smile. \"I've loved them since I was young.\""
+					},
+					{
+						"zh": "“那 时候，我 每 个 星期 都 来 借 书。”",
+						"en": "\"Back then I came here every week to borrow books.\""
+					},
+					{
+						"zh": "李月 的 心 跳 得 很 快：“奶奶，您…… 贵+姓{your surname}？”",
+						"en": "Li Yue's heart is beating fast. \"May I ask... your name, ma'am?\""
+					},
+					{
+						"zh": "“我 姓 白。”",
+						"en": "\"My name is Bai.\""
+					}
+				],
+				[
+					{
+						"zh": "李月 把 那 封{[letter]} 信 放 在 她 面前[miàn qián]{in front of}。",
+						"en": "Li Yue places the letter in front of her."
+					},
+					{
+						"zh": "白 奶奶 戴+上{put on} 眼镜，慢慢 地 读，读 了 一 遍，又 读 了 一 遍。",
+						"en": "Grandma Bai puts on her glasses and reads slowly, once, and then once more."
+					},
+					{
+						"zh": "“我 没+有 看见过 这 封{[letter]} 信。” 她 的 声音 很 小。",
+						"en": "\"I never saw this letter,\" she says in a very small voice."
+					},
+					{
+						"zh": "“为什么 呢{[and...?]}？” 陈明 问，“这 本 书 您 不 是 借过 吗？”",
+						"en": "\"But why?\" asks Chen Ming. \"Didn't you borrow this book?\""
+					},
+					{
+						"zh": "白 奶奶 看 着 他，笑 了，眼睛 里 都 是 泪{tears}。",
+						"en": "Grandma Bai looks at him and smiles, her eyes full of tears."
+					},
+					{
+						"zh": "“孩子，因为 我 已经 看+完 了！谁 会 把 看+完 的 书 再 借 一 次？”",
+						"en": "\"Because I had already finished it, my child! Who borrows a book again after finishing it?\""
+					}
+				],
+				[
+					{
+						"zh": "李月 和 陈明 都 说 不 出 话{words} 来。",
+						"en": "Li Yue and Chen Ming are speechless."
+					},
+					{
+						"zh": "19 号 那么 聪明，可是{but} 他 忘+了 这 一 点{point}。",
+						"en": "Number 19 was so clever, but he had forgotten this one thing."
+					},
+					{
+						"zh": "“其实，” 白 奶奶 说，“我 也 发现 了 19 号。”",
+						"en": "\"Actually,\" says Grandma Bai, \"I had noticed number 19, too.\""
+					},
+					{
+						"zh": "“他 总是 借 我 刚 还[huán] 的 书。所以 我 也 写 了 一 张 字条。”",
+						"en": "\"He always borrowed the books I had just returned. So I wrote a note as well.\""
+					},
+					{
+						"zh": "“在 哪儿？” 李月 和 陈明 一起 问。",
+						"en": "\"Where?\" ask Li Yue and Chen Ming at the same time."
+					},
+					{
+						"zh": "“在 我 还[huán] 的 最后{last} 一 本 书 里，《月亮 的 故事》。”",
+						"en": "\"In the last book I returned, 'Stories of the Moon'.\""
+					}
+				]
+			],
+			"questions": [
+				{
+					"question": "Why did Bai Lan never find the letter?",
+					"options": [
+						"She could not read it",
+						"It was in a book she had already read",
+						"She had left the city"
+					],
+					"answer": 1
+				},
+				{
+					"question": "Who is number 27?",
+					"options": [
+						"The manager of the library",
+						"Miss Zhou",
+						"The old lady who reads by the window"
+					],
+					"answer": 2
+				},
+				{
+					"question": "What did Bai Lan do forty years ago?",
+					"options": [
+						"She went to the teahouse",
+						"She also hid a note for number 19",
+						"She burned the letter"
+					],
+					"answer": 1
+				}
+			]
+		},
+		{
+			"title": {
+				"zh": "星期+六 下午 四 点",
+				"en": "Saturday, Four O'Clock"
+			},
+			"paragraphs": [
+				[
+					{
+						"zh": "《月亮 的 故事》 还 在 图书馆 里，在 书架[shū jià]{bookshelf} 最 高 的 一 层{shelf}。",
+						"en": "\"Stories of the Moon\" is still in the library, on the highest shelf."
+					},
+					{
+						"zh": "字条 也 还 在：“19 号，你 也 喜欢 鸟 吗？27 号。”",
+						"en": "And the note is still there, too: \"Number 19, do you like birds, too? Number 27.\""
+					},
+					{
+						"zh": "“他 为什么 没+有 看见？” 陈明 问。",
+						"en": "\"Why didn't he see it?\" asks Chen Ming."
+					},
+					{
+						"zh": "李月 看 了 看 借 书 的 日期{date}：“因为 那 时候 他 已经 去 南方{the south} 了。”",
+						"en": "Li Yue looks at the borrowing dates. \"Because by then he had already left for the south.\""
+					},
+					{
+						"zh": "“两 封{[letter]} 信，两 本 书，等 了 四+十{40} 年。”",
+						"en": "\"Two letters, two books, and forty years of waiting.\""
+					}
+				],
+				[
+					{
+						"zh": "那天 晚上，周 爷爷 给 老 朋友 打 了 电话。",
+						"en": "That evening, Grandpa Zhou calls his old friend."
+					},
+					{
+						"zh": "“老 王，你 记得 27 号 吗？”",
+						"en": "\"Old Wang, do you remember number 27?\""
+					},
+					{
+						"zh": "电话 里 很 久 没+有{was no} 声音。",
+						"en": "For a long time there is no sound on the line."
+					},
+					{
+						"zh": "“她 问 你，” 周 爷爷 说，“你 是 不 是 也 喜欢 鸟。”",
+						"en": "\"She's asking,\" says Grandpa Zhou,\"whether you like birds, too.\""
+					}
+				],
+				[
+					{
+						"zh": "下{next} 一 个 星期+六，咖啡 店 里 坐 着 一 个 老 先生。",
+						"en": "The next Saturday, an old gentleman is sitting in the café."
+					},
+					{
+						"zh": "他 坐 了 九 个 小时 的 火车，穿 着 最 好 的 衬衫。",
+						"en": "He has spent nine hours on the train and is wearing his best shirt."
+					},
+					{
+						"zh": "他 坐 在 窗户 旁边，桌子 上 放 着 一 本 关于 鸟 的 书。",
+						"en": "He sits by the window, with a book about birds on the table."
+					},
+					{
+						"zh": "四 点，门 响 了。他 马上 站+起来{stand up}。",
+						"en": "At four, the door opens. He stands up at once."
+					},
+					{
+						"zh": "这 次，进+来 的 不 是 别人。",
+						"en": "This time, it is not somebody else."
+					}
+				],
+				[
+					{
+						"zh": "白 奶奶 看 着 他，他 看 着 白 奶奶。",
+						"en": "Grandma Bai looks at him, and he looks at Grandma Bai."
+					},
+					{
+						"zh": "他 的 脸 红 了，还是 一 句 话 都 说 不 出来{out}。",
+						"en": "He blushes and still cannot get out a single word."
+					},
+					{
+						"zh": "白 奶奶 坐+下，看 了 看 桌子 上 的 书，笑 着 说：“这 本 书，我 已经 看+完 了。”",
+						"en": "Grandma Bai sits down, looks at the book on the table and says with a smile, \"I've already finished this one.\""
+					},
+					{
+						"zh": "“那，” 王 爷爷 终于 说，“你 可以 告诉 我 最后{at the end} 怎么样 了 吗？”",
+						"en": "\"Then,\" Grandpa Wang finally says, \"could you tell me how it ends?\""
+					}
+				],
+				[
+					{
+						"zh": "一 个 月{month} 以后，图书馆 搬+到 了 新 的 地方。",
+						"en": "A month later, the library has moved to its new place."
+					},
+					{
+						"zh": "李月 把 《北方 的 鸟》 放 好，想 了 想，又 拿 了 下来。",
+						"en": "Li Yue puts \"Birds of the North\" on the shelf, thinks for a moment, and takes it down again."
+					},
+					{
+						"zh": "她 写 了 一 张 小 字条，放 在 书 里。",
+						"en": "She writes a little note and puts it in the book."
+					},
+					{
+						"zh": "第+二+天，她 发现 那 本 书 被 借 走{away} 了。",
+						"en": "The next day she finds that the book has been borrowed."
+					},
+					{
+						"zh": "借 书 的 人，叫 陈明。",
+						"en": "By someone called Chen Ming."
+					}
+				]
+			],
+			"questions": [
+				{
+					"question": "Why did number 19 never find Bai Lan's note?",
+					"options": [
+						"He did not like the moon",
+						"He had already moved to the south",
+						"The book was lost"
+					],
+					"answer": 1
+				},
+				{
+					"question": "What does Bai Lan say first to Wang?",
+					"options": [
+						"That she has already finished the book",
+						"That he is late",
+						"That she was angry"
+					],
+					"answer": 0
+				},
+				{
+					"question": "What does the ending suggest?",
+					"options": [
+						"Chen Ming found Li Yue's note on purpose",
+						"Chen Ming wants to read about birds",
+						"The library is moving again"
+					],
+					"answer": 0
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,474 @@
+{
+	"title": {
+		"zh": "哥哥 的 生日",
+		"en": "My Brother's Birthday"
+	},
+	"hskLevel": 2,
+	"description": "Xiaoyu travels to Beijing in secret to surprise her brother on his birthday. Nobody opens the door. A journey in four chapters.",
+	"words": {
+		"小雨": {
+			"pinyin": "Xiǎoyǔ",
+			"en": "Xiaoyu"
+		},
+		"大海": {
+			"pinyin": "Dàhǎi",
+			"en": "Dahai"
+		},
+		"刘": {
+			"pinyin": "Liú",
+			"en": "Liu"
+		}
+	},
+	"chapters": [
+		{
+			"title": {
+				"zh": "一 张 火车 票",
+				"en": "A Train Ticket"
+			},
+			"paragraphs": [
+				[
+					{
+						"zh": "小雨 今年{this year} 十+九{19} 岁，和 爸爸 妈妈 住 在 一起。",
+						"en": "Xiaoyu is nineteen this year and lives with her parents."
+					},
+					{
+						"zh": "她 有 一 个 哥哥，叫 大海。",
+						"en": "She has an older brother called Dahai."
+					},
+					{
+						"zh": "大海 在 北京 工作，已经 两 年 没+有{did not} 回+家 了。",
+						"en": "Dahai works in Beijing. He has not been home for two years."
+					},
+					{
+						"zh": "他 每 个 星期 都 打电话，但是 每 次 都 说：“我 很 忙。”",
+						"en": "He calls every week, but every time he says, \"I'm very busy.\""
+					}
+				],
+				[
+					{
+						"zh": "星期+六 是 哥哥 的 生日。",
+						"en": "Saturday is her brother's birthday."
+					},
+					{
+						"zh": "小雨 想：“哥哥 不 能 回+来，但是 我 可以 去 北京！”",
+						"en": "Xiaoyu thinks, \"He can't come back, but I can go to Beijing!\""
+					},
+					{
+						"zh": "“你 一+个+人 去？” 妈妈 问，“火车 要{take} 坐 十 个 小时！”",
+						"en": "\"You're going alone?\" asks her mother. \"The train takes ten hours!\""
+					},
+					{
+						"zh": "“没关系，我 已经 不 是 孩子 了。”",
+						"en": "\"That's all right, I'm not a child anymore.\""
+					},
+					{
+						"zh": "“要 告诉 你 哥哥 吗？” 爸爸 问。",
+						"en": "\"Should we tell your brother?\" asks her father."
+					},
+					{
+						"zh": "“别 告诉 他！我 想 让 他 高兴 一下。”",
+						"en": "\"Don't tell him! I want to give him a nice surprise.\""
+					}
+				],
+				[
+					{
+						"zh": "星期+五 早上，小雨 去 买 票。",
+						"en": "On Friday morning, Xiaoyu goes to buy a ticket."
+					},
+					{
+						"zh": "“您 好，我 要 一 张 去 北京 的 票，今天 晚上 的。”",
+						"en": "\"Hello, I'd like a ticket to Beijing, for this evening.\""
+					},
+					{
+						"zh": "“二+百{200} 三+十{30} 元。”",
+						"en": "\"Two hundred and thirty yuan.\""
+					},
+					{
+						"zh": "“能 便宜 一点儿 吗？我 是 学生。”",
+						"en": "\"Can it be a little cheaper? I'm a student.\""
+					},
+					{
+						"zh": "“学生 票 一+百{100} 二+十{20} 元。”",
+						"en": "\"A student ticket is a hundred and twenty.\""
+					},
+					{
+						"zh": "“太 好 了！”",
+						"en": "\"Great!\""
+					}
+				]
+			],
+			"questions": [
+				{
+					"question": "How long has Dahai been away from home?",
+					"options": ["Two years", "Two months", "Ten years"],
+					"answer": 0
+				},
+				{
+					"question": "Who knows about Xiaoyu's plan?",
+					"options": ["Her brother", "Her parents", "Nobody"],
+					"answer": 1
+				},
+				{
+					"question": "What makes the ticket cheaper?",
+					"options": ["It is a night train", "It is her birthday", "She is a student"],
+					"answer": 2
+				}
+			]
+		},
+		{
+			"title": {
+				"zh": "火车 上",
+				"en": "On the Train"
+			},
+			"paragraphs": [
+				[
+					{
+						"zh": "晚上 八 点，火车 开 了。",
+						"en": "At eight in the evening, the train leaves."
+					},
+					{
+						"zh": "小雨 的 旁边 坐+着{sitting} 一 个 女人，她 姓 刘。",
+						"en": "Next to Xiaoyu sits a woman. Her name is Liu."
+					},
+					{
+						"zh": "“你 去 北京 旅游 吗？” 刘 小姐 问。",
+						"en": "\"Are you going to Beijing as a tourist?\" asks Miss Liu."
+					},
+					{
+						"zh": "“不 是，我 去 看{see, visit} 我 哥哥。明天 是 他 的 生日。”",
+						"en": "\"No, I'm going to see my brother. Tomorrow is his birthday.\""
+					},
+					{
+						"zh": "“他 知道 你 来 吗？”",
+						"en": "\"Does he know you're coming?\""
+					},
+					{
+						"zh": "“不 知道！” 小雨 笑+着 说。",
+						"en": "\"No!\" says Xiaoyu with a smile."
+					}
+				],
+				[
+					{
+						"zh": "刘 小姐 也 笑 了：“我 希望 我 也 有 一 个 这么 好 的 妹妹。”",
+						"en": "Miss Liu laughs too. \"I wish I had such a good little sister.\""
+					},
+					{
+						"zh": "“您 去 北京 做 什么？”",
+						"en": "\"What are you going to do in Beijing?\""
+					},
+					{
+						"zh": "“我 去 找 新 工作。我 有点儿 怕{be afraid}。”",
+						"en": "\"I'm going to look for a new job. I'm a little afraid.\""
+					},
+					{
+						"zh": "“您 别 怕{be afraid}，北京 有 很 多 公司。”",
+						"en": "\"Don't be, there are lots of companies in Beijing.\""
+					},
+					{
+						"zh": "刘 小姐 给 小雨 一 个 苹果，小雨 给 她 一 个 鸡蛋。",
+						"en": "Miss Liu gives Xiaoyu an apple, and Xiaoyu gives her an egg."
+					}
+				],
+				[
+					{
+						"zh": "外面 很 黑，什么{anything} 都 看 不 见{see}。",
+						"en": "It is dark outside, and nothing can be seen."
+					},
+					{
+						"zh": "小雨 觉得 很 累，但是 睡 不 着[zháo]{fall asleep}。",
+						"en": "Xiaoyu is tired, but she cannot fall asleep."
+					},
+					{
+						"zh": "她 想：“哥哥 看见 我，第一 句{sentence} 话{words} 会 说 什么？”",
+						"en": "She thinks, \"When he sees me, what will be the first thing he says?\""
+					}
+				],
+				[
+					{
+						"zh": "早上 六 点，到 北京 了。",
+						"en": "At six in the morning, they arrive in Beijing."
+					},
+					{
+						"zh": "“再见！” 刘 小姐 说，“这 是 我 的 手机 号，有 事情 就 给 我 打电话。”",
+						"en": "\"Goodbye!\" says Miss Liu. \"This is my phone number. Call me if anything comes up.\""
+					},
+					{
+						"zh": "“谢谢 您！希望 您 找+到 好 工作！”",
+						"en": "\"Thank you! I hope you find a good job!\""
+					}
+				]
+			],
+			"questions": [
+				{
+					"question": "Why does Miss Liu travel to Beijing?",
+					"options": ["To look for a job", "To visit her sister", "For a birthday"],
+					"answer": 0
+				},
+				{
+					"question": "What does Xiaoyu wonder about at night?",
+					"options": [
+						"Where she can sleep",
+						"What her brother will say first",
+						"How much the taxi costs"
+					],
+					"answer": 1
+				},
+				{
+					"question": "What does Miss Liu give her when they part?",
+					"options": ["Her phone number", "An egg", "A map"],
+					"answer": 0
+				}
+			]
+		},
+		{
+			"title": {
+				"zh": "哥哥 不 在 家",
+				"en": "Nobody Home"
+			},
+			"paragraphs": [
+				[
+					{
+						"zh": "北京 真 大！车 很 多，人 也 很 多。",
+						"en": "Beijing is really big! So many cars, so many people."
+					},
+					{
+						"zh": "小雨 先{first} 去 买 生日 礼物{present}。",
+						"en": "First, Xiaoyu goes to buy a birthday present."
+					},
+					{
+						"zh": "“这 件 黑 的 衣服 多少 钱？”",
+						"en": "\"How much is this black jacket?\""
+					},
+					{
+						"zh": "“三+百{300}。”",
+						"en": "\"Three hundred.\""
+					},
+					{
+						"zh": "“太 贵 了！那 件 白 的 呢{[question]}？”",
+						"en": "\"Too expensive! And that white one?\""
+					},
+					{
+						"zh": "“那 件 便宜，一+百{100} 五+十{50}。”",
+						"en": "\"That one is cheap, a hundred and fifty.\""
+					},
+					{
+						"zh": "小雨 买 了 白 的。",
+						"en": "Xiaoyu buys the white one."
+					}
+				],
+				[
+					{
+						"zh": "哥哥 家 离 火车站 很 远，她 坐 了 一 个 小时 的 公共汽车。",
+						"en": "Her brother lives far from the station. She rides the bus for an hour."
+					},
+					{
+						"zh": "十 点，她 到 了。她 的 心{heart} 跳{beat} 得 很 快。",
+						"en": "At ten she is there. Her heart is beating fast."
+					},
+					{
+						"zh": "她 准备 好 了，要 说：“生日 快乐！”",
+						"en": "She is ready to say, \"Happy birthday!\""
+					},
+					{
+						"zh": "但是 没+有{there is no} 人 开+门。",
+						"en": "But nobody opens the door."
+					},
+					{
+						"zh": "小雨 等 了 半{half} 个 小时，哥哥 还 没 回+来。",
+						"en": "Xiaoyu waits half an hour. Her brother is still not back."
+					}
+				],
+				[
+					{
+						"zh": "旁边 的 门 开 了，一 个 男人 走+出+来{come out}。",
+						"en": "The door next to it opens, and a man comes out."
+					},
+					{
+						"zh": "“你 找 大海 吗？他 不 在。”",
+						"en": "\"Are you looking for Dahai? He's not here.\""
+					},
+					{
+						"zh": "“他 去 上班 了 吗？今天 是 星期+六！”",
+						"en": "\"Has he gone to work? It's Saturday!\""
+					},
+					{
+						"zh": "“不 是。他 今天 早上 去 机场 了。”",
+						"en": "\"No. He went to the airport this morning.\""
+					},
+					{
+						"zh": "“机场？他 去 哪儿 了？”",
+						"en": "\"The airport? Where did he go?\""
+					},
+					{
+						"zh": "“他 说，他 要 回+家 看{see, visit} 爸爸、妈妈 和 妹妹。”",
+						"en": "\"He said he was going home to see his parents and his sister.\""
+					},
+					{
+						"zh": "小雨 不 知道 该[gāi]{should} 笑 还是{or} 该[gāi]{should} 哭{cry}。",
+						"en": "Xiaoyu doesn't know whether to laugh or cry."
+					}
+				]
+			],
+			"questions": [
+				{
+					"question": "What does Xiaoyu buy?",
+					"options": ["A white piece of clothing", "A black piece of clothing", "A cake"],
+					"answer": 0
+				},
+				{
+					"question": "Who tells her where her brother is?",
+					"options": ["His neighbor", "Miss Liu", "A taxi driver"],
+					"answer": 0
+				},
+				{
+					"question": "Where is Dahai?",
+					"options": ["At the office", "At the train station", "On his way home to his family"],
+					"answer": 2
+				}
+			]
+		},
+		{
+			"title": {
+				"zh": "两 个 电话",
+				"en": "Two Phone Calls"
+			},
+			"paragraphs": [
+				[
+					{
+						"zh": "这+时候，小雨 的 手机 响{ring} 了。是 妈妈。",
+						"en": "Just then, Xiaoyu's phone rings. It is her mother."
+					},
+					{
+						"zh": "“小雨，你 知道 谁 在 我们 家 吗？”",
+						"en": "\"Xiaoyu, do you know who is in our house?\""
+					},
+					{
+						"zh": "“我 知道！是 哥哥！”",
+						"en": "\"I know! It's him!\""
+					},
+					{
+						"zh": "“你 怎么{how come} 知道？”",
+						"en": "\"How do you know?\""
+					},
+					{
+						"zh": "“因为 我 在 他 家 的 门 外！”",
+						"en": "\"Because I'm standing outside his door!\""
+					}
+				],
+				[
+					{
+						"zh": "电话 里 有人 在{is ...ing} 笑，笑 了 很 长 时间。",
+						"en": "Somebody on the phone is laughing, laughing for a long time."
+					},
+					{
+						"zh": "“妹妹！” 是 大海，“你 为什么 不 告诉 我？”",
+						"en": "\"Little sister!\" It's Dahai. \"Why didn't you tell me?\""
+					},
+					{
+						"zh": "“你 为什么 不 告诉 我+们？”",
+						"en": "\"Why didn't you tell us?\""
+					},
+					{
+						"zh": "“我 想 让 你们 高兴 一下。”",
+						"en": "\"I wanted to give you all a nice surprise.\""
+					},
+					{
+						"zh": "“我 也 是！”",
+						"en": "\"Me too!\""
+					},
+					{
+						"zh": "两 个 人 都 笑 了。",
+						"en": "They both laugh."
+					}
+				],
+				[
+					{
+						"zh": "“你 别 走{leave}！” 大海 说，“我 买 今天 下午 的 飞机 票。”",
+						"en": "\"Don't go anywhere!\" says Dahai. \"I'll buy a plane ticket for this afternoon.\""
+					},
+					{
+						"zh": "“你 刚{just} 到 家！”",
+						"en": "\"You've only just got home!\""
+					},
+					{
+						"zh": "“妈妈 说，她 和 爸爸 也 想 去 北京。”",
+						"en": "\"Mom says she and Dad want to come to Beijing too.\""
+					},
+					{
+						"zh": "“现在 吗？”",
+						"en": "\"Now?\""
+					},
+					{
+						"zh": "“他们 正在 穿 衣服！”",
+						"en": "\"They're getting dressed!\""
+					}
+				],
+				[
+					{
+						"zh": "晚上 九 点，小雨 在 机场 等 他们。",
+						"en": "At nine in the evening, Xiaoyu is waiting for them at the airport."
+					},
+					{
+						"zh": "哥哥 第一 个 走+出+来{come out}，后面 是 爸爸 和 妈妈。",
+						"en": "Her brother comes out first, and behind him are Dad and Mom."
+					},
+					{
+						"zh": "大海 看见 妹妹，第一 句{sentence} 话{words} 是：“你 长[zhǎng]+高{grow taller} 了！”",
+						"en": "When Dahai sees his sister, the first thing he says is, \"You've grown!\""
+					},
+					{
+						"zh": "“生日 快乐，哥哥！” 小雨 给 他 那 件 白 衣服。",
+						"en": "\"Happy birthday, big brother!\" Xiaoyu gives him the white jacket."
+					},
+					{
+						"zh": "大海 穿+上{put on} 新 衣服，大家 都 说 好看{good-looking}。",
+						"en": "Dahai puts on his new clothes, and everyone says he looks good."
+					}
+				],
+				[
+					{
+						"zh": "外面 开始 下{fall} 雪 了。",
+						"en": "Outside, it begins to snow."
+					},
+					{
+						"zh": "这 是 他们 第一 次 一起 在 北京 看 雪。",
+						"en": "It is the first time they have watched the snow in Beijing together."
+					},
+					{
+						"zh": "“明年{next year}，” 大海 说，“我 回+家 以前{before}，一定{definitely} 先{first} 打电话。”",
+						"en": "\"Next year,\" says Dahai, \"before I come home, I'll definitely call first.\""
+					},
+					{
+						"zh": "“好，” 小雨 笑+着 说，“我 也 是。”",
+						"en": "\"Good,\" says Xiaoyu with a smile. \"Me too.\""
+					}
+				]
+			],
+			"questions": [
+				{
+					"question": "Where is Dahai when he talks to his sister?",
+					"options": ["At the airport in Beijing", "At their parents' home", "On the train"],
+					"answer": 1
+				},
+				{
+					"question": "Why did neither of them say anything?",
+					"options": [
+						"They had an argument",
+						"Their phones were broken",
+						"Both wanted it to be a surprise"
+					],
+					"answer": 2
+				},
+				{
+					"question": "How do they celebrate in the end?",
+					"options": [
+						"Xiaoyu flies home alone",
+						"They celebrate next year",
+						"The whole family meets in Beijing"
+					],
+					"answer": 2
+				}
+			]
+		}
+	]
+}
