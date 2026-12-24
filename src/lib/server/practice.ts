@@ -88,6 +88,22 @@ function buildConditions(userId: number, hsk: number | null) {
 	return and(...conds);
 }
 
+/** Store the result of a typed answer: correct marks the word as learned, wrong counts a mistake. */
+export async function recordAnswer(userId: number, vocabId: number, correct: boolean) {
+	const learnedAt = new Date();
+	await db
+		.insert(userWordState)
+		.values(
+			correct ? { userId, vocabId, learned: true, learnedAt } : { userId, vocabId, mistakeCount: 1 }
+		)
+		.onConflictDoUpdate({
+			target: [userWordState.userId, userWordState.vocabId],
+			set: correct
+				? { learned: true, learnedAt }
+				: { mistakeCount: sql`${userWordState.mistakeCount} + 1` }
+		});
+}
+
 export async function getPracticeData(
 	userId: number,
 	hsk: number | null,
