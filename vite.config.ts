@@ -17,7 +17,25 @@ export default defineConfig({
 			paths: { origin: 'https://hsk-trainer.ileies.de' },
 			// Inline the stylesheet (about 18 KB compressed) so that it does not block the first render.
 			// Only full page loads carry it, navigation inside the app does not.
-			inlineStyleThreshold: 200_000
+			inlineStyleThreshold: 200_000,
+			csp: {
+				// SvelteKit adds a nonce for its own inline script and style.
+				directives: {
+					'default-src': ['self'],
+					'script-src': ['self'],
+					'style-src': ['self'],
+					// style="..." attributes, used by the word map and the story word card
+					'style-src-attr': ['unsafe-inline'],
+					'img-src': ['self', 'data:'],
+					'object-src': ['none'],
+					'base-uri': ['none'],
+					'form-action': ['self'],
+					'frame-ancestors': ['none'],
+					'require-trusted-types-for': ['script'],
+					// 'markdown' is created in src/lib/markdown.ts
+					'trusted-types': ['svelte-trusted-html', 'markdown']
+				}
+			}
 		})
 	],
 	test: {
