@@ -58,6 +58,9 @@
 	const maskedExampleSentences = $derived(
 		currentWord?.exampleSentences && maskSentences(currentWord.exampleSentences, currentWord)
 	);
+	const fixingHint = $derived(
+		currentWord !== null && practiceSession.fixingHintId === currentWord.id
+	);
 
 	// Initialise aiCheck from localStorage once on component mount
 	$effect(() => {
@@ -99,6 +102,7 @@
 			practiceSession.repairing = false;
 			practiceSession.repaired = false;
 			practiceSession.repairError = null;
+			practiceSession.hintError = null;
 			practiceSession.showVocab = false;
 			practiceSession.shownEnglish = null;
 			practiceSession.seenIds = [];
@@ -190,6 +194,39 @@
 		}
 	}
 
+	async function fixHint() {
+		const wordId = currentWord?.id;
+		if (wordId === undefined || fixingHint) return;
+		practiceSession.fixingHintId = wordId;
+		practiceSession.hintError = null;
+		try {
+			const res = await fetch('/api/repair-hint', {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify({ wordId })
+			});
+			if (!res.ok) {
+				await reportApiFailure('repair-hint', res);
+				throw new Error(`repair-hint HTTP ${res.status}`);
+			}
+			const { exampleSentences } = (await res.json()) as { exampleSentences: string };
+			// The answer may have been checked in the meantime, or the next word may be shown
+			if (practiceSession.word?.id === wordId) {
+				practiceSession.word.exampleSentences = exampleSentences;
+			}
+			if (practiceSession.result?.word.id === wordId) {
+				practiceSession.result.word.exampleSentences = exampleSentences;
+			}
+		} catch (err) {
+			reportClientError('repair-hint', err);
+			if (practiceSession.word?.id === wordId) {
+				practiceSession.hintError = 'Could not fix the hint. Please try again.';
+			}
+		} finally {
+			if (practiceSession.fixingHintId === wordId) practiceSession.fixingHintId = null;
+		}
+	}
+
 	function handleKeydown(e: KeyboardEvent) {
 		if (e.key === 'Enter' && practiceSession.phase === 'feedback' && !loading) {
 			e.preventDefault();
@@ -270,6 +307,7 @@
 			practiceSession.repairing = false;
 			practiceSession.repaired = false;
 			practiceSession.repairError = null;
+			practiceSession.hintError = null;
 			practiceSession.showVocab = false;
 			practiceSession.shownEnglish = null;
 			practiceSession.phase = 'input';
@@ -312,10 +350,29 @@
 			<div class="text-sm leading-relaxed whitespace-pre-line text-base-content/70">
 				{sentences}
 			</div>
-			<button
-				class="btn mt-2 text-base-content/40 btn-ghost btn-xs"
-				onclick={() => (practiceSession.showHint = false)}>Hide hint</button
-			>
+			<div class="mt-2 flex gap-1">
+				<button
+					class="btn text-base-content/40 btn-ghost btn-xs"
+					onclick={() => (practiceSession.showHint = false)}>Hide hint</button
+				>
+				<button
+					class="btn gap-1 text-base-content/40 btn-ghost btn-xs"
+					title="Replace these sentences with new ones"
+					onclick={fixHint}
+					disabled={fixingHint}
+				>
+					{#if fixingHint}
+						<Loader size={12} class="animate-spin" />
+						Fixing...
+					{:else}
+						<Wrench size={12} />
+						Fix hint
+					{/if}
+				</button>
+			</div>
+			{#if practiceSession.hintError}
+				<p class="mt-1 text-sm text-error">{practiceSession.hintError}</p>
+			{/if}
 		{:else}
 			<button
 				class="btn gap-1 text-base-content/50 btn-ghost btn-sm"

@@ -1,20 +1,16 @@
 import { error } from '@sveltejs/kit';
-import { ADMIN_MAIL } from '$app/env/private';
 import type { RequestHandler } from './$types';
 import { db } from '#lib/server/db/index.js';
 import { vocabulary } from '#lib/server/db/schema.js';
 import { eq } from 'drizzle-orm';
+import { requireAdmin } from '#lib/server/admin.js';
 import { generateText } from '#lib/server/openai.js';
 import { createLogger } from '#lib/server/logger.js';
 
 const log = createLogger('api.repair');
 
 export const POST: RequestHandler = async ({ request, locals }) => {
-	const adminEmail = ADMIN_MAIL;
-	if (!adminEmail || locals.user?.email !== adminEmail) {
-		log.warn('repair denied: not the admin', { admin_configured: Boolean(adminEmail) });
-		error(403, 'Forbidden');
-	}
+	requireAdmin(locals.user, log);
 
 	const { wordId, hanzi, pinyin } = await request.json();
 

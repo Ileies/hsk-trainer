@@ -41,6 +41,9 @@ export const practiceSession = $state({
 	repairing: false,
 	repaired: false,
 	repairError: null as string | null,
+	// The word whose hint is being replaced. It may no longer be the current one when that is done.
+	fixingHintId: null as number | null,
+	hintError: null as string | null,
 	seenIds: [] as number[],
 	sessionStartTotal: 0,
 	loadError: null as string | null,
