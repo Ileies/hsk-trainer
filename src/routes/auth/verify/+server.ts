@@ -1,9 +1,9 @@
 import { redirect, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { db } from '#lib/server/db/index.js';
-import { authTokens, sessions } from '#lib/server/db/schema.js';
+import { authTokens } from '#lib/server/db/schema.js';
 import { and, eq, gt } from 'drizzle-orm';
-import { generateToken, SESSION_COOKIE, SESSION_DURATION_MS } from '#lib/server/auth.js';
+import { createSession } from '#lib/server/auth.js';
 import { createLogger } from '#lib/server/logger.js';
 
 const log = createLogger('auth');
@@ -34,17 +34,7 @@ export const GET: RequestHandler = async ({ url, cookies }) => {
 
 	await db.update(authTokens).set({ used: true }).where(eq(authTokens.id, row.id));
 
-	const sessionId = generateToken();
-	const expiresAt = new Date(Date.now() + SESSION_DURATION_MS);
-	await db.insert(sessions).values({ id: sessionId, userId: row.userId, expiresAt });
-
-	cookies.set(SESSION_COOKIE, sessionId, {
-		path: '/',
-		httpOnly: true,
-		secure: false,
-		sameSite: 'lax',
-		maxAge: SESSION_DURATION_MS / 1000
-	});
+	await createSession(cookies, row.userId);
 
 	log.info('login successful', { userId: row.userId, method: 'magic-link' });
 	redirect(303, '/');

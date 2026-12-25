@@ -1,15 +1,9 @@
 import { fail, redirect } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
 import { db } from '#lib/server/db/index.js';
-import { users, authTokens, sessions } from '#lib/server/db/schema.js';
+import { users, authTokens } from '#lib/server/db/schema.js';
 import { and, eq, gt } from 'drizzle-orm';
-import {
-	generateToken,
-	generatePin,
-	TOKEN_DURATION_MS,
-	SESSION_COOKIE,
-	SESSION_DURATION_MS
-} from '#lib/server/auth.js';
+import { createSession, generateToken, generatePin, TOKEN_DURATION_MS } from '#lib/server/auth.js';
 import { sendMagicLink } from '#lib/server/email.js';
 import { createLogger } from '#lib/server/logger.js';
 
@@ -91,17 +85,7 @@ export const actions: Actions = {
 
 		await db.update(authTokens).set({ used: true }).where(eq(authTokens.id, row.tokenId));
 
-		const sessionId = generateToken();
-		const expiresAt = new Date(Date.now() + SESSION_DURATION_MS);
-		await db.insert(sessions).values({ id: sessionId, userId: row.userId, expiresAt });
-
-		cookies.set(SESSION_COOKIE, sessionId, {
-			path: '/',
-			httpOnly: true,
-			secure: false,
-			sameSite: 'lax',
-			maxAge: SESSION_DURATION_MS / 1000
-		});
+		await createSession(cookies, row.userId);
 
 		log.info('login successful', { userId: row.userId, method: 'pin' });
 		redirect(303, '/');
