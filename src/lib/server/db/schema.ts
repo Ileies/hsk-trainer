@@ -36,6 +36,25 @@ export const sessions = sqliteTable(
 	})
 );
 
+/** Accounts of another provider (Rizinos) that can sign in as a user. */
+export const userIdentities = sqliteTable(
+	'user_identities',
+	{
+		/** Issuer of the provider, https://api.rizinos.com */
+		iss: text('iss').notNull(),
+		/** The person's id at the provider. Unlike the email address it never changes hands. */
+		sub: text('sub').notNull(),
+		userId: integer('user_id').notNull(),
+		createdAt: integer('created_at', { mode: 'timestamp' })
+			.notNull()
+			.$defaultFn(() => new Date())
+	},
+	(t) => ({
+		pk: primaryKey({ columns: [t.iss, t.sub] }),
+		userUniq: uniqueIndex('user_identities_user_uniq').on(t.userId, t.iss)
+	})
+);
+
 export const explains = sqliteTable(
 	'explains',
 	{
