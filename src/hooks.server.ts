@@ -18,6 +18,12 @@ const log = createLogger('app');
 
 const PUBLIC_PATHS = ['/login', '/auth/'];
 
+// The Content-Security-Policy is configured in vite.config.ts, because it needs a nonce per page.
+const SECURITY_HEADERS = {
+	'cross-origin-opener-policy': 'same-origin',
+	'x-frame-options': 'DENY'
+};
+
 export const init: ServerInit = () => {
 	// Last-resort visibility: without these a crash can leave no trace in the journal.
 	process.on('uncaughtException', (err) => {
@@ -94,14 +100,22 @@ export const handle: Handle = async ({ event, resolve }) => {
 
 			const isPublic = PUBLIC_PATHS.some((p) => event.url.pathname.startsWith(p));
 			if (!event.locals.user && !isPublic) {
+				// Crawlers probe paths like /.well-known/*: a redirect would answer them with the login page.
+				if (event.route.id === null) {
+					logAccess(404);
+					return new Response('Not found', { status: 404, headers: SECURITY_HEADERS });
+				}
 				redirect(303, '/login');
 			}
 
 			const response = await resolve(event);
 			try {
 				response.headers.set('x-request-id', rid);
+				for (const [name, value] of Object.entries(SECURITY_HEADERS)) {
+					response.headers.set(name, value);
+				}
 			} catch {
-				// immutable headers (e.g. proxied responses): the request id is only a convenience
+				// immutable headers (e.g. proxied responses): these are not pages
 			}
 			logAccess(response.status);
 			return response;
