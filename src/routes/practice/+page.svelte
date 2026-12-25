@@ -19,6 +19,7 @@
 	import { SvelteURLSearchParams } from 'svelte/reactivity';
 	import { practiceSession, type WordResult, type PracticeWord } from '#lib/app.svelte.js';
 	import { renderMarkdown } from '#lib/markdown.js';
+	import { maskSentences } from '#lib/example-sentences.js';
 	import { readTextStream, reportApiFailure, reportClientError } from '#lib/api.js';
 
 	let { data }: { data: PageData } = $props();
@@ -54,15 +55,9 @@
 		return renderMarkdown(bolded);
 	}
 
-	const maskedExampleSentences = $derived.by(() => {
-		if (!currentWord?.exampleSentences || !currentWord.pinyin)
-			return currentWord?.exampleSentences ?? null;
-		const pattern = currentWord.pinyin
-			.split(/\s+/)
-			.map((s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
-			.join('\\s*');
-		return currentWord.exampleSentences.replace(new RegExp(pattern, 'gi'), '[...]');
-	});
+	const maskedExampleSentences = $derived(
+		currentWord?.exampleSentences && maskSentences(currentWord.exampleSentences, currentWord)
+	);
 
 	// Initialise aiCheck from localStorage once on component mount
 	$effect(() => {
