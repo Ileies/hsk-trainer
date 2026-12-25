@@ -14,7 +14,10 @@ export default defineConfig({
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
 			adapter: adapter(),
-			paths: { origin: 'https://hsk-trainer.ileies.de' }
+			paths: { origin: 'https://hsk-trainer.ileies.de' },
+			// Inline the stylesheet (about 18 KB compressed) so that it does not block the first render.
+			// Only full page loads carry it, navigation inside the app does not.
+			inlineStyleThreshold: 200_000
 		})
 	],
 	test: {
