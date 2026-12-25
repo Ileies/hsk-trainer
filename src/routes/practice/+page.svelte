@@ -15,10 +15,10 @@
 		Star,
 		Wrench
 	} from '@lucide/svelte';
-	import { marked } from 'marked';
 	import { tick, untrack } from 'svelte';
 	import { SvelteURLSearchParams } from 'svelte/reactivity';
 	import { practiceSession, type WordResult, type PracticeWord } from '#lib/app.svelte.js';
+	import { renderMarkdown } from '#lib/markdown.js';
 	import { reportApiFailure, reportClientError } from '#lib/api.js';
 
 	let { data }: { data: PageData } = $props();
@@ -42,7 +42,7 @@
 	const remaining = $derived(practiceSession.remaining);
 	const total = $derived(practiceSession.total);
 
-	function parseExplanation(text: string, word: { pinyin: string; hanzi: string }): string {
+	function parseExplanation(text: string, word: { pinyin: string; hanzi: string }) {
 		const pinyinPattern = word.pinyin
 			.split(/\s+/)
 			.map((s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
@@ -51,7 +51,7 @@
 		const bolded = text
 			.replace(new RegExp(pinyinPattern, 'gi'), '**$&**')
 			.replace(new RegExp(hanziEscaped, 'g'), '**$&**');
-		return marked.parse(bolded) as string;
+		return renderMarkdown(bolded);
 	}
 
 	const maskedExampleSentences = $derived.by(() => {

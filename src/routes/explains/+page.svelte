@@ -2,8 +2,8 @@
 	import type { PageData } from './$types';
 	import { enhance } from '$app/forms';
 	import { resolve } from '$app/paths';
-	import { marked } from 'marked';
 	import { BookOpen, Trash2, Sparkles } from '@lucide/svelte';
+	import { renderMarkdown } from '#lib/markdown.js';
 
 	let { data }: { data: PageData } = $props();
 </script>
@@ -74,7 +74,7 @@
 						class="explanation-md text-sm text-base-content/80 leading-relaxed border-t border-base-200 pt-3"
 					>
 						<!-- eslint-disable-next-line svelte/no-at-html-tags -->
-						{@html marked.parse(item.explanation)}
+						{@html renderMarkdown(item.explanation)}
 					</div>
 
 					<div class="text-xs text-base-content/30 text-right">

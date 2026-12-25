@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { marked } from 'marked';
 	import { X } from '@lucide/svelte';
+	import { renderMarkdown } from '#lib/markdown.js';
 	import type { StoryToken } from '#lib/stories.js';
 	import { reportApiFailure, reportClientError } from '#lib/api.js';
 
@@ -94,7 +94,7 @@
 	{:else if answer}
 		<div class="explanation-md leading-relaxed">
 			<!-- eslint-disable-next-line svelte/no-at-html-tags -->
-			{@html marked.parse(answer)}
+			{@html renderMarkdown(answer)}
 		</div>
 	{/if}
 </div>
