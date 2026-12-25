@@ -1,5 +1,5 @@
 <script lang="ts" module>
-	import type { StorySentence, StoryVocab, WordState } from '#lib/stories.js';
+	import type { StorySentence, StoryVocab, WordStates } from '#lib/stories.js';
 
 	/** "word": recall from the meaning. "hanzi": read the characters. */
 	export type ReviewKind = 'word' | 'hanzi';
@@ -19,7 +19,7 @@
 	interface Props {
 		cards: ReviewCard[];
 		kind: ReviewKind;
-		states: Record<number, WordState>;
+		states: WordStates;
 		oncorrect: (vocabId: number) => void;
 		onclose: () => void;
 	}

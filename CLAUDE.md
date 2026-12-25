@@ -74,6 +74,14 @@ All tables are defined in `src/lib/server/db/schema.ts`.
 | `chapter` | integer | 0-based |
 | `completed_at` | timestamp | |
 
+**`user_story_word`** - what the user knows of the story words outside `vocabulary` (names, 哪儿, 说); not part of the HSK progress
+| Column | Type | Notes |
+|---|---|---|
+| `user_id` | integer | composite PK with `word` |
+| `word` | text | characters and pinyin (`哪儿 nǎr`), built by `wordKey` in `src/lib/stories.ts` |
+| `learned` | boolean | |
+| `hanzi_learned` | boolean | |
+
 **`explains`** - saved AI explanations for wrong answers (shared across users, de-duped by vocab+answer)
 | Column | Type | Notes |
 |---|---|---|
@@ -189,11 +197,11 @@ On auth pages (`/login`, `/auth/*`) the layout skips the vocabulary query and re
 Graded reader. The content is version-controlled JSON in `src/lib/server/stories/content/`, never in the database. Read `src/lib/server/stories/README.md` before writing or changing a story, and run `bun scripts/check-stories.ts` afterwards.
 
 - `src/lib/server/stories/markup.ts` parses the Chinese text into words linked to `vocabulary`; `index.ts` loads the files and adds per-user state
-- `src/lib/stories.ts` - types and pure helpers shared with the client. `masteryOf` decides how a word appears: `new` (pinyin plus meaning), `pinyin` (pinyin only), `hanzi` (characters)
+- `src/lib/stories.ts` - types and pure helpers shared with the client. `masteryOf` decides how a word appears: `new` (pinyin plus meaning), `pinyin` (pinyin only), `hanzi` (characters). Every word can be marked: vocabulary words in `user_word_state`, all others (`isVocab: false`) in `user_story_word`
 - `src/lib/reader.svelte.ts` - display settings (script, meanings, speed) in localStorage; `src/lib/speech.svelte.ts` - browser text-to-speech, hidden when no Chinese voice is installed
 - `src/routes/stories/[id]/Chapter.svelte` - the reader; after the text come questions about the plot and a review of the chapter's words
 - Story review answers use `recordAnswer` from `practice.ts`, the same function as the practice page
-- APIs: `story-word-learned`, `story-hanzi`, `story-review`, `story-progress`, `story-question` (AI)
+- APIs: `story-word-learned` and `story-hanzi` (vocabulary), `story-word` (other words), `story-review`, `story-progress`, `story-question` (AI)
 
 ## AI integration
 

@@ -114,6 +114,21 @@ export const userWordState = sqliteTable(
 	})
 );
 
+/** Story words outside the vocabulary: names, 哪儿, 说. They do not count towards the HSK progress. */
+export const userStoryWord = sqliteTable(
+	'user_story_word',
+	{
+		userId: integer('user_id').notNull(),
+		/** `wordKey` from stories.ts: characters and pinyin, "哪儿 nǎr" */
+		word: text('word').notNull(),
+		learned: integer('learned', { mode: 'boolean' }).notNull(),
+		hanziLearned: integer('hanzi_learned', { mode: 'boolean' }).notNull()
+	},
+	(t) => ({
+		pk: primaryKey({ columns: [t.userId, t.word] })
+	})
+);
+
 // Story content lives in src/lib/server/stories/content, only the reading progress is stored here.
 export const userStoryProgress = sqliteTable(
 	'user_story_progress',

@@ -2,7 +2,7 @@
 
 Every story is one JSON file in `content/`. The file name is the story id (it is in the URL and in
 `user_story_progress`, so do not rename published stories). The app loads all files at build time,
-the database only stores who finished which chapter.
+the database only stores who finished which chapter and who knows which word.
 
 - `format.ts`: the file format
 - `markup.ts`: the parser for the Chinese sentences
@@ -35,6 +35,10 @@ into the `words` of the story, with a space between surname and given name (`Lǐ
 
 A word is looked up in the vocabulary first, then in `words` of the story, then in `lexicon.json`.
 Meanings from `words` and the lexicon win over the dictionary definition.
+
+Readers can mark every word. One that is not exactly its vocabulary (哪儿 only has the part 哪) counts
+as known as its `parts` until the reader marks it. It is stored in `user_story_word` by characters
+and pinyin, so changing the pinyin of a published word forgets what readers marked.
 
 ## Writing a good story
 

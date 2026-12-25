@@ -16,7 +16,14 @@
 	import { reportApiFailure, reportClientError } from '#lib/api.js';
 	import { HELPS, RATES, SCRIPTS, reader } from '#lib/reader.svelte.js';
 	import { speech } from '#lib/speech.svelte.js';
-	import { chineseText, masteryOf, type StoryToken, type WordState } from '#lib/stories.js';
+	import {
+		chineseText,
+		masteryOf,
+		wordKey,
+		type StoryToken,
+		type WordState,
+		type WordStates
+	} from '#lib/stories.js';
 	import type { PageData } from './$types';
 	import AskPanel from './AskPanel.svelte';
 	import Questions from './Questions.svelte';
@@ -31,7 +38,7 @@
 	const MAX_REVIEW_CARDS = 10;
 
 	// Overwritten locally when a word is marked, replaced when the page data reloads
-	let states = $derived<Record<number, WordState>>({ ...data.states });
+	let states = $derived<WordStates>({ ...data.states });
 
 	let paragraphs = $derived.by(() => {
 		let index = 0;
@@ -46,7 +53,7 @@
 		return sentences.map(({ tokens }) =>
 			tokens.map((token) => {
 				if (reader.help === 'off' || !token.gloss) return false;
-				if (masteryOf(token.vocabIds, states) !== 'new') return false;
+				if (masteryOf(token, states) !== 'new') return false;
 				seen[token.text] = (seen[token.text] ?? 0) + 1;
 				return reader.help === 'always' || seen[token.text] <= FADE_AFTER;
 			})
@@ -105,11 +112,11 @@
 	function showWord(sentence: number, index: number, anchor: HTMLElement) {
 		const token = sentences[sentence].tokens[index];
 		openWord = { sentence, index, token, anchor };
-		if (token.markable) token.vocabIds.forEach((id) => lookedUp.add(id));
+		if (token.isVocab) token.vocabIds.forEach((id) => lookedUp.add(id));
 	}
 
-	function setStates(vocabIds: number[], state: WordState) {
-		states = { ...states, ...Object.fromEntries(vocabIds.map((id) => [id, state])) };
+	function setStates(keys: (number | string)[], state: WordState) {
+		states = { ...states, ...Object.fromEntries(keys.map((key) => [key, state])) };
 	}
 
 	async function post(label: string, body: object): Promise<boolean> {
@@ -129,18 +136,26 @@
 		return false;
 	}
 
-	async function markLearned(vocabIds: number[], learned: boolean) {
+	async function markLearned(token: StoryToken, learned: boolean) {
 		openWord = null;
-		if (await post('story-word-learned', { vocabIds, learned })) {
-			setStates(vocabIds, { learned, hanziLearned: false });
-		}
+		const { vocabIds } = token;
+		const state = { learned, hanziLearned: false };
+		if (!token.isVocab) await markOwn(token, state);
+		else if (await post('story-word-learned', { vocabIds, learned })) setStates(vocabIds, state);
 	}
 
-	async function markHanzi(vocabIds: number[], hanziLearned: boolean) {
+	async function markHanzi(token: StoryToken, hanziLearned: boolean) {
 		openWord = null;
-		if (await post('story-hanzi', { vocabIds, hanziLearned })) {
-			setStates(vocabIds, { learned: true, hanziLearned });
-		}
+		const { vocabIds } = token;
+		const state = { learned: true, hanziLearned };
+		if (!token.isVocab) await markOwn(token, state);
+		else if (await post('story-hanzi', { vocabIds, hanziLearned })) setStates(vocabIds, state);
+	}
+
+	/** Names and words outside the vocabulary */
+	async function markOwn(token: StoryToken, state: WordState) {
+		const word = wordKey(token);
+		if (await post('story-word', { word, ...state })) setStates([word], state);
 	}
 
 	// --- Review ---
@@ -150,9 +165,9 @@
 		const cards: Record<number, { card: ReviewCard; count: number }> = {};
 		for (const sentence of sentences) {
 			sentence.tokens.forEach((token, tokenIndex) => {
-				if (!token.markable || token.vocabIds.length !== 1) return;
+				if (!token.isVocab || token.vocabIds.length !== 1) return;
 				const id = token.vocabIds[0];
-				const mastery = masteryOf(token.vocabIds, states);
+				const mastery = masteryOf(token, states);
 				const wanted =
 					kind === 'word' ? mastery === 'new' || lookedUp.has(id) : mastery === 'pinyin';
 				if (!wanted) return;
@@ -437,8 +452,8 @@
 			asking = { sentence, token, index };
 			openWord = null;
 		}}
-		onlearned={(learned) => markLearned(token.vocabIds, learned)}
-		onhanzi={(hanziLearned) => markHanzi(token.vocabIds, hanziLearned)}
+		onlearned={(learned) => markLearned(token, learned)}
+		onhanzi={(hanziLearned) => markHanzi(token, hanziLearned)}
 	/>
 {/if}
 

@@ -1,16 +1,24 @@
 /** Loads the stories from ./content and resolves them against the vocabulary. */
 import { and, eq, inArray } from 'drizzle-orm';
 import { db } from '#lib/server/db/index.js';
-import { userStoryProgress, userWordState, vocabulary } from '#lib/server/db/schema.js';
+import {
+	userStoryProgress,
+	userStoryWord,
+	userWordState,
+	vocabulary
+} from '#lib/server/db/schema.js';
 import { createLogger } from '#lib/server/logger.js';
 import {
+	isName,
 	titleOf,
+	wordKey,
 	type StoryQuestion,
 	type StorySentence,
 	type StoryTitle,
 	type StoryToken,
 	type StoryVocab,
-	type WordState
+	type StoryWord,
+	type WordStates
 } from '#lib/stories.js';
 import type { StoryFile, StoryLine } from './format.js';
 import lexicon from './lexicon.json';
@@ -51,8 +59,8 @@ export type ResolvedStory = {
 export type StorySummary = Pick<ResolvedStory, 'id' | 'title' | 'hskLevel' | 'description'> & {
 	chapterCount: number;
 	characters: number;
-	/** Distinct words that consist of vocabulary, with how often they occur */
-	words: { vocabIds: number[]; count: number }[];
+	/** Distinct words except names, with how often they occur */
+	words: { word: StoryWord; count: number }[];
 };
 
 async function loadVocabIndex(): Promise<VocabIndex> {
@@ -118,11 +126,12 @@ export function chapterCount(id: string): number {
 function summarize(story: ResolvedStory): StorySummary {
 	const tokens = story.chapters.flatMap((c) => c.paragraphs.flat().flatMap((s) => s.tokens));
 	const words = new Map<string, StorySummary['words'][number]>();
-	for (const { vocabIds } of tokens) {
-		if (vocabIds.length === 0) continue;
-		const word = words.get(vocabIds.join()) ?? { vocabIds, count: 0 };
-		word.count++;
-		words.set(vocabIds.join(), word);
+	for (const token of tokens) {
+		if (isName(token)) continue;
+		const key = token.isVocab ? token.vocabIds.join() : wordKey(token);
+		const entry = words.get(key) ?? { word: token, count: 0 };
+		entry.count++;
+		words.set(key, entry);
 	}
 	return {
 		id: story.id,
@@ -151,26 +160,31 @@ export async function listStories(): Promise<StorySummary[]> {
 }
 
 /** What the user knows. Words without an entry are new. */
-export async function getWordStates(
-	userId: number,
-	vocabIds?: number[]
-): Promise<Record<number, WordState>> {
-	const rows = await db
-		.select({
-			vocabId: userWordState.vocabId,
-			learned: userWordState.learned,
-			hanziLearned: userWordState.hanziLearned
-		})
-		.from(userWordState)
-		.where(
-			and(
-				eq(userWordState.userId, userId),
-				vocabIds ? inArray(userWordState.vocabId, vocabIds) : undefined
-			)
-		);
-	return Object.fromEntries(
-		rows.map(({ vocabId, learned, hanziLearned }) => [vocabId, { learned, hanziLearned }])
-	);
+export async function getWordStates(userId: number, vocabIds?: number[]): Promise<WordStates> {
+	const [vocabRows, storyRows] = await Promise.all([
+		db
+			.select({
+				key: userWordState.vocabId,
+				learned: userWordState.learned,
+				hanziLearned: userWordState.hanziLearned
+			})
+			.from(userWordState)
+			.where(
+				and(
+					eq(userWordState.userId, userId),
+					vocabIds ? inArray(userWordState.vocabId, vocabIds) : undefined
+				)
+			),
+		db
+			.select({
+				key: userStoryWord.word,
+				learned: userStoryWord.learned,
+				hanziLearned: userStoryWord.hanziLearned
+			})
+			.from(userStoryWord)
+			.where(eq(userStoryWord.userId, userId))
+	]);
+	return Object.fromEntries([...vocabRows, ...storyRows].map(({ key, ...state }) => [key, state]));
 }
 
 /** Finished chapters (0-based) per story */

@@ -20,8 +20,11 @@ export type StoryToken = {
 	after: string;
 	/** Vocabulary ids this word is made of. Empty when the HSK lists do not contain it. */
 	vocabIds: number[];
-	/** False when the word is only related to its vocabulary (饭 is not 米饭) and cannot be marked. */
-	markable: boolean;
+	/**
+	 * True when the word is exactly its vocabulary, so marking it marks the vocabulary. False for
+	 * names and for words that are only related to it (饭 is not 米饭): they have a state of their own.
+	 */
+	isVocab: boolean;
 };
 
 export type StorySentence = { tokens: StoryToken[]; english: string };
@@ -29,15 +32,34 @@ export type StorySentence = { tokens: StoryToken[]; english: string };
 export type StoryQuestion = { question: string; options: string[]; answer: number };
 
 export type WordState = { learned: boolean; hanziLearned: boolean };
+/** By vocabulary id, or by `wordKey` for words outside the vocabulary */
+export type WordStates = Record<string, WordState>;
 
 export const MASTERY = ['new', 'pinyin', 'hanzi'] as const;
 export type Mastery = (typeof MASTERY)[number];
 
+/** The parts of a token that decide how well the learner knows it */
+export type StoryWord = Pick<StoryToken, 'text' | 'pinyin' | 'gloss' | 'vocabIds' | 'isVocab'>;
+
+/** Identifies a word outside the vocabulary. The reading is part of it: 结 is jié or jiē. */
+export function wordKey({ text, pinyin }: Pick<StoryToken, 'text' | 'pinyin'>): string {
+	return `${text} ${pinyin}`;
+}
+
+export function isName({ gloss, vocabIds }: Pick<StoryToken, 'gloss' | 'vocabIds'>): boolean {
+	return !gloss && vocabIds.length === 0;
+}
+
 /** How well the learner knows a word: a compound is only as strong as its weakest part. */
-export function masteryOf(vocabIds: number[], states: Record<number, WordState>): Mastery {
-	if (vocabIds.length === 0) return 'new';
-	if (vocabIds.every((id) => states[id]?.hanziLearned)) return 'hanzi';
-	if (vocabIds.every((id) => states[id]?.learned)) return 'pinyin';
+export function masteryOf(word: StoryWord, states: WordStates): Mastery {
+	const own = word.isVocab ? undefined : states[wordKey(word)];
+	// A name has no meaning to learn, so it starts one step further
+	if (!own && isName(word)) return 'pinyin';
+	// Without a state of its own, a word is as well known as the vocabulary it is related to
+	const parts = own ? [own] : word.vocabIds.map((id) => states[id]);
+	if (parts.length === 0) return 'new';
+	if (parts.every((state) => state?.hanziLearned)) return 'hanzi';
+	if (parts.every((state) => state?.learned)) return 'pinyin';
 	return 'new';
 }
 

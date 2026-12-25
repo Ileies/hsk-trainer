@@ -6,12 +6,12 @@
 		masteryOf,
 		startsSentence,
 		type StoryToken,
-		type WordState
+		type WordStates
 	} from '#lib/stories.js';
 
 	interface Props {
 		tokens: StoryToken[];
-		states: Record<number, WordState>;
+		states: WordStates;
 		/** Which words show their meaning, by position in the sentence */
 		glossed?: boolean[];
 		script?: Script;
@@ -33,7 +33,7 @@
 
 	let words = $derived(
 		tokens.map((token, i) => {
-			const mastery = masteryOf(token.vocabIds, states);
+			const mastery = masteryOf(token, states);
 			const asHanzi = script !== 'pinyin' || mastery === 'hanzi';
 			return {
 				token,

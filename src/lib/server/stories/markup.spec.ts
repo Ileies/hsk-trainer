@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { pinyinText } from '#lib/stories.js';
+import { masteryOf, pinyinText } from '#lib/stories.js';
 import { buildVocabIndex, joinPinyin, parseSentence, type Lexicon } from './markup';
 
 const word = (id: number, hanzi: string, pinyin: string, english: string) => ({
@@ -45,12 +45,12 @@ describe('parseSentence', () => {
 			pinyin: 'kàndào',
 			gloss: 'to see',
 			vocabIds: [3, 4],
-			markable: true
+			isVocab: true
 		});
 	});
 
 	it('does not let a related word stand for its vocabulary', () => {
-		expect(parse('饭')[0]).toMatchObject({ vocabIds: [7], markable: false });
+		expect(parse('饭')[0]).toMatchObject({ vocabIds: [7], isVocab: false });
 	});
 
 	it('gives names no meaning', () => {
@@ -60,6 +60,32 @@ describe('parseSentence', () => {
 	it('rejects unknown words and stray punctuation', () => {
 		expect(() => parse('他 猫')).toThrow('猫');
 		expect(() => parse('他 “')).toThrow('Dangling');
+	});
+});
+
+describe('masteryOf', () => {
+	const pinyin = { learned: true, hanziLearned: false };
+	const hanzi = { learned: true, hanziLearned: true };
+	const forgotten = { learned: false, hanziLearned: false };
+
+	it('takes the weakest part of a compound', () => {
+		const [compound] = parse('看+到');
+		expect(masteryOf(compound, {})).toBe('new');
+		expect(masteryOf(compound, { 3: hanzi, 4: pinyin })).toBe('pinyin');
+		expect(masteryOf(compound, { 3: hanzi, 4: hanzi })).toBe('hanzi');
+	});
+
+	it('follows the related vocabulary until the word has a state of its own', () => {
+		const [meal] = parse('饭');
+		expect(masteryOf(meal, { 7: pinyin })).toBe('pinyin');
+		expect(masteryOf(meal, { 7: pinyin, '饭 fàn': hanzi })).toBe('hanzi');
+		expect(masteryOf(meal, { 7: hanzi, '饭 fàn': forgotten })).toBe('new');
+	});
+
+	it('only asks for the characters of a name', () => {
+		const [name] = parse('李月');
+		expect(masteryOf(name, {})).toBe('pinyin');
+		expect(masteryOf(name, { '李月 Lǐ Yuè': hanzi })).toBe('hanzi');
 	});
 });
 

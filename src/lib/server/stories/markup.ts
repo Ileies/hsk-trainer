@@ -69,7 +69,7 @@ function findVocab(hanzi: string, reading: string | undefined, vocab: VocabIndex
 	return rows.find((row) => joinPinyin(row.pinyin) === joinPinyin(reading));
 }
 
-type ResolvedPart = { pinyin: string; gloss: string; vocab: StoryVocab[]; markable: boolean };
+type ResolvedPart = { pinyin: string; gloss: string; vocab: StoryVocab[]; isVocab: boolean };
 
 function resolvePart(raw: string, vocab: VocabIndex, lexicon: Lexicon): ResolvedPart {
 	const [, hanzi, reading] = raw.match(/^([^[]+)(?:\[([^\]]+)\])?$/) ?? [];
@@ -82,7 +82,7 @@ function resolvePart(raw: string, vocab: VocabIndex, lexicon: Lexicon): Resolved
 			pinyin: word.pinyin,
 			gloss: entry?.en ?? shortMeaning(word.english),
 			vocab: [word],
-			markable: true
+			isVocab: true
 		};
 	}
 
@@ -96,7 +96,7 @@ function resolvePart(raw: string, vocab: VocabIndex, lexicon: Lexicon): Resolved
 		pinyin,
 		gloss: isName ? '' : (entry.en ?? parts.map((p) => p.gloss).join(' ')),
 		vocab: parts.flatMap((p) => p.vocab),
-		markable: parts.length > 0 && parts.every((p) => p.markable) && entry.parts!.join('') === hanzi
+		isVocab: parts.length > 0 && parts.every((p) => p.isVocab) && entry.parts!.join('') === hanzi
 	};
 }
 
@@ -124,7 +124,7 @@ function resolveWord(
 		before: '',
 		after: '',
 		vocabIds: [...new Set(words.map((w) => w.id))],
-		markable: parts.every((p) => p.markable),
+		isVocab: parts.every((p) => p.isVocab),
 		vocab: words
 	};
 }

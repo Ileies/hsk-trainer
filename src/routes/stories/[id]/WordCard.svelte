@@ -1,6 +1,12 @@
 <script lang="ts">
 	import { MessageCircle, Volume2, X } from '@lucide/svelte';
-	import { masteryOf, type StoryToken, type StoryVocab, type WordState } from '#lib/stories.js';
+	import {
+		isName,
+		masteryOf,
+		type StoryToken,
+		type StoryVocab,
+		type WordStates
+	} from '#lib/stories.js';
 	import { speech } from '#lib/speech.svelte.js';
 	import { reader } from '#lib/reader.svelte.js';
 
@@ -8,7 +14,7 @@
 		token: StoryToken;
 		anchor: HTMLElement;
 		vocab: Record<number, StoryVocab>;
-		states: Record<number, WordState>;
+		states: WordStates;
 		onclose: () => void;
 		onask: () => void;
 		onlearned: (learned: boolean) => void;
@@ -39,8 +45,8 @@
 	});
 
 	let words = $derived(token.vocabIds.map((id) => vocab[id]).filter(Boolean));
-	let mastery = $derived(masteryOf(token.vocabIds, states));
-	let isCompound = $derived(words.length > 1 || (words.length === 1 && !token.markable));
+	let mastery = $derived(masteryOf(token, states));
+	let isCompound = $derived(words.length > 1 || (words.length === 1 && !token.isVocab));
 </script>
 
 <button
@@ -96,23 +102,23 @@
 	</div>
 
 	<div class="flex flex-col gap-1.5">
-		{#if token.markable}
-			{#if mastery === 'new'}
-				<button type="button" class="btn btn-sm btn-primary" onclick={() => onlearned(true)}>
-					I know this word
-				</button>
-			{:else if mastery === 'pinyin'}
-				<button type="button" class="btn btn-sm btn-primary" onclick={() => onhanzi(true)}>
-					I can read the characters
-				</button>
+		{#if mastery === 'new'}
+			<button type="button" class="btn btn-sm btn-primary" onclick={() => onlearned(true)}>
+				I know this word
+			</button>
+		{:else if mastery === 'pinyin'}
+			<button type="button" class="btn btn-sm btn-primary" onclick={() => onhanzi(true)}>
+				I can read the characters
+			</button>
+			{#if !isName(token)}
 				<button type="button" class="btn btn-ghost btn-sm" onclick={() => onlearned(false)}>
 					I forgot this word
 				</button>
-			{:else}
-				<button type="button" class="btn btn-ghost btn-sm" onclick={() => onhanzi(false)}>
-					I forgot the characters
-				</button>
 			{/if}
+		{:else}
+			<button type="button" class="btn btn-ghost btn-sm" onclick={() => onhanzi(false)}>
+				I forgot the characters
+			</button>
 		{/if}
 		<button type="button" class="btn btn-ghost btn-sm" onclick={onask}>
 			<MessageCircle size={14} />

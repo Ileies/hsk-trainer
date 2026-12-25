@@ -16,7 +16,7 @@ export const load: PageServerLoad = async ({ locals }) => {
 	const stories = summaries.map(({ words, ...story }) => {
 		const total = words.reduce((n, w) => n + w.count, 0);
 		const known = words
-			.filter((w) => masteryOf(w.vocabIds, states) !== 'new')
+			.filter((w) => masteryOf(w.word, states) !== 'new')
 			.reduce((n, w) => n + w.count, 0);
 		const chaptersDone = (finished.get(story.id) ?? []).filter(
 			(chapter) => chapter < story.chapterCount
@@ -24,7 +24,7 @@ export const load: PageServerLoad = async ({ locals }) => {
 		return {
 			...story,
 			known: total > 0 ? known / total : 0,
-			newWords: words.filter((w) => masteryOf(w.vocabIds, states) === 'new').length,
+			newWords: words.filter((w) => masteryOf(w.word, states) === 'new').length,
 			chaptersDone,
 			done: chaptersDone === story.chapterCount
 		};
