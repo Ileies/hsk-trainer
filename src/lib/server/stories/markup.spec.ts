@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { masteryOf, pinyinText } from '#lib/stories.js';
-import { buildVocabIndex, joinPinyin, parseSentence, type Lexicon } from './markup';
+import { attachMarks, masteryOf, pinyinText, unreadWords } from '#lib/stories.js';
+import {
+	buildVocabIndex,
+	joinPinyin,
+	parseSentence,
+	parseTranslation,
+	type Lexicon
+} from './markup';
 
 const word = (id: number, hanzi: string, pinyin: string, english: string) => ({
 	id,
@@ -60,6 +66,67 @@ describe('parseSentence', () => {
 	it('rejects unknown words and stray punctuation', () => {
 		expect(() => parse('他 猫')).toThrow('猫');
 		expect(() => parse('他 “')).toThrow('Dangling');
+	});
+});
+
+describe('parseTranslation', () => {
+	it('links English to the Chinese words', () => {
+		const { english, mix } = parseTranslation('The [meal|饭] is [good|好].', parse('饭 好。'));
+		expect(english).toBe('The meal is good.');
+		expect(mix).toEqual([
+			{ text: 'The ', tokens: [] },
+			{ text: 'meal', tokens: [0] },
+			{ text: ' is ', tokens: [] },
+			{ text: 'good', tokens: [1] },
+			{ text: '.', tokens: [] }
+		]);
+	});
+
+	it('links several words at once and repeated words in order', () => {
+		const { mix } = parseTranslation('[He says|他 说] [he|他]', parse('他 说 他。'));
+		expect(mix.map((part) => part.tokens)).toEqual([[0, 1], [], [2]]);
+	});
+
+	it('prefers words that stand together', () => {
+		const { mix } = parseTranslation('[He says|他 说]', parse('他 好，他 说。'));
+		expect(mix[0].tokens).toEqual([2, 3]);
+	});
+
+	it('rejects links that lead nowhere and broken brackets', () => {
+		const tokens = parse('他 说。');
+		expect(() => parseTranslation('[cat|猫]', tokens)).toThrow('猫');
+		expect(() => parseTranslation('[he|他] and [he|他]', tokens)).toThrow('他');
+		expect(() => parseTranslation('[he] says', tokens)).toThrow('Malformed');
+		expect(() => parseTranslation('[he|他 says', tokens)).toThrow('Stray');
+	});
+});
+
+describe('attachMarks', () => {
+	const marks = (markup: string, chinese: string) =>
+		attachMarks(parseTranslation(markup, parse(chinese)).mix)
+			.map(({ prefix, text, suffix }) => [prefix, text, suffix].filter(Boolean).join('|'))
+			.filter(Boolean);
+
+	it('keeps punctuation next to the linked words', () => {
+		expect(marks('"[He|他]," [he|他] said, "is [good|好]."', '他 他 好。')).toEqual([
+			'"|He|,"',
+			' ',
+			'he',
+			' said, "is ',
+			'good|."'
+		]);
+		expect(marks('[He|他] "[good|好]"', '他 好。')).toEqual(['He', ' ', '"|good|"']);
+	});
+});
+
+describe('unreadWords', () => {
+	it('lists the linked words that are not known in characters', () => {
+		const tokens = parse('他 说 好。');
+		const sentence = { tokens, ...parseTranslation('[He|他] says [well|好].', tokens) };
+		const hanzi = { learned: true, hanziLearned: true };
+		expect(unreadWords(sentence, { 1: hanzi }).map((w) => w.text)).toEqual(['好']);
+		// 说 has no link, so it does not hold the sentence back
+		expect(unreadWords(sentence, { 1: hanzi, 8: hanzi })).toEqual([]);
 	});
 });
 

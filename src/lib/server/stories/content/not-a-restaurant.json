@@ -21,175 +21,175 @@
 				[
 					{
 						"zh": "马克 第一 次 来 中国 旅游。",
-						"en": "It was Mark's first trip to China."
+						"en": "It was [Mark's|马克] [first|第一 次] [trip|旅游] to [China|中国]."
 					},
 					{
 						"zh": "他 走 了 一 天 的 路，非常 累，也 很 想 吃+饭。",
-						"en": "He had walked all day. He was very tired, and he wanted to eat."
+						"en": "[He|他] had [walked|走] [all day|一 天]. He was [very|非常] [tired|累], [and|也] he [wanted|想] to [eat|吃饭]."
 					},
 					{
 						"zh": "路 的 右边 有 一 个 红 门，门 开+着{open}。",
-						"en": "On the right side of the road was a red door, and it was open."
+						"en": "On the [right side|右边] of the [road|路] [was|有] [a|一 个] [red|红] [door|门], and [it|门] was [open|开着]."
 					},
 					{
 						"zh": "他 看见 里面 有 一 张{[table]} 大 桌子，桌子 上 有 很 多 菜。",
-						"en": "Inside he saw a big table with many dishes on it."
+						"en": "[Inside|里面] [he|他] [saw|看见] [a|一 张] [big|大] [table|桌子] [with|有] [many|很 多] [dishes|菜] [on|上] [it|桌子]."
 					},
 					{
 						"zh": "“太 好 了，是 饭馆！” 马克 就 进+去 了。",
-						"en": "\"Great, a restaurant!\" And Mark went in."
+						"en": "\"[Great|太 好 了], a [restaurant|饭馆]!\" And [Mark|马克] [went in|进去]."
 					}
 				],
 				[
 					{
 						"zh": "里面 有 一 个 男人、一 个 女人 和 一 个 小 女+孩{girl}。",
-						"en": "Inside were a man, a woman and a little girl."
+						"en": "[Inside|里面] [were|有] [a|一 个] [man|男人], [a|一 个] [woman|女人] [and|和] [a|一 个] [little|小] [girl|女孩]."
 					},
 					{
 						"zh": "他们 看+着{looking at} 马克，没+有{did not} 说话。",
-						"en": "They looked at Mark and said nothing."
+						"en": "[They|他们] [looked at|看着] [Mark|马克] and [said nothing|没有 说话]."
 					},
 					{
 						"zh": "“您 好！” 马克 说，“我 一+个+人。我 可以 坐 这儿 吗？”",
-						"en": "\"Hello!\" said Mark. \"Just me. May I sit here?\""
+						"en": "\"[Hello|您 好]!\" [said|说] [Mark|马克]. \"[Just|一个人] [me|我]. [May|可以] [I|我] [sit|坐] [here|这儿]?\""
 					},
 					{
 						"zh": "男人 看 了 看 妻子，妻子 看 了 看 丈夫。",
-						"en": "The man looked at his wife, and the wife looked at her husband."
+						"en": "The [man|男人] [looked at|看 了 看] his [wife|妻子], and the [wife|妻子] [looked at|看 了 看] her [husband|丈夫]."
 					},
 					{
 						"zh": "“可以……” 男人 说，“请 坐。”",
-						"en": "\"Yes...\" said the man. \"Please, sit.\""
+						"en": "\"[Yes|可以]...\" [said|说] the [man|男人]. \"[Please|请], [sit|坐].\""
 					}
 				],
 				[
 					{
 						"zh": "马克 坐+下 了。“请 问，有 羊肉 吗？”",
-						"en": "Mark sat down. \"Excuse me, do you have lamb?\""
+						"en": "[Mark|马克] [sat down|坐下]. \"[Excuse me|请 问], do you [have|有] [lamb|羊肉]?\""
 					},
 					{
 						"zh": "“羊肉？没+有 羊肉，今天 有 鱼。” 女人 说。",
-						"en": "\"Lamb? No lamb. There's fish today,\" said the woman."
+						"en": "\"[Lamb|羊肉]? [No|没有] [lamb|羊肉]. [There's|有] [fish|鱼] [today|今天],\" [said|说] the [woman|女人]."
 					},
 					{
 						"zh": "“好，我 要 鱼。再 来{bring me} 一 杯 茶。”",
-						"en": "\"Good, I'll have the fish. And a cup of tea.\""
+						"en": "\"[Good|好], [I'll|我] [have|要] the [fish|鱼]. [And|再] [a|一] [cup of|杯] [tea|茶].\""
 					},
 					{
 						"zh": "女人 笑 了：“好，您 等 一下。”",
-						"en": "The woman laughed. \"All right, just a moment.\""
+						"en": "The [woman|女人] [laughed|笑]. \"[All right|好], [just a moment|等 一下].\""
 					},
 					{
 						"zh": "小 女+孩{girl} 问 爸爸：“他 是 谁？”",
-						"en": "The little girl asked her father, \"Who is he?\""
+						"en": "The [little|小] [girl|女孩] [asked|问] her [father|爸爸], \"[Who|谁] [is|是] [he|他]?\""
 					},
 					{
 						"zh": "爸爸 说：“我 也 不 知道。”",
-						"en": "\"I don't know either,\" said her father."
+						"en": "\"[I|我] [don't|不] [know|知道] [either|也],\" [said|说] her [father|爸爸]."
 					}
 				],
 				[
 					{
 						"zh": "鱼 来 了，还 有 鸡蛋 和 米饭。",
-						"en": "The fish came, along with eggs and rice."
+						"en": "The [fish|鱼] [came|来], [along with|还 有] [eggs|鸡蛋] [and|和] [rice|米饭]."
 					},
 					{
 						"zh": "马克 觉得 这 是 他 吃+过{have eaten} 的 最 好吃 的 鱼。",
-						"en": "Mark thought it was the most delicious fish he had ever eaten."
+						"en": "[Mark|马克] [thought|觉得] [it|这] [was|是] the [most|最] [delicious|好吃] [fish|鱼] [he|他] [had ever eaten|吃过]."
 					},
 					{
 						"zh": "他 问 小 女+孩{girl}：“你 几 岁 了？”",
-						"en": "He asked the little girl, \"How old are you?\""
+						"en": "[He|他] [asked|问] the [little|小] [girl|女孩], \"[How old|几 岁] are [you|你]?\""
 					},
 					{
 						"zh": "“七 岁。你 是 从 哪儿 来 的？”",
-						"en": "\"Seven. Where are you from?\""
+						"en": "\"[Seven|七 岁]. [Where|哪儿] [are|是] [you|你] [from|从]?\""
 					},
 					{
 						"zh": "“我 从 很 远 的 地方{place} 来。你 每+天 都 在 这儿 帮助 爸爸 妈妈 吗？”",
-						"en": "\"I come from far away. Do you help your mom and dad here every day?\""
+						"en": "\"[I|我] [come|来] [from|从] [far away|很 远 的 地方]. Do [you|你] [help|帮助] your [mom|妈妈] and [dad|爸爸] [here|在 这儿] [every day|每天]?\""
 					},
 					{
 						"zh": "“是，我 每+天 洗{wash} 杯子。”",
-						"en": "\"Yes, I wash the cups every day.\""
+						"en": "\"[Yes|是], [I|我] [wash|洗] the [cups|杯子] [every day|每天].\""
 					},
 					{
 						"zh": "“真 是 好 孩子！” 马克 说。",
-						"en": "\"What a good child!\" said Mark."
+						"en": "\"[What a|真 是] [good|好] [child|孩子]!\" [said|说] [Mark|马克]."
 					}
 				],
 				[
 					{
 						"zh": "吃+完{finish eating} 饭，马克 问：“一共{in total} 多少 钱？”",
-						"en": "When he had finished, Mark asked, \"How much is it altogether?\""
+						"en": "When he had [finished|吃完 饭], [Mark|马克] [asked|问], \"[How much|多少 钱] is it [altogether|一共]?\""
 					},
 					{
 						"zh": "“什么 钱？” 男人 问。",
-						"en": "\"What money?\" asked the man."
+						"en": "\"[What|什么] [money|钱]?\" [asked|问] the [man|男人]."
 					},
 					{
 						"zh": "“吃 鱼 的 钱。”",
-						"en": "\"Money for the fish.\""
+						"en": "\"[Money|钱] for the [fish|鱼].\""
 					},
 					{
 						"zh": "“不 要 钱。”",
-						"en": "\"No charge.\""
+						"en": "\"[No charge|不 要 钱].\""
 					},
 					{
 						"zh": "“不 要 钱？为什么？”",
-						"en": "\"No charge? Why?\""
+						"en": "\"[No charge|不 要 钱]? [Why|为什么]?\""
 					},
 					{
 						"zh": "男人 笑+着 说：“因为 这 不 是 饭馆，这 是 我 家。”",
-						"en": "\"Because this isn't a restaurant,\" said the man, laughing. \"It's my home.\""
+						"en": "\"[Because|因为] [this|这] [isn't|不 是] a [restaurant|饭馆],\" [said|说] the [man|男人], [laughing|笑着]. \"[It's|这 是] [my|我] [home|家].\""
 					}
 				],
 				[
 					{
 						"zh": "马克 的 脸{face} 红 了。",
-						"en": "Mark's face turned red."
+						"en": "[Mark's|马克 的] [face|脸] [turned red|红 了]."
 					},
 					{
 						"zh": "他 看 了 看 房间：左边 有 电视，电视 旁边 有 孩子 的 衣服。",
-						"en": "He looked around the room. On the left was a TV, and next to it were a child's clothes."
+						"en": "[He|他] [looked around|看 了 看] the [room|房间]. On the [left|左边] [was|有] a [TV|电视], and [next to|旁边] [it|电视] [were|有] a [child's|孩子 的] [clothes|衣服]."
 					},
 					{
 						"zh": "真 的，这 不 是 饭馆！",
-						"en": "It was true: this was not a restaurant!"
+						"en": "[It was true|真 的]: [this|这] [was not|不 是] a [restaurant|饭馆]!"
 					},
 					{
 						"zh": "“对不起！真 对不起！您 为什么 不 告诉 我？”",
-						"en": "\"I'm sorry! I'm so sorry! Why didn't you tell me?\""
+						"en": "\"[I'm sorry|对不起]! I'm [so|真] [sorry|对不起]! [Why|为什么] [didn't|不] [you|您] [tell|告诉] [me|我]?\""
 					},
 					{
 						"zh": "“因为 您 很 累，也 因为 您 非常 喜欢 我 妻子 做 的 鱼。”",
-						"en": "\"Because you were very tired. And because you liked my wife's fish so much.\""
+						"en": "\"[Because|因为] [you|您] were [very|很] [tired|累]. [And|也] [because|因为] [you|您] [liked|喜欢] [my|我] [wife's|妻子 做 的] [fish|鱼] [so much|非常].\""
 					},
 					{
 						"zh": "“欢迎 您 再 来！” 小 女+孩{girl} 说，“明天 有 羊肉！”",
-						"en": "\"Please come again!\" said the little girl. \"Tomorrow there's lamb!\""
+						"en": "\"Please [come|来] [again|再]!\" [said|说] the [little|小] [girl|女孩]. \"[Tomorrow|明天] [there's|有] [lamb|羊肉]!\""
 					}
 				],
 				[
 					{
 						"zh": "第+二+天 晚上，马克 真 的 来 了。",
-						"en": "The next evening, Mark really did come."
+						"en": "The [next|第二天] [evening|晚上], [Mark|马克] [really|真 的] did [come|来]."
 					},
 					{
 						"zh": "他 买 了 一 个 大 西瓜，送 给 他们。",
-						"en": "He had bought a big watermelon as a present for them."
+						"en": "[He|他] had [bought|买] [a|一 个] [big|大] [watermelon|西瓜] [as a present for|送 给] [them|他们]."
 					},
 					{
 						"zh": "现在，马克 每+年{every year} 都 来 中国。",
-						"en": "Now Mark comes to China every year."
+						"en": "[Now|现在] [Mark|马克] [comes|来] to [China|中国] [every year|每年]."
 					},
 					{
 						"zh": "他 对{to} 朋友+们 说：“我 知道 一 个 非常 好 的 饭馆。”",
-						"en": "He tells his friends, \"I know a really good restaurant.\""
+						"en": "[He|他] [tells|说] his [friends|朋友们], \"[I|我] [know|知道] [a|一 个] [really|非常] [good|好] [restaurant|饭馆].\""
 					},
 					{
 						"zh": "“但是，” 他 笑+着 说，“你们 找 不 到。”",
-						"en": "\"But,\" he says with a smile, \"you won't find it.\""
+						"en": "\"[But|但是],\" [he|他] [says|说] [with a smile|笑着], \"[you|你们] [won't find|找 不 到] it.\""
 					}
 				]
 			],

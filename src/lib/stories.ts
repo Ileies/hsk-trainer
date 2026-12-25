@@ -27,7 +27,15 @@ export type StoryToken = {
 	isVocab: boolean;
 };
 
-export type StorySentence = { tokens: StoryToken[]; english: string };
+/** A piece of the translation, with the positions of the tokens it stands for. Plain text has none. */
+export type MixPart = { text: string; tokens: number[] };
+
+export type StorySentence = {
+	tokens: StoryToken[];
+	english: string;
+	/** The translation in pieces, so that Chinese can take the place of the English word by word */
+	mix: MixPart[];
+};
 
 export type StoryQuestion = { question: string; options: string[]; answer: number };
 
@@ -61,6 +69,49 @@ export function masteryOf(word: StoryWord, states: WordStates): Mastery {
 	if (parts.every((state) => state?.hanziLearned)) return 'hanzi';
 	if (parts.every((state) => state?.learned)) return 'pinyin';
 	return 'new';
+}
+
+/**
+ * Moves punctuation from the plain text to the linked words it touches: `[cat]." ` becomes a cat
+ * with the suffix `."`. Shown together, a line never starts with a full stop.
+ */
+export function attachMarks(mix: MixPart[]): (MixPart & { prefix: string; suffix: string })[] {
+	const parts = mix.map((part) => ({ ...part, prefix: '', suffix: '' }));
+	parts.forEach((part, i) => {
+		if (part.tokens.length > 0) return;
+		const previous = parts[i - 1];
+		const next = parts[i + 1];
+		if (previous) {
+			previous.suffix = part.text.match(/^[^\s\p{L}\p{N}]*/u)![0];
+			part.text = part.text.slice(previous.suffix.length);
+		}
+		if (next) {
+			next.prefix = part.text.match(/(?:(?<=\s)|^)[^\s\p{L}\p{N}]*$/u)?.[0] ?? '';
+			part.text = part.text.slice(0, part.text.length - next.prefix.length);
+		}
+	});
+	return parts;
+}
+
+/** The states that marking this word changes */
+export function stateKeys(word: StoryWord): (number | string)[] {
+	return word.isVocab ? word.vocabIds : [wordKey(word)];
+}
+
+export function weakestMastery(words: StoryWord[], states: WordStates): Mastery {
+	const levels = words.map((word) => MASTERY.indexOf(masteryOf(word, states)));
+	return MASTERY[Math.min(...levels)];
+}
+
+/** The words the translation links to, without repetitions */
+export function linkedWords({ tokens, mix }: StorySentence): StoryToken[] {
+	const linked = mix.flatMap((part) => part.tokens.map((i) => tokens[i]));
+	return [...new Map(linked.map((token) => [wordKey(token), token])).values()];
+}
+
+/** The linked words that still keep a sentence from turning into Chinese */
+export function unreadWords(sentence: StorySentence, states: WordStates): StoryToken[] {
+	return linkedWords(sentence).filter((word) => masteryOf(word, states) !== 'hanzi');
 }
 
 const LATIN_PUNCTUATION: Record<string, string> = {

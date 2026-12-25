@@ -25,83 +25,83 @@
 				[
 					{
 						"zh": "张 先生 一+个+人{alone} 住。他 不 喜欢 狗。",
-						"en": "Mr. Zhang lived alone. He did not like dogs."
+						"en": "[Mr. Zhang|张 先生] [lived|住] [alone|一个人]. [He|他] [did not|不] [like|喜欢] [dogs|狗]."
 					},
 					{
 						"zh": "星期+一 上午，女儿 小月 来 了。",
-						"en": "On Monday morning, his daughter Xiaoyue came."
+						"en": "On [Monday|星期一] [morning|上午], his [daughter|女儿] [Xiaoyue|小月] [came|来 了]."
 					},
 					{
 						"zh": "她 后面 有 一 只[zhī] 大 狗。",
-						"en": "Behind her was a big dog."
+						"en": "[Behind|后面] [her|她] [was|有] [a|一 只] [big|大] [dog|狗]."
 					},
 					{
 						"zh": "“爸爸，我 去 北京 工作 七 天。”",
-						"en": "\"Dad, I'm going to Beijing for work for seven days.\""
+						"en": "\"[Dad|爸爸], [I'm|我] [going to|去] [Beijing|北京] for [work|工作] for [seven|七] [days|天].\""
 					},
 					{
 						"zh": "“狗 能 住 在 你 家 吗？”",
-						"en": "\"Can the dog stay at your place?\""
+						"en": "\"[Can|能] the [dog|狗] [stay|住] [at|在] [your|你] [place|家]?\""
 					},
 					{
 						"zh": "“不 能！我 不 喜欢 狗。”",
-						"en": "\"No! I don't like dogs.\""
+						"en": "\"[No|不 能]! [I|我] [don't|不] [like|喜欢] [dogs|狗].\""
 					},
 					{
 						"zh": "“爸爸，好 不 好？七 天！”",
-						"en": "\"Please, Dad? Seven days!\""
+						"en": "\"[Please|好 不 好], [Dad|爸爸]? [Seven|七] [days|天]!\""
 					},
 					{
 						"zh": "张 先生 看 女儿，女儿 看 爸爸，狗 看 他们。",
-						"en": "Mr. Zhang looked at his daughter, his daughter looked at him, and the dog looked at them both."
+						"en": "[Mr. Zhang|张 先生] [looked at|看] his [daughter|女儿], his [daughter|女儿] [looked at|看] [him|爸爸], and the [dog|狗] [looked at|看] [them|他们] both."
 					},
 					{
 						"zh": "“好，七 天。” 他 说。",
-						"en": "\"All right, seven days,\" he said."
+						"en": "\"[All right|好], [seven|七] [days|天],\" [he|他] [said|说]."
 					},
 					{
 						"zh": "“谢谢 爸爸！它 叫 ‘星期+天’。再见！”",
-						"en": "\"Thank you, Dad! He's called 'Sunday'. Bye!\""
+						"en": "\"[Thank you|谢谢], [Dad|爸爸]! [He's|它] [called|叫] '[Sunday|星期天]'. [Bye|再见]!\""
 					}
 				],
 				[
 					{
 						"zh": "中午，张 先生 吃+饭，狗 看 他。",
-						"en": "At noon Mr. Zhang ate, and the dog watched him."
+						"en": "At [noon|中午] [Mr. Zhang|张 先生] [ate|吃饭], and the [dog|狗] [watched|看] [him|他]."
 					},
 					{
 						"zh": "张 先生 看 书，狗 看 他。",
-						"en": "Mr. Zhang read a book, and the dog watched him."
+						"en": "[Mr. Zhang|张 先生] [read|看] a [book|书], and the [dog|狗] [watched|看] [him|他]."
 					},
 					{
 						"zh": "“你 看 什么？” 张 先生 说，“你 会 看 书 吗？”",
-						"en": "\"What are you looking at?\" said Mr. Zhang. \"Can you read?\""
+						"en": "\"[What|什么] are [you|你] [looking at|看]?\" [said|说] [Mr. Zhang|张 先生]. \"[Can|会] [you|你] [read|看 书]?\""
 					},
 					{
 						"zh": "狗 不 说话。",
-						"en": "The dog said nothing."
+						"en": "The [dog|狗] [said nothing|不 说话]."
 					}
 				],
 				[
 					{
 						"zh": "星期+二，天气 很 冷。",
-						"en": "On Tuesday the weather was very cold."
+						"en": "On [Tuesday|星期二] the [weather|天气] was [very|很] [cold|冷]."
 					},
 					{
 						"zh": "张 先生 想 睡觉 的 时候，看见 狗 在 椅子 下面 睡觉。",
-						"en": "When Mr. Zhang wanted to go to bed, he saw the dog sleeping under the chair."
+						"en": "[When|时候] [Mr. Zhang|张 先生] [wanted|想] to [go to bed|睡觉], he [saw|看见] the [dog|狗] [sleeping|睡觉] [under|下面] the [chair|椅子]."
 					},
 					{
 						"zh": "“椅子 是 我 的！” 他 说。",
-						"en": "\"That's my chair!\" he said."
+						"en": "\"[That's|是] [my|我 的] [chair|椅子]!\" [he|他] [said|说]."
 					},
 					{
 						"zh": "狗 看 了 看 他，不 高兴 了。",
-						"en": "The dog looked at him and was not happy."
+						"en": "The [dog|狗] [looked at|看 了 看] [him|他] and was [not|不] [happy|高兴]."
 					},
 					{
 						"zh": "张 先生 想 了 想：“好，今天 太 冷 了。”",
-						"en": "Mr. Zhang thought about it. \"All right, it's too cold today.\""
+						"en": "[Mr. Zhang|张 先生] [thought about it|想 了 想]. \"[All right|好], it's [too|太] [cold|冷] [today|今天].\""
 					}
 				]
 			],
@@ -132,101 +132,101 @@
 				[
 					{
 						"zh": "星期+三，张 先生 和 狗 去 商店 买 东西。",
-						"en": "On Wednesday Mr. Zhang and the dog went to the shop to buy things."
+						"en": "On [Wednesday|星期三] [Mr. Zhang|张 先生] [and|和] the [dog|狗] [went to|去] the [shop|商店] to [buy|买] [things|东西]."
 					},
 					{
 						"zh": "他 买 了 水果 和 菜。",
-						"en": "He bought fruit and vegetables."
+						"en": "[He|他] [bought|买] [fruit|水果] [and|和] [vegetables|菜]."
 					},
 					{
 						"zh": "“你 的 狗 很 漂亮！” 一 个 女+人{woman} 说。",
-						"en": "\"Your dog is beautiful!\" said a woman."
+						"en": "\"[Your|你 的] [dog|狗] is [beautiful|漂亮]!\" [said|说] [a|一 个] [woman|女人]."
 					},
 					{
 						"zh": "“它 不 是 我 的 狗。” 张 先生 说。",
-						"en": "\"It isn't my dog,\" said Mr. Zhang."
+						"en": "\"[It|它] [isn't|不 是] [my|我 的] [dog|狗],\" [said|说] [Mr. Zhang|张 先生]."
 					},
 					{
 						"zh": "他 回+家 了。他 的 书 在 商店 里，他 不 知道。",
-						"en": "He went home. His book was still in the shop, and he did not know it."
+						"en": "[He|他] [went home|回家]. [His|他 的] [book|书] [was|在] still [in|里] the [shop|商店], and [he|他] [did not|不] [know|知道] it."
 					}
 				],
 				[
 					{
 						"zh": "星期+四 下午，下雨 了。",
-						"en": "On Thursday afternoon it rained."
+						"en": "On [Thursday|星期四] [afternoon|下午] [it rained|下雨]."
 					},
 					{
 						"zh": "张 先生 在 家 看 电视。",
-						"en": "Mr. Zhang watched TV at home."
+						"en": "[Mr. Zhang|张 先生] [watched|看] [TV|电视] [at|在] [home|家]."
 					},
 					{
 						"zh": "“星期+天，来 吃+饭！” 他 说。",
-						"en": "\"Sunday, come and eat!\" he said."
+						"en": "\"[Sunday|星期天], [come|来] and [eat|吃饭]!\" [he|他] [said|说]."
 					},
 					{
 						"zh": "狗 没+有{did not} 来。",
-						"en": "The dog did not come."
+						"en": "The [dog|狗] [did not|没有] [come|来]."
 					},
 					{
 						"zh": "他 看 了 看 椅子 下面。狗 不 在。",
-						"en": "He looked under the chair. The dog was not there."
+						"en": "[He|他] [looked|看 了 看] [under|下面] the [chair|椅子]. The [dog|狗] [was not there|不 在]."
 					},
 					{
 						"zh": "他 看 了 看 桌子 后面。狗 不 在！",
-						"en": "He looked behind the table. The dog was not there!"
+						"en": "[He|他] [looked|看 了 看] [behind|后面] the [table|桌子]. The [dog|狗] [was not there|不 在]!"
 					},
 					{
 						"zh": "“星期+天！你 在 哪儿？”",
-						"en": "\"Sunday! Where are you?\""
+						"en": "\"[Sunday|星期天]! [Where|哪儿] [are|在] [you|你]?\""
 					}
 				],
 				[
 					{
 						"zh": "张 先生 很 冷，雨 很 大。",
-						"en": "Mr. Zhang was very cold, and the rain was heavy."
+						"en": "[Mr. Zhang|张 先生] was [very|很] [cold|冷], and the [rain|雨] was [heavy|大]."
 					},
 					{
 						"zh": "他 去 商店，狗 不 在 商店。",
-						"en": "He went to the shop. The dog was not at the shop."
+						"en": "[He|他] [went to|去] the [shop|商店]. The [dog|狗] was [not|不] [at|在] the [shop|商店]."
 					},
 					{
 						"zh": "他 去 学校，狗 不 在 学校。",
-						"en": "He went to the school. The dog was not at the school."
+						"en": "[He|他] [went to|去] the [school|学校]. The [dog|狗] was [not|不] [at|在] the [school|学校]."
 					},
 					{
 						"zh": "“你 看见 我 的 狗 了 吗？” 他 说。",
-						"en": "\"Have you seen my dog?\" he said."
+						"en": "\"Have [you|你] [seen|看见] [my|我 的] [dog|狗]?\" [he|他] [said|说]."
 					},
 					{
 						"zh": "“没+有{no}，对不起。”",
-						"en": "\"No, sorry.\""
+						"en": "\"[No|没有], [sorry|对不起].\""
 					}
 				],
 				[
 					{
 						"zh": "六 点，张 先生 回+家 了。",
-						"en": "At six, Mr. Zhang went home."
+						"en": "At [six|六 点], [Mr. Zhang|张 先生] [went home|回家]."
 					},
 					{
 						"zh": "他 家 前面 有 一 只[zhī] 大 狗。",
-						"en": "In front of his home there was a big dog."
+						"en": "[In front of|前面] [his|他] [home|家] [there was|有] [a|一 只] [big|大] [dog|狗]."
 					},
 					{
 						"zh": "狗 前面 有 一 本 书，是 张 先生 的 书！",
-						"en": "In front of the dog was a book. It was Mr. Zhang's book!"
+						"en": "[In front of|前面] the [dog|狗] [was|有] [a|一 本] [book|书]. [It was|是] [Mr. Zhang's|张 先生 的] [book|书]!"
 					},
 					{
 						"zh": "昨天，他 的 书 在 商店 里。",
-						"en": "Yesterday, his book had been in the shop."
+						"en": "[Yesterday|昨天], [his|他 的] [book|书] [had been|在] [in|里] the [shop|商店]."
 					},
 					{
 						"zh": "“你 去 商店 了？这 是 我 的 书！”",
-						"en": "\"You went to the shop? This is my book!\""
+						"en": "\"[You|你] [went to|去] the [shop|商店]? [This|这] [is|是] [my|我 的] [book|书]!\""
 					},
 					{
 						"zh": "张 先生 很 高兴。“好 狗！我 的 好 狗！”",
-						"en": "Mr. Zhang was very happy. \"Good dog! My good dog!\""
+						"en": "[Mr. Zhang|张 先生] was [very|很] [happy|高兴]. \"[Good|好] [dog|狗]! [My|我 的] [good|好] [dog|狗]!\""
 					}
 				]
 			],
@@ -261,93 +261,93 @@
 				[
 					{
 						"zh": "星期+五，天气 很 好。",
-						"en": "On Friday the weather was fine."
+						"en": "On [Friday|星期五] the [weather|天气] was [fine|好]."
 					},
 					{
 						"zh": "张 先生 和 狗 去 看{see, visit} 朋友。",
-						"en": "Mr. Zhang and the dog went to see a friend."
+						"en": "[Mr. Zhang|张 先生] [and|和] the [dog|狗] [went|去] [to see|看] a [friend|朋友]."
 					},
 					{
 						"zh": "“你 不 喜欢 狗。” 朋友 说。",
-						"en": "\"You don't like dogs,\" said the friend."
+						"en": "\"[You|你] [don't|不] [like|喜欢] [dogs|狗],\" [said|说] the [friend|朋友]."
 					},
 					{
 						"zh": "“谁 说 的？” 张 先生 说。",
-						"en": "\"Who says so?\" said Mr. Zhang."
+						"en": "\"[Who|谁] [says so|说 的]?\" [said|说] [Mr. Zhang|张 先生]."
 					}
 				],
 				[
 					{
 						"zh": "星期+六，他 给 狗 买 了 一 件{[clothing]} 衣服。",
-						"en": "On Saturday he bought the dog a coat."
+						"en": "On [Saturday|星期六] [he|他] [bought|买] the [dog|狗] [a|一 件] [coat|衣服]."
 					},
 					{
 						"zh": "狗 不 喜欢 衣服。张 先生 很 喜欢。",
-						"en": "The dog did not like the coat. Mr. Zhang liked it a lot."
+						"en": "The [dog|狗] [did not|不] [like|喜欢] the [coat|衣服]. [Mr. Zhang|张 先生] [liked|喜欢] it [a lot|很]."
 					}
 				],
 				[
 					{
 						"zh": "星期+天 下午，小月 回+来 了。",
-						"en": "On Sunday afternoon, Xiaoyue came back."
+						"en": "On [Sunday|星期天] [afternoon|下午], [Xiaoyue|小月] [came back|回来]."
 					},
 					{
 						"zh": "“爸爸，谢谢 你！你 怎么样？”",
-						"en": "\"Thank you, Dad! How are you?\""
+						"en": "\"[Thank you|谢谢 你], [Dad|爸爸]! [How|怎么样] are [you|你]?\""
 					},
 					{
 						"zh": "“我 很 好。你 坐，喝 茶。”",
-						"en": "\"I'm fine. Sit down, have some tea.\""
+						"en": "\"[I'm|我] [fine|很 好]. [Sit down|坐], [have|喝] some [tea|茶].\""
 					},
 					{
 						"zh": "“我 不 喝 了。星期+天，来，我们 回+家！”",
-						"en": "\"Not for me. Come on, Sunday, let's go home!\""
+						"en": "\"[Not for me|我 不 喝 了]. [Come on|来], [Sunday|星期天], [let's|我们] [go home|回家]!\""
 					},
 					{
 						"zh": "狗 看 小月，看 张 先生。它 坐+下{sit down} 了。",
-						"en": "The dog looked at Xiaoyue and at Mr. Zhang. It sat down."
+						"en": "The [dog|狗] [looked at|看] [Xiaoyue|小月] and at [Mr. Zhang|张 先生]. [It|它] [sat down|坐下]."
 					},
 					{
 						"zh": "“爸爸，它 不 想 回+家！”",
-						"en": "\"Dad, he doesn't want to go home!\""
+						"en": "\"[Dad|爸爸], [he|它] [doesn't|不] [want|想] to [go home|回家]!\""
 					},
 					{
 						"zh": "张 先生 说：“它 喜欢 我 家 的 椅子。”",
-						"en": "Mr. Zhang said, \"He likes my chair.\""
+						"en": "[Mr. Zhang|张 先生] [said|说], \"[He|它] [likes|喜欢] [my|我 家 的] [chair|椅子].\""
 					},
 					{
 						"zh": "“你 喜欢 它 吗？”",
-						"en": "\"Do you like him?\""
+						"en": "\"Do [you|你] [like|喜欢] [him|它]?\""
 					},
 					{
 						"zh": "张 先生 不 说话，喝 了 很 多 茶。",
-						"en": "Mr. Zhang said nothing and drank a lot of tea."
+						"en": "[Mr. Zhang|张 先生] [said nothing|不 说话] and [drank|喝] [a lot of|很 多] [tea|茶]."
 					}
 				],
 				[
 					{
 						"zh": "小月 说：“爸爸，我 的 工作 太 多 了。”",
-						"en": "Xiaoyue said, \"Dad, I have too much work.\""
+						"en": "[Xiaoyue|小月] [said|说], \"[Dad|爸爸], [I|我] have [too|太] [much|多] [work|工作].\""
 					},
 					{
 						"zh": "“星期+天 能 住 在 你 家 吗？”",
-						"en": "\"Can Sunday live at your place?\""
+						"en": "\"[Can|能] [Sunday|星期天] [live|住] [at|在] [your|你] [place|家]?\""
 					},
 					{
 						"zh": "“几 天？”",
-						"en": "\"How many days?\""
+						"en": "\"[How many|几] [days|天]?\""
 					},
 					{
 						"zh": "“很 多 天。很 多 年。”",
-						"en": "\"Many days. Many years.\""
+						"en": "\"[Many|很 多] [days|天]. [Many|很 多] [years|年].\""
 					},
 					{
 						"zh": "“我 不 喜欢 狗。” 张 先生 说。",
-						"en": "\"I don't like dogs,\" said Mr. Zhang."
+						"en": "\"[I|我] [don't|不] [like|喜欢] [dogs|狗],\" [said|说] [Mr. Zhang|张 先生]."
 					},
 					{
 						"zh": "“我 喜欢 这 只[zhī] 狗。”",
-						"en": "\"I like this dog.\""
+						"en": "\"[I|我] [like|喜欢] [this|这 只] [dog|狗].\""
 					}
 				]
 			],

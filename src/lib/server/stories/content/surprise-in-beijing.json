@@ -29,71 +29,71 @@
 				[
 					{
 						"zh": "小雨 今年{this year} 十+九{19} 岁，和 爸爸 妈妈 住 在 一起。",
-						"en": "Xiaoyu is nineteen this year and lives with her parents."
+						"en": "[Xiaoyu|小雨] is [nineteen|十九 岁] [this year|今年] and [lives|住] [with|和] her [parents|爸爸 妈妈]."
 					},
 					{
 						"zh": "她 有 一 个 哥哥，叫 大海。",
-						"en": "She has an older brother called Dahai."
+						"en": "[She|她] [has|有] [an|一 个] [older brother|哥哥] [called|叫] [Dahai|大海]."
 					},
 					{
 						"zh": "大海 在 北京 工作，已经 两 年 没+有{did not} 回+家 了。",
-						"en": "Dahai works in Beijing. He has not been home for two years."
+						"en": "[Dahai|大海] [works|工作] [in|在] [Beijing|北京]. He has [not|没有] [been home|回家] for [two|两] [years|年]."
 					},
 					{
 						"zh": "他 每 个 星期 都 打电话，但是 每 次 都 说：“我 很 忙。”",
-						"en": "He calls every week, but every time he says, \"I'm very busy.\""
+						"en": "[He|他] [calls|打电话] [every|每 个] [week|星期], [but|但是] [every|每] [time|次] he [says|说], \"[I'm|我] [very|很] [busy|忙].\""
 					}
 				],
 				[
 					{
 						"zh": "星期+六 是 哥哥 的 生日。",
-						"en": "Saturday is her brother's birthday."
+						"en": "[Saturday|星期六] [is|是] her [brother's|哥哥 的] [birthday|生日]."
 					},
 					{
 						"zh": "小雨 想：“哥哥 不 能 回+来，但是 我 可以 去 北京！”",
-						"en": "Xiaoyu thinks, \"He can't come back, but I can go to Beijing!\""
+						"en": "[Xiaoyu|小雨] [thinks|想], \"[He|哥哥] [can't|不 能] [come back|回来], [but|但是] [I|我] [can|可以] [go to|去] [Beijing|北京]!\""
 					},
 					{
 						"zh": "“你 一+个+人 去？” 妈妈 问，“火车 要{take} 坐 十 个 小时！”",
-						"en": "\"You're going alone?\" asks her mother. \"The train takes ten hours!\""
+						"en": "\"[You're|你] [going|去] [alone|一个人]?\" [asks|问] her [mother|妈妈]. \"The [train|火车] [takes|要] [ten|十 个] [hours|小时]!\""
 					},
 					{
 						"zh": "“没关系，我 已经 不 是 孩子 了。”",
-						"en": "\"That's all right, I'm not a child anymore.\""
+						"en": "\"[That's all right|没关系], [I'm|我] [not|不 是] a [child|孩子] anymore.\""
 					},
 					{
 						"zh": "“要 告诉 你 哥哥 吗？” 爸爸 问。",
-						"en": "\"Should we tell your brother?\" asks her father."
+						"en": "\"[Should|要] we [tell|告诉] [your|你] [brother|哥哥]?\" [asks|问] her [father|爸爸]."
 					},
 					{
 						"zh": "“别 告诉 他！我 想 让 他 高兴 一下。”",
-						"en": "\"Don't tell him! I want to give him a nice surprise.\""
+						"en": "\"[Don't|别] [tell|告诉] [him|他]! [I|我] [want|想] to give [him|他] a nice surprise.\""
 					}
 				],
 				[
 					{
 						"zh": "星期+五 早上，小雨 去 买 票。",
-						"en": "On Friday morning, Xiaoyu goes to buy a ticket."
+						"en": "On [Friday|星期五] [morning|早上], [Xiaoyu|小雨] [goes|去] to [buy|买] a [ticket|票]."
 					},
 					{
 						"zh": "“您 好，我 要 一 张 去 北京 的 票，今天 晚上 的。”",
-						"en": "\"Hello, I'd like a ticket to Beijing, for this evening.\""
+						"en": "\"[Hello|您 好], [I'd|我] [like|要] [a|一 张] [ticket|票] [to|去] [Beijing|北京], for [this|今天] [evening|晚上].\""
 					},
 					{
 						"zh": "“二+百{200} 三+十{30} 元。”",
-						"en": "\"Two hundred and thirty yuan.\""
+						"en": "\"[Two hundred|二百] and [thirty|三十] [yuan|元].\""
 					},
 					{
 						"zh": "“能 便宜 一点儿 吗？我 是 学生。”",
-						"en": "\"Can it be a little cheaper? I'm a student.\""
+						"en": "\"[Can|能] it be [a little|一点儿] [cheaper|便宜]? [I'm|我 是] a [student|学生].\""
 					},
 					{
 						"zh": "“学生 票 一+百{100} 二+十{20} 元。”",
-						"en": "\"A student ticket is a hundred and twenty.\""
+						"en": "\"A [student|学生] [ticket|票] is [a hundred|一百] and [twenty|二十].\""
 					},
 					{
 						"zh": "“太 好 了！”",
-						"en": "\"Great!\""
+						"en": "\"[Great|太 好 了]!\""
 					}
 				]
 			],
@@ -124,77 +124,77 @@
 				[
 					{
 						"zh": "晚上 八 点，火车 开 了。",
-						"en": "At eight in the evening, the train leaves."
+						"en": "At [eight|八 点] in the [evening|晚上], the [train|火车] [leaves|开]."
 					},
 					{
 						"zh": "小雨 的 旁边 坐+着{sitting} 一 个 女人，她 姓 刘。",
-						"en": "Next to Xiaoyu sits a woman. Her name is Liu."
+						"en": "[Next to|旁边] [Xiaoyu|小雨] [sits|坐着] [a|一 个] [woman|女人]. [Her|她] [name is|姓] [Liu|刘]."
 					},
 					{
 						"zh": "“你 去 北京 旅游 吗？” 刘 小姐 问。",
-						"en": "\"Are you going to Beijing as a tourist?\" asks Miss Liu."
+						"en": "\"Are [you|你] [going to|去] [Beijing|北京] [as a tourist|旅游]?\" [asks|问] [Miss Liu|刘 小姐]."
 					},
 					{
 						"zh": "“不 是，我 去 看{see, visit} 我 哥哥。明天 是 他 的 生日。”",
-						"en": "\"No, I'm going to see my brother. Tomorrow is his birthday.\""
+						"en": "\"[No|不 是], [I'm|我] [going|去] to [see|看] [my|我] [brother|哥哥]. [Tomorrow|明天] [is|是] [his|他 的] [birthday|生日].\""
 					},
 					{
 						"zh": "“他 知道 你 来 吗？”",
-						"en": "\"Does he know you're coming?\""
+						"en": "\"Does [he|他] [know|知道] [you're|你] [coming|来]?\""
 					},
 					{
 						"zh": "“不 知道！” 小雨 笑+着 说。",
-						"en": "\"No!\" says Xiaoyu with a smile."
+						"en": "\"[No|不 知道]!\" [says|说] [Xiaoyu|小雨] [with a smile|笑着]."
 					}
 				],
 				[
 					{
 						"zh": "刘 小姐 也 笑 了：“我 希望 我 也 有 一 个 这么 好 的 妹妹。”",
-						"en": "Miss Liu laughs too. \"I wish I had such a good little sister.\""
+						"en": "[Miss Liu|刘 小姐] [laughs|笑] [too|也]. \"[I|我] [wish|希望] [I|我] [had|有] [such|这么] [a|一 个] [good|好] [little sister|妹妹].\""
 					},
 					{
 						"zh": "“您 去 北京 做 什么？”",
-						"en": "\"What are you going to do in Beijing?\""
+						"en": "\"[What|什么] are [you|您] [going|去] to [do|做] in [Beijing|北京]?\""
 					},
 					{
 						"zh": "“我 去 找 新 工作。我 有点儿 怕{be afraid}。”",
-						"en": "\"I'm going to look for a new job. I'm a little afraid.\""
+						"en": "\"[I'm|我] [going|去] to [look for|找] a [new|新] [job|工作]. [I'm|我] [a little|有点儿] [afraid|怕].\""
 					},
 					{
 						"zh": "“您 别 怕{be afraid}，北京 有 很 多 公司。”",
-						"en": "\"Don't be, there are lots of companies in Beijing.\""
+						"en": "\"[Don't be|别 怕], [there are|有] [lots of|很 多] [companies|公司] in [Beijing|北京].\""
 					},
 					{
 						"zh": "刘 小姐 给 小雨 一 个 苹果，小雨 给 她 一 个 鸡蛋。",
-						"en": "Miss Liu gives Xiaoyu an apple, and Xiaoyu gives her an egg."
+						"en": "[Miss Liu|刘 小姐] [gives|给] [Xiaoyu|小雨] [an|一 个] [apple|苹果], and [Xiaoyu|小雨] [gives|给] [her|她] [an|一 个] [egg|鸡蛋]."
 					}
 				],
 				[
 					{
 						"zh": "外面 很 黑，什么{anything} 都 看 不 见{see}。",
-						"en": "It is dark outside, and nothing can be seen."
+						"en": "It is [dark|黑] [outside|外面], and [nothing can be seen|什么 都 看 不 见]."
 					},
 					{
 						"zh": "小雨 觉得 很 累，但是 睡 不 着[zháo]{fall asleep}。",
-						"en": "Xiaoyu is tired, but she cannot fall asleep."
+						"en": "[Xiaoyu|小雨] is [tired|累], [but|但是] she [cannot fall asleep|睡 不 着]."
 					},
 					{
 						"zh": "她 想：“哥哥 看见 我，第一 句{sentence} 话{words} 会 说 什么？”",
-						"en": "She thinks, \"When he sees me, what will be the first thing he says?\""
+						"en": "[She|她] [thinks|想], \"When [he|哥哥] [sees|看见] [me|我], [what|什么] [will|会] be the [first|第一] [thing|句 话] he [says|说]?\""
 					}
 				],
 				[
 					{
 						"zh": "早上 六 点，到 北京 了。",
-						"en": "At six in the morning, they arrive in Beijing."
+						"en": "At [six|六 点] in the [morning|早上], they [arrive in|到] [Beijing|北京]."
 					},
 					{
 						"zh": "“再见！” 刘 小姐 说，“这 是 我 的 手机 号，有 事情 就 给 我 打电话。”",
-						"en": "\"Goodbye!\" says Miss Liu. \"This is my phone number. Call me if anything comes up.\""
+						"en": "\"[Goodbye|再见]!\" [says|说] [Miss Liu|刘 小姐]. \"[This|这] [is|是] [my|我 的] [phone|手机] [number|号]. [Call|打电话] [me|给 我] if [anything comes up|有 事情].\""
 					},
 					{
 						"zh": "“谢谢 您！希望 您 找+到 好 工作！”",
-						"en": "\"Thank you! I hope you find a good job!\""
+						"en": "\"[Thank you|谢谢 您]! I [hope|希望] [you|您] [find|找到] a [good|好] [job|工作]!\""
 					}
 				]
 			],
@@ -229,83 +229,83 @@
 				[
 					{
 						"zh": "北京 真 大！车 很 多，人 也 很 多。",
-						"en": "Beijing is really big! So many cars, so many people."
+						"en": "[Beijing|北京] is [really|真] [big|大]! [So many|很 多] [cars|车], [so many|很 多] [people|人]."
 					},
 					{
 						"zh": "小雨 先{first} 去 买 生日 礼物{present}。",
-						"en": "First, Xiaoyu goes to buy a birthday present."
+						"en": "[First|先], [Xiaoyu|小雨] [goes|去] to [buy|买] a [birthday|生日] [present|礼物]."
 					},
 					{
 						"zh": "“这 件 黑 的 衣服 多少 钱？”",
-						"en": "\"How much is this black jacket?\""
+						"en": "\"[How much|多少 钱] is [this|这 件] [black|黑] [jacket|衣服]?\""
 					},
 					{
 						"zh": "“三+百{300}。”",
-						"en": "\"Three hundred.\""
+						"en": "\"[Three hundred|三百].\""
 					},
 					{
 						"zh": "“太 贵 了！那 件 白 的 呢{[question]}？”",
-						"en": "\"Too expensive! And that white one?\""
+						"en": "\"[Too|太] [expensive|贵]! And [that|那 件] [white one|白 的]?\""
 					},
 					{
 						"zh": "“那 件 便宜，一+百{100} 五+十{50}。”",
-						"en": "\"That one is cheap, a hundred and fifty.\""
+						"en": "\"[That one|那 件] is [cheap|便宜], [a hundred|一百] and [fifty|五十].\""
 					},
 					{
 						"zh": "小雨 买 了 白 的。",
-						"en": "Xiaoyu buys the white one."
+						"en": "[Xiaoyu|小雨] [buys|买] the [white one|白 的]."
 					}
 				],
 				[
 					{
 						"zh": "哥哥 家 离 火车站 很 远，她 坐 了 一 个 小时 的 公共汽车。",
-						"en": "Her brother lives far from the station. She rides the bus for an hour."
+						"en": "Her [brother|哥哥] lives [far|远] [from|离] the [station|火车站]. [She|她] [rides|坐] the [bus|公共汽车] for [an|一 个] [hour|小时]."
 					},
 					{
 						"zh": "十 点，她 到 了。她 的 心{heart} 跳{beat} 得 很 快。",
-						"en": "At ten she is there. Her heart is beating fast."
+						"en": "At [ten|十 点] [she|她] [is there|到 了]. [Her|她 的] [heart|心] is [beating|跳] [fast|快]."
 					},
 					{
 						"zh": "她 准备 好 了，要 说：“生日 快乐！”",
-						"en": "She is ready to say, \"Happy birthday!\""
+						"en": "[She|她] is [ready|准备 好] to [say|说], \"[Happy|快乐] [birthday|生日]!\""
 					},
 					{
 						"zh": "但是 没+有{there is no} 人 开+门。",
-						"en": "But nobody opens the door."
+						"en": "[But|但是] [nobody|没有 人] [opens the door|开门]."
 					},
 					{
 						"zh": "小雨 等 了 半{half} 个 小时，哥哥 还 没 回+来。",
-						"en": "Xiaoyu waits half an hour. Her brother is still not back."
+						"en": "[Xiaoyu|小雨] [waits|等] [half an|半 个] [hour|小时]. Her [brother|哥哥] is [still|还] [not|没] [back|回来]."
 					}
 				],
 				[
 					{
 						"zh": "旁边 的 门 开 了，一 个 男人 走+出+来{come out}。",
-						"en": "The door next to it opens, and a man comes out."
+						"en": "The [door|门] [next to it|旁边] [opens|开], and [a|一 个] [man|男人] [comes out|走出来]."
 					},
 					{
 						"zh": "“你 找 大海 吗？他 不 在。”",
-						"en": "\"Are you looking for Dahai? He's not here.\""
+						"en": "\"Are [you|你] [looking for|找] [Dahai|大海]? [He's|他] [not|不] [here|在].\""
 					},
 					{
 						"zh": "“他 去 上班 了 吗？今天 是 星期+六！”",
-						"en": "\"Has he gone to work? It's Saturday!\""
+						"en": "\"Has [he|他] [gone|去] [to work|上班]? [It's|今天 是] [Saturday|星期六]!\""
 					},
 					{
 						"zh": "“不 是。他 今天 早上 去 机场 了。”",
-						"en": "\"No. He went to the airport this morning.\""
+						"en": "\"[No|不 是]. [He|他] [went to|去] the [airport|机场] [this|今天] [morning|早上].\""
 					},
 					{
 						"zh": "“机场？他 去 哪儿 了？”",
-						"en": "\"The airport? Where did he go?\""
+						"en": "\"The [airport|机场]? [Where|哪儿] did [he|他] [go|去]?\""
 					},
 					{
 						"zh": "“他 说，他 要 回+家 看{see, visit} 爸爸、妈妈 和 妹妹。”",
-						"en": "\"He said he was going home to see his parents and his sister.\""
+						"en": "\"[He|他] [said|说] [he|他] [was|要] [going home|回家] to [see|看] his [parents|爸爸 妈妈] [and|和] his [sister|妹妹].\""
 					},
 					{
 						"zh": "小雨 不 知道 该[gāi]{should} 笑 还是{or} 该[gāi]{should} 哭{cry}。",
-						"en": "Xiaoyu doesn't know whether to laugh or cry."
+						"en": "[Xiaoyu|小雨] [doesn't|不] [know|知道] whether [to|该] [laugh|笑] [or|还是] [cry|哭]."
 					}
 				]
 			],
@@ -336,111 +336,111 @@
 				[
 					{
 						"zh": "这+时候，小雨 的 手机 响{ring} 了。是 妈妈。",
-						"en": "Just then, Xiaoyu's phone rings. It is her mother."
+						"en": "[Just then|这时候], [Xiaoyu's|小雨 的] [phone|手机] [rings|响]. [It is|是] her [mother|妈妈]."
 					},
 					{
 						"zh": "“小雨，你 知道 谁 在 我们 家 吗？”",
-						"en": "\"Xiaoyu, do you know who is in our house?\""
+						"en": "\"[Xiaoyu|小雨], do [you|你] [know|知道] [who|谁] [is in|在] [our|我们] [house|家]?\""
 					},
 					{
 						"zh": "“我 知道！是 哥哥！”",
-						"en": "\"I know! It's him!\""
+						"en": "\"[I|我] [know|知道]! [It's|是] [him|哥哥]!\""
 					},
 					{
 						"zh": "“你 怎么{how come} 知道？”",
-						"en": "\"How do you know?\""
+						"en": "\"[How|怎么] do [you|你] [know|知道]?\""
 					},
 					{
 						"zh": "“因为 我 在 他 家 的 门 外！”",
-						"en": "\"Because I'm standing outside his door!\""
+						"en": "\"[Because|因为] [I'm|我] standing [outside|外] [his|他] [door|门]!\""
 					}
 				],
 				[
 					{
 						"zh": "电话 里 有人 在{is ...ing} 笑，笑 了 很 长 时间。",
-						"en": "Somebody on the phone is laughing, laughing for a long time."
+						"en": "[Somebody|有人] [on|里] the [phone|电话] [is|在] [laughing|笑], [laughing|笑] for [a long time|很 长 时间]."
 					},
 					{
 						"zh": "“妹妹！” 是 大海，“你 为什么 不 告诉 我？”",
-						"en": "\"Little sister!\" It's Dahai. \"Why didn't you tell me?\""
+						"en": "\"[Little sister|妹妹]!\" [It's|是] [Dahai|大海]. \"[Why|为什么] [didn't|不] [you|你] [tell|告诉] [me|我]?\""
 					},
 					{
 						"zh": "“你 为什么 不 告诉 我+们？”",
-						"en": "\"Why didn't you tell us?\""
+						"en": "\"[Why|为什么] [didn't|不] [you|你] [tell|告诉] [us|我们]?\""
 					},
 					{
 						"zh": "“我 想 让 你们 高兴 一下。”",
-						"en": "\"I wanted to give you all a nice surprise.\""
+						"en": "\"[I|我] [wanted|想] to give [you all|你们] a nice surprise.\""
 					},
 					{
 						"zh": "“我 也 是！”",
-						"en": "\"Me too!\""
+						"en": "\"[Me|我] [too|也 是]!\""
 					},
 					{
 						"zh": "两 个 人 都 笑 了。",
-						"en": "They both laugh."
+						"en": "[They|两 个 人] [both|都] [laugh|笑]."
 					}
 				],
 				[
 					{
 						"zh": "“你 别 走{leave}！” 大海 说，“我 买 今天 下午 的 飞机 票。”",
-						"en": "\"Don't go anywhere!\" says Dahai. \"I'll buy a plane ticket for this afternoon.\""
+						"en": "\"[Don't|别] [go anywhere|走]!\" [says|说] [Dahai|大海]. \"[I'll|我] [buy|买] a [plane|飞机] [ticket|票] for [this|今天] [afternoon|下午].\""
 					},
 					{
 						"zh": "“你 刚{just} 到 家！”",
-						"en": "\"You've only just got home!\""
+						"en": "\"[You've|你] [only just|刚] [got|到] [home|家]!\""
 					},
 					{
 						"zh": "“妈妈 说，她 和 爸爸 也 想 去 北京。”",
-						"en": "\"Mom says she and Dad want to come to Beijing too.\""
+						"en": "\"[Mom|妈妈] [says|说] [she|她] [and|和] [Dad|爸爸] [want|想] to [come to|去] [Beijing|北京] [too|也].\""
 					},
 					{
 						"zh": "“现在 吗？”",
-						"en": "\"Now?\""
+						"en": "\"[Now|现在]?\""
 					},
 					{
 						"zh": "“他们 正在 穿 衣服！”",
-						"en": "\"They're getting dressed!\""
+						"en": "\"[They're|他们 正在] [getting dressed|穿 衣服]!\""
 					}
 				],
 				[
 					{
 						"zh": "晚上 九 点，小雨 在 机场 等 他们。",
-						"en": "At nine in the evening, Xiaoyu is waiting for them at the airport."
+						"en": "At [nine|九 点] in the [evening|晚上], [Xiaoyu|小雨] is [waiting for|等] [them|他们] [at|在] the [airport|机场]."
 					},
 					{
 						"zh": "哥哥 第一 个 走+出+来{come out}，后面 是 爸爸 和 妈妈。",
-						"en": "Her brother comes out first, and behind him are Dad and Mom."
+						"en": "Her [brother|哥哥] [comes out|走出来] [first|第一 个], and [behind|后面] him [are|是] [Dad|爸爸] [and|和] [Mom|妈妈]."
 					},
 					{
 						"zh": "大海 看见 妹妹，第一 句{sentence} 话{words} 是：“你 长[zhǎng]+高{grow taller} 了！”",
-						"en": "When Dahai sees his sister, the first thing he says is, \"You've grown!\""
+						"en": "When [Dahai|大海] [sees|看见] his [sister|妹妹], the [first|第一] [thing|句 话] he says [is|是], \"[You've|你] [grown|长高]!\""
 					},
 					{
 						"zh": "“生日 快乐，哥哥！” 小雨 给 他 那 件 白 衣服。",
-						"en": "\"Happy birthday, big brother!\" Xiaoyu gives him the white jacket."
+						"en": "\"[Happy|快乐] [birthday|生日], [big brother|哥哥]!\" [Xiaoyu|小雨] [gives|给] [him|他] [the|那 件] [white|白] [jacket|衣服]."
 					},
 					{
 						"zh": "大海 穿+上{put on} 新 衣服，大家 都 说 好看{good-looking}。",
-						"en": "Dahai puts on his new clothes, and everyone says he looks good."
+						"en": "[Dahai|大海] [puts on|穿上] his [new|新] [clothes|衣服], and [everyone|大家] [says|说] he [looks good|好看]."
 					}
 				],
 				[
 					{
 						"zh": "外面 开始 下{fall} 雪 了。",
-						"en": "Outside, it begins to snow."
+						"en": "[Outside|外面], it [begins|开始] to [snow|下 雪]."
 					},
 					{
 						"zh": "这 是 他们 第一 次 一起 在 北京 看 雪。",
-						"en": "It is the first time they have watched the snow in Beijing together."
+						"en": "[It|这] [is|是] the [first|第一] [time|次] [they|他们] have [watched|看] the [snow|雪] [in|在] [Beijing|北京] [together|一起]."
 					},
 					{
 						"zh": "“明年{next year}，” 大海 说，“我 回+家 以前{before}，一定{definitely} 先{first} 打电话。”",
-						"en": "\"Next year,\" says Dahai, \"before I come home, I'll definitely call first.\""
+						"en": "\"[Next year|明年],\" [says|说] [Dahai|大海], \"[before|以前] [I|我] [come home|回家], I'll [definitely|一定] [call|打电话] [first|先].\""
 					},
 					{
 						"zh": "“好，” 小雨 笑+着 说，“我 也 是。”",
-						"en": "\"Good,\" says Xiaoyu with a smile. \"Me too.\""
+						"en": "\"[Good|好],\" [says|说] [Xiaoyu|小雨] [with a smile|笑着]. \"[Me|我] [too|也 是].\""
 					}
 				]
 			],

@@ -10,8 +10,12 @@
  *
  * Every word is looked up in the vocabulary, then in the lexicon (names, default meanings,
  * everyday words the HSK lists leave out).
+ *
+ * Markup of the translation, linking English to the Chinese words it stands for:
+ *   The [cat|猫] is [very|很] [small|小].
+ *   She [came to see|来 看] me.
  */
-import type { StoryToken, StoryVocab } from '#lib/stories.js';
+import type { MixPart, StoryToken, StoryVocab } from '#lib/stories.js';
 
 export type LexiconEntry = {
 	pinyin?: string;
@@ -162,4 +166,40 @@ export function parseSentence(markup: string, vocab: VocabIndex, lexicon: Lexico
 	}
 	if (opening) throw new StoryMarkupError(`Dangling punctuation "${opening}"`);
 	return tokens;
+}
+
+/** Splits a translation into plain text and pieces linked to tokens of the Chinese sentence. */
+export function parseTranslation(
+	markup: string,
+	tokens: Pick<StoryToken, 'text'>[]
+): { english: string; mix: MixPart[] } {
+	const used = new Set<number>();
+	const isFree = (index: number, word: string) => tokens[index]?.text === word && !used.has(index);
+	const findTokens = (words: string[]) => {
+		// Words that stand together first: in 下 个 月 有 一 个 比赛, 一 个 is not the first 个
+		const start = tokens.findIndex((_, i) => words.every((word, n) => isFree(i + n, word)));
+		const found = words.map((word, n) => {
+			const index = start >= 0 ? start + n : tokens.findIndex((_, i) => isFree(i, word));
+			if (index === -1) throw new StoryMarkupError(`No (further) "${word}" to link to`);
+			used.add(index);
+			return index;
+		});
+		return found;
+	};
+
+	const mix: MixPart[] = [];
+	// Odd pieces are the ones in brackets
+	markup.split(/\[([^\]]*)\]/).forEach((piece, i) => {
+		if (i % 2 === 0) {
+			if (/[[\]|]/.test(piece)) throw new StoryMarkupError(`Stray bracket in "${piece}"`);
+			if (piece) mix.push({ text: piece, tokens: [] });
+			return;
+		}
+		const [text, words, ...rest] = piece.split('|');
+		if (!text.trim() || text !== text.trim() || !words?.trim() || rest.length > 0) {
+			throw new StoryMarkupError(`Malformed link "[${piece}]"`);
+		}
+		mix.push({ text, tokens: findTokens(words.trim().split(/\s+/)) });
+	});
+	return { english: mix.map((part) => part.text).join(''), mix };
 }

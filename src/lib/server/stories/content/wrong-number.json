@@ -21,145 +21,145 @@
 				[
 					{
 						"zh": "李明 是 学生，他 在 北京 学习。",
-						"en": "Li Ming was a student in Beijing."
+						"en": "[Li Ming|李明] [was|是] a [student|学生] [in|在] [Beijing|北京]."
 					},
 					{
 						"zh": "今天 是 星期+日，他 一+个+人{alone} 在 家。",
-						"en": "It was Sunday, and he was home alone."
+						"en": "[It|今天] [was|是] [Sunday|星期日], and [he|他] was [home|在 家] [alone|一个人]."
 					},
 					{
 						"zh": "下午 五 点，他 的 电话 响 了。",
-						"en": "At five in the afternoon, his phone rang."
+						"en": "At [five|五 点] in the [afternoon|下午], [his|他 的] [phone|电话] [rang|响]."
 					}
 				],
 				[
 					{
 						"zh": "“喂？”",
-						"en": "\"Hello?\""
+						"en": "\"[Hello|喂]?\""
 					},
 					{
 						"zh": "“喂，儿子！是 妈妈！你 今天 不 回+家 吃+饭 吗？”",
-						"en": "\"Hello, son! It's Mom! Aren't you coming home for dinner today?\""
+						"en": "\"[Hello|喂], [son|儿子]! [It's|是] [Mom|妈妈]! [Aren't|不] [you|你] [coming home|回家] [for dinner|吃饭] [today|今天]?\""
 					},
 					{
 						"zh": "“对不起，您 是 谁？”",
-						"en": "\"Sorry, who is this?\""
+						"en": "\"[Sorry|对不起], [who|谁] [is|是] [this|您]?\""
 					},
 					{
 						"zh": "“我 是 谁？我 是 你 妈妈！”",
-						"en": "\"Who am I? I'm your mother!\""
+						"en": "\"[Who|谁] [am|是] [I|我]? [I'm|我 是] [your|你] [mother|妈妈]!\""
 					},
 					{
 						"zh": "“您 不 是 我 妈妈。我 妈妈 不 在 北京。”",
-						"en": "\"You're not my mother. My mother isn't in Beijing.\""
+						"en": "\"[You're|您] [not|不 是] [my|我] [mother|妈妈]. [My|我] [mother|妈妈] [isn't|不] [in|在] [Beijing|北京].\""
 					},
 					{
 						"zh": "“大中，你 怎么{how come} 不 认识 妈妈 了？”",
-						"en": "\"Dazhong, how come you don't know your own mother anymore?\""
+						"en": "\"[Dazhong|大中], [how come|怎么] [you|你] [don't|不] [know|认识] your own [mother|妈妈] anymore?\""
 					},
 					{
 						"zh": "“我 不 叫 大中，我 叫 李明。”",
-						"en": "\"My name isn't Dazhong, it's Li Ming.\""
+						"en": "\"[My|我] [name isn't|不 叫] [Dazhong|大中], [it's|我 叫] [Li Ming|李明].\""
 					}
 				],
 				[
 					{
 						"zh": "她 不 说话 了。",
-						"en": "She stopped talking."
+						"en": "[She|她] [stopped talking|不 说话 了]."
 					},
 					{
 						"zh": "“对不起！” 她 说，“我 打+错{dial wrongly} 电话 了。”",
-						"en": "\"I'm sorry!\" she said. \"I've got the wrong number.\""
+						"en": "\"[I'm sorry|对不起]!\" [she|她] [said|说]. \"[I've|我] [got the wrong number|打错 电话 了].\""
 					},
 					{
 						"zh": "“没关系。” 李明 说。",
-						"en": "\"It's all right,\" said Li Ming."
+						"en": "\"[It's all right|没关系],\" [said|说] [Li Ming|李明]."
 					},
 					{
 						"zh": "“李明，你 是 学生 吗？”",
-						"en": "\"Li Ming, are you a student?\""
+						"en": "\"[Li Ming|李明], [are|是] [you|你] a [student|学生]?\""
 					},
 					{
 						"zh": "“是，我 是 学生。”",
-						"en": "\"Yes, I'm a student.\""
+						"en": "\"[Yes|是], [I'm|我 是] a [student|学生].\""
 					},
 					{
 						"zh": "“你 今天 吃 什么？”",
-						"en": "\"What are you eating today?\""
+						"en": "\"[What|什么] are [you|你] [eating|吃] [today|今天]?\""
 					},
 					{
 						"zh": "李明 看 桌子。桌子 上 有 一 个 苹果。",
-						"en": "Li Ming looked at the table. On the table there was one apple."
+						"en": "[Li Ming|李明] [looked at|看] the [table|桌子]. [On|上] the [table|桌子] [there was|有] [one|一 个] [apple|苹果]."
 					},
 					{
 						"zh": "“我 吃…… 水果。”",
-						"en": "\"I'm having... fruit.\""
+						"en": "\"[I'm|我] [having|吃]... [fruit|水果].\""
 					},
 					{
 						"zh": "“水果？今天 很 冷，你 吃 水果？”",
-						"en": "\"Fruit? It's so cold today, and you're eating fruit?\""
+						"en": "\"[Fruit|水果]? It's [so|很] [cold|冷] [today|今天], and [you're|你] [eating|吃] [fruit|水果]?\""
 					}
 				],
 				[
 					{
 						"zh": "她 说：“你 来 我 家 吃+饭！我 做 了 很 多 菜。”",
-						"en": "She said, \"Come to my home for dinner! I've made lots of dishes.\""
+						"en": "[She|她] [said|说], \"[Come|来] to [my|我] [home|家] [for dinner|吃饭]! [I've|我] [made|做] [lots of|很 多] [dishes|菜].\""
 					},
 					{
 						"zh": "“我？我 不 是 您 的 儿子。”",
-						"en": "\"Me? I'm not your son.\""
+						"en": "\"[Me|我]? [I'm|我] [not|不 是] [your|您 的] [son|儿子].\""
 					},
 					{
 						"zh": "“我 知道！大中 没+有 来，他 今天 在{is ...ing} 工作。”",
-						"en": "\"I know! Dazhong hasn't come, he's working today.\""
+						"en": "\"[I|我] [know|知道]! [Dazhong|大中] [hasn't|没有] [come|来], [he's|他] [working|在 工作] [today|今天].\""
 					},
 					{
 						"zh": "“你 妈妈 不 在 北京，我 的 儿子 不 在 家。”",
-						"en": "\"Your mother isn't in Beijing, and my son isn't home.\""
+						"en": "\"[Your|你] [mother|妈妈] [isn't|不] [in|在] [Beijing|北京], and [my|我 的] [son|儿子] [isn't|不] [home|在 家].\""
 					},
 					{
 						"zh": "“你 说，这 些 菜 谁 吃？”",
-						"en": "\"So tell me, who is going to eat all this food?\""
+						"en": "\"So [tell me|你 说], [who|谁] is going to [eat|吃] [all this|这 些] [food|菜]?\""
 					}
 				],
 				[
 					{
 						"zh": "李明 想 了 想。",
-						"en": "Li Ming thought about it."
+						"en": "[Li Ming|李明] [thought about it|想 了 想]."
 					},
 					{
 						"zh": "“您 家 在 哪儿？”",
-						"en": "\"Where do you live?\""
+						"en": "\"[Where|哪儿] do [you|您] [live|家 在]?\""
 					},
 					{
 						"zh": "“在 北京 医院 后面。你 能 坐 出租车 来 吗？”",
-						"en": "\"Behind Beijing Hospital. Can you come by taxi?\""
+						"en": "\"[Behind|后面] [Beijing|北京] [Hospital|医院]. [Can|能] [you|你] [come|来] [by|坐] [taxi|出租车]?\""
 					},
 					{
 						"zh": "“能！”",
-						"en": "\"I can!\""
+						"en": "\"[I can|能]!\""
 					}
 				],
 				[
 					{
 						"zh": "六 点，李明 到 了。",
-						"en": "At six, Li Ming arrived."
+						"en": "At [six|六 点], [Li Ming|李明] [arrived|到]."
 					},
 					{
 						"zh": "桌子 上 有 六 个 菜，有 米饭，有 茶。",
-						"en": "On the table there were six dishes, rice and tea."
+						"en": "[On|上] the [table|桌子] [there were|有] [six|六 个] [dishes|菜], [rice|米饭] and [tea|茶]."
 					},
 					{
 						"zh": "“喝 茶！吃 菜！” 她 很 高兴。",
-						"en": "\"Drink some tea! Eat!\" She was very happy."
+						"en": "\"[Drink|喝] some [tea|茶]! [Eat|吃 菜]!\" [She|她] was [very|很] [happy|高兴]."
 					},
 					{
 						"zh": "李明 吃 了 很 多。",
-						"en": "Li Ming ate a lot."
+						"en": "[Li Ming|李明] [ate|吃] [a lot|很 多]."
 					},
 					{
 						"zh": "他 说：“谢谢 您！我 能 叫{call} 您 ‘北京 妈妈’ 吗？”",
-						"en": "He said, \"Thank you! Can I call you 'Beijing Mom'?\""
+						"en": "[He|他] [said|说], \"[Thank you|谢谢 您]! [Can|能] [I|我] [call|叫] [you|您] '[Beijing|北京] [Mom|妈妈]'?\""
 					}
 				]
 			],

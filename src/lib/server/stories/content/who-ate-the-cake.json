@@ -33,59 +33,59 @@
 				[
 					{
 						"zh": "今天 是 张 经理 的 生日。",
-						"en": "Today is Manager Zhang's birthday."
+						"en": "[Today|今天] [is|是] [Manager Zhang's|张 经理 的] [birthday|生日]."
 					},
 					{
 						"zh": "同事+们 昨天 下班{after work} 以前 买 了 一 个 大 蛋糕，放 在 办公室 的 冰箱 里。",
-						"en": "Yesterday before leaving, his colleagues bought a big cake and put it in the office refrigerator."
+						"en": "[Yesterday|昨天] [before|以前] [leaving|下班], his [colleagues|同事们] [bought|买] [a|一 个] [big|大] [cake|蛋糕] and [put|放 在] it [in|里] the [office|办公室] [refrigerator|冰箱]."
 					},
 					{
 						"zh": "这 件 事 只有{only} 三 个 人 知道：小林、老马 和 安娜。",
-						"en": "Only three people know about it: Xiao Lin, Lao Ma and Anna."
+						"en": "[Only|只有] [three|三 个] [people|人] [know about|知道] [it|这 件 事]: [Xiao Lin|小林], [Lao Ma|老马] [and|和] [Anna|安娜]."
 					},
 					{
 						"zh": "早上 九 点，安娜 打开 冰箱，突然 大声 地 叫{shout} 了 起来{[start to]}。",
-						"en": "At nine in the morning, Anna opens the refrigerator and lets out a scream."
+						"en": "At [nine|九 点] in the [morning|早上], [Anna|安娜] [opens|打开] the [refrigerator|冰箱] and [lets out a scream|大声 地 叫]."
 					},
 					{
 						"zh": "“蛋糕 呢{[and...?]}？蛋糕 不见 了！”",
-						"en": "\"Where's the cake? The cake is gone!\""
+						"en": "\"Where's the [cake|蛋糕]? The [cake|蛋糕] [is gone|不见 了]!\""
 					},
 					{
 						"zh": "冰箱 里 只 有 一 个 盘子，盘子 上 还 有 一点儿 奶油{cream}。",
-						"en": "In the refrigerator there is only a plate, with a little cream on it."
+						"en": "[In|里] the [refrigerator|冰箱] [there is|有] [only|只] [a|一 个] [plate|盘子], [with|有] [a little|一点儿] [cream|奶油] [on|上] [it|盘子]."
 					}
 				],
 				[
 					{
 						"zh": "小林 走+过来{come over}。她 最 喜欢 看 关于 警察{police} 的 故事。",
-						"en": "Xiao Lin comes over. She loves detective stories."
+						"en": "[Xiao Lin|小林] [comes over|走过来]. [She|她] [loves|最 喜欢] [detective|警察] [stories|故事]."
 					},
 					{
 						"zh": "“谁 都 别 动{move}！” 她 说，“这 件 事情 我 来 解决。”",
-						"en": "\"Nobody move!\" she says. \"I'll solve this.\""
+						"en": "\"[Nobody|谁 都 别] [move|动]!\" [she|她] [says|说]. \"[I'll|我 来] [solve|解决] [this|这 件 事情].\""
 					},
 					{
 						"zh": "“好吧{all right}，” 老马 说，“但是 要 快 一点儿。下午 三 点 我们 要 给 经理 过{celebrate} 生日。”",
-						"en": "\"All right,\" says Lao Ma, \"but be quick. We're celebrating the manager's birthday at three.\""
+						"en": "\"[All right|好吧],\" [says|说] [Lao Ma|老马], \"[but|但是] be [quick|快 一点儿]. [We're|我们] [celebrating|过] the [manager's|经理] [birthday|生日] at [three|三 点].\""
 					}
 				],
 				[
 					{
 						"zh": "小林 先 检查 了 冰箱，然后 检查 了 盘子。",
-						"en": "First Xiao Lin examines the refrigerator, then the plate."
+						"en": "[First|先] [Xiao Lin|小林] [examines|检查] the [refrigerator|冰箱], [then|然后] the [plate|盘子]."
 					},
 					{
 						"zh": "“盘子 旁边 有 一 双 筷子。” 她 说，“很 奇怪。”",
-						"en": "\"There's a pair of chopsticks next to the plate,\" she says. \"Very odd.\""
+						"en": "\"[There's|有] [a pair of|一 双] [chopsticks|筷子] [next to|旁边] the [plate|盘子],\" [she|她] [says|说]. \"[Very|很] [odd|奇怪].\""
 					},
 					{
 						"zh": "“为什么 奇怪？”",
-						"en": "\"Why is that odd?\""
+						"en": "\"[Why|为什么] is that [odd|奇怪]?\""
 					},
 					{
 						"zh": "“谁 会 用 筷子 吃 蛋糕？”",
-						"en": "\"Who eats cake with chopsticks?\""
+						"en": "\"[Who|谁] [eats|吃] [cake|蛋糕] [with|用] [chopsticks|筷子]?\""
 					}
 				]
 			],
@@ -115,85 +115,85 @@
 				[
 					{
 						"zh": "小林 请 老马 坐+下。",
-						"en": "Xiao Lin asks Lao Ma to sit down."
+						"en": "[Xiao Lin|小林] [asks|请] [Lao Ma|老马] to [sit down|坐下]."
 					},
 					{
 						"zh": "“昨天 晚上 你 是 几 点 离开 办公室 的？”",
-						"en": "\"What time did you leave the office last night?\""
+						"en": "\"[What time|几 点] did [you|你] [leave|离开] the [office|办公室] [last|昨天] [night|晚上]?\""
 					},
 					{
 						"zh": "“六 点。你 不 会 以为 是 我 吧？”",
-						"en": "\"Six. You don't think it was me, do you?\""
+						"en": "\"[Six|六 点]. [You|你] [don't|不 会] [think|以为] it [was|是] [me|我], do you?\""
 					},
 					{
 						"zh": "“你 特别 喜欢 吃 甜 的。”",
-						"en": "\"You're very fond of sweet things.\""
+						"en": "\"[You're|你] [very|特别] [fond of|喜欢] [sweet things|甜 的].\""
 					},
 					{
 						"zh": "“那 是 以前！” 老马 着急 了，“医生 不 让 我 吃 糖。你 看，我 已经 瘦 了 三 公斤！”",
-						"en": "\"That was before!\" Lao Ma is getting nervous. \"The doctor won't let me eat sugar. Look, I've already lost three kilos!\""
+						"en": "\"[That|那] [was|是] [before|以前]!\" [Lao Ma|老马] is [getting nervous|着急 了]. \"The [doctor|医生] [won't|不] [let|让] [me|我] [eat|吃] [sugar|糖]. [Look|你 看], [I've|我] [already|已经] [lost|瘦] [three|三] [kilos|公斤]!\""
 					},
 					{
 						"zh": "小林 看 了 看 他 的 肚子{belly}，没+有{did not} 说话。",
-						"en": "Xiao Lin looks at his belly and says nothing."
+						"en": "[Xiao Lin|小林] [looks at|看 了 看] [his|他 的] [belly|肚子] and [says nothing|没有 说话]."
 					}
 				],
 				[
 					{
 						"zh": "第+二+个{the second one} 是 安娜。",
-						"en": "The second one is Anna."
+						"en": "The [second one|第二个] [is|是] [Anna|安娜]."
 					},
 					{
 						"zh": "“你 的 裙子 上 有 白色 的 东西，” 小林 说，“是 不 是 奶油{cream}？”",
-						"en": "\"There's something white on your skirt,\" says Xiao Lin. \"Is it cream?\""
+						"en": "\"[There's|有] [something|东西] [white|白色] [on|上] [your|你 的] [skirt|裙子],\" [says|说] [Xiao Lin|小林]. \"[Is it|是 不 是] [cream|奶油]?\""
 					},
 					{
 						"zh": "“这 是 牛奶！我 早上 喝 牛奶 的 时候 太 着急 了。”",
-						"en": "\"It's milk! I was in too much of a hurry when I drank my milk this morning.\""
+						"en": "\"[It's|这 是] [milk|牛奶]! [I|我] was [in too much of a hurry|太 着急] [when|时候] I [drank|喝] my [milk|牛奶] [this morning|早上].\""
 					},
 					{
 						"zh": "“昨天 你 是 最后{last} 一 个 走 的 吗？”",
-						"en": "\"Were you the last one to leave yesterday?\""
+						"en": "\"[Were|是] [you|你] the [last|最后] [one|一 个] to [leave|走] [yesterday|昨天]?\""
 					},
 					{
 						"zh": "“不 是。我 走{leave} 的 时候，经理 办公室 的 灯 还 亮 着。”",
-						"en": "\"No. When I left, the light in the manager's office was still on.\""
+						"en": "\"[No|不 是]. [When|时候] [I|我] [left|走], the [light|灯] in the [manager's|经理] [office|办公室] was [still|还] [on|亮 着].\""
 					}
 				],
 				[
 					{
 						"zh": "小林 的 眼睛 突然 亮{light up} 了。",
-						"en": "Xiao Lin's eyes light up."
+						"en": "[Xiao Lin's|小林 的] [eyes|眼睛] [light up|亮]."
 					},
 					{
 						"zh": "“你 还 记得 什么？”",
-						"en": "\"What else do you remember?\""
+						"en": "\"[What|什么] [else|还] do [you|你] [remember|记得]?\""
 					},
 					{
 						"zh": "“我 记得 他 在{is ...ing} 打电话。他 说：‘我 今天 又 要 加班{work overtime}，还 没 吃 晚饭{dinner}。’”",
-						"en": "\"I remember that he was on the phone. He said, 'I have to work late again today, and I haven't had dinner yet.'\""
+						"en": "\"[I|我] [remember|记得] that [he|他] [was|在] [on the phone|打电话]. [He|他] [said|说], '[I|我] [have to|要] [work late|加班] [again|又] [today|今天], and I [haven't|没] [had|吃] [dinner|晚饭] [yet|还].'\""
 					}
 				],
 				[
 					{
 						"zh": "小林 又 去 问 了 打扫 办公室 的 阿姨。",
-						"en": "Then Xiao Lin goes and asks the cleaning lady."
+						"en": "[Then|又] [Xiao Lin|小林] [goes|去] and [asks|问] the [cleaning|打扫] [lady|阿姨]."
 					},
 					{
 						"zh": "“阿姨，办公室 里 谁 有 筷子？”",
-						"en": "\"Auntie, who in the office has chopsticks?\""
+						"en": "\"[Auntie|阿姨], [who|谁] [in|里] the [office|办公室] [has|有] [chopsticks|筷子]?\""
 					},
 					{
 						"zh": "“大家 都 去 外面 吃，” 阿姨 说，“只有{only} 一 个 人 总是 在 办公室 吃 面条。”",
-						"en": "\"Everybody goes out to eat,\" says the cleaning lady. \"Only one person always eats noodles in the office.\""
+						"en": "\"[Everybody|大家 都] [goes|去] [out|外面] to [eat|吃],\" [says|说] the [cleaning lady|阿姨]. \"[Only|只有] [one|一 个] [person|人] [always|总是] [eats|吃] [noodles|面条] [in|在] the [office|办公室].\""
 					},
 					{
 						"zh": "“谁？”",
-						"en": "\"Who?\""
+						"en": "\"[Who|谁]?\""
 					},
 					{
 						"zh": "“你们 经理。”",
-						"en": "\"Your manager.\""
+						"en": "\"[Your|你们] [manager|经理].\""
 					}
 				]
 			],
@@ -228,87 +228,87 @@
 				[
 					{
 						"zh": "“所以 是 经理 自己 吃 了 自己 的 生日 蛋糕！” 老马 说。",
-						"en": "\"So the manager ate his own birthday cake!\" says Lao Ma."
+						"en": "\"[So|所以] the [manager|经理 自己] [ate|吃] [his own|自己 的] [birthday|生日] [cake|蛋糕]!\" [says|说] [Lao Ma|老马]."
 					},
 					{
 						"zh": "“而且 他 不 知道 那 是 他 的。” 安娜 说，“现在 怎么 办{do}？”",
-						"en": "\"And he doesn't know it was his,\" says Anna. \"What do we do now?\""
+						"en": "\"[And|而且] [he|他] [doesn't|不] [know|知道] [it|那] [was|是] [his|他 的],\" [says|说] [Anna|安娜]. \"[What do we do|怎么 办] [now|现在]?\""
 					},
 					{
 						"zh": "“再 去 买 一 个 吧，” 小林 说，“别 告诉 他。”",
-						"en": "\"Let's go and buy another one,\" says Xiao Lin. \"Don't tell him.\""
+						"en": "\"Let's [go|去] and [buy|买] [another|再] [one|一 个],\" [says|说] [Xiao Lin|小林]. \"[Don't|别] [tell|告诉] [him|他].\""
 					},
 					{
 						"zh": "可是{but} 他们 去 了 三 个 蛋糕 店，都 没+有{there were none} 蛋糕 了。",
-						"en": "But they go to three cake shops, and all of them are sold out."
+						"en": "[But|可是] [they|他们] [go to|去] [three|三 个] [cake|蛋糕] [shops|店], and [all of them|都] are [sold out|没有 蛋糕 了]."
 					},
 					{
 						"zh": "三 点 了。没+有{no} 蛋糕，大家 都 很 难过。",
-						"en": "It is three o'clock. There is no cake, and everybody is sad."
+						"en": "It is [three|三] [o'clock|点]. [There is no|没有] [cake|蛋糕], and [everybody|大家 都] is [sad|难过]."
 					}
 				],
 				[
 					{
 						"zh": "这+时候，经理 的 门 开 了。",
-						"en": "Just then, the manager's door opens."
+						"en": "[Just then|这时候], the [manager's|经理 的] [door|门] [opens|开]."
 					},
 					{
 						"zh": "他 走+出+来，手里 拿 着 一 个 非常 大 的 蛋糕。",
-						"en": "He comes out, holding a very large cake."
+						"en": "[He|他] [comes out|走出来], [holding|拿 着] [a|一 个] [very|非常] [large|大] [cake|蛋糕]."
 					},
 					{
 						"zh": "“我 有 一 件 事情 要 告诉 大家。” 他 的 脸 很 红。",
-						"en": "\"I have something to tell you all.\" His face is very red."
+						"en": "\"[I|我] [have|有] [something|一 件 事情] to [tell|告诉] [you all|大家].\" [His|他 的] [face|脸] is [very|很] [red|红]."
 					},
 					{
 						"zh": "“昨天 晚上，我 饿 极 了，打开 冰箱，看见 一 个 蛋糕。”",
-						"en": "\"Last night I was starving. I opened the refrigerator and saw a cake.\""
+						"en": "\"[Last|昨天] [night|晚上] [I|我] was [starving|饿 极 了]. I [opened|打开] the [refrigerator|冰箱] and [saw|看见] [a|一 个] [cake|蛋糕].\""
 					},
 					{
 						"zh": "“我 只 想 吃 一 口{bite}，真的。但是 它 太 好吃 了……”",
-						"en": "\"I only wanted one bite, honestly. But it was so good...\""
+						"en": "\"[I|我] [only|只] [wanted|想 吃] [one|一] [bite|口], [honestly|真的]. [But|但是] [it|它] was [so|太] [good|好吃]...\""
 					},
 					{
 						"zh": "“我 不 知道 那 是 谁 的，所以 今天 中午 我 去 买 了 一 个 新 的。对不起！”",
-						"en": "\"I don't know whose it was, so at noon today I went and bought a new one. I'm sorry!\""
+						"en": "\"[I|我] [don't|不] [know|知道] [whose|谁 的] [it|那] [was|是], [so|所以] at [noon|中午] [today|今天] [I|我] [went|去] and [bought|买] [a|一 个] [new one|新 的]. [I'm sorry|对不起]!\""
 					}
 				],
 				[
 					{
 						"zh": "办公室 里 很 安静。然后，大家 都 笑+了+起来{burst out laughing}。",
-						"en": "The office is very quiet. Then everybody bursts out laughing."
+						"en": "The [office|办公室] is [very|很] [quiet|安静]. [Then|然后] [everybody|大家 都] [bursts out laughing|笑了起来]."
 					},
 					{
 						"zh": "“你们 为什么 笑？” 经理 奇怪 地 问，“这 到底{after all} 是 谁 的 蛋糕？”",
-						"en": "\"Why are you laughing?\" asks the manager, puzzled. \"Whose cake was it, anyway?\""
+						"en": "\"[Why|为什么] are [you|你们] [laughing|笑]?\" [asks|问] the [manager|经理], [puzzled|奇怪 地]. \"[Whose|谁 的] [cake|蛋糕] [was|是] [it|这], [anyway|到底]?\""
 					},
 					{
 						"zh": "“是 您 的！” 小林 说，“祝 您 生日 快乐！”",
-						"en": "\"Yours!\" says Xiao Lin. \"Happy birthday!\""
+						"en": "\"[Yours|是 您 的]!\" [says|说] [Xiao Lin|小林]. \"[Happy|快乐] [birthday|生日]!\""
 					},
 					{
 						"zh": "经理 想 了 半天，终于 明白 了。",
-						"en": "The manager thinks for quite a while, and finally he understands."
+						"en": "The [manager|经理] [thinks|想] for [quite a while|半天], and [finally|终于] he [understands|明白]."
 					},
 					{
 						"zh": "“今天 是 我 的 生日？” 他 说，“我 工作 太 忙，自己 都 忘+了！”",
-						"en": "\"It's my birthday today?\" he says. \"I've been so busy with work that I forgot it myself!\""
+						"en": "\"[It's|是] [my|我 的] [birthday|生日] [today|今天]?\" [he|他] [says|说]. \"[I've|我] been [so|太] [busy|忙] with [work|工作] that I [forgot|忘了] it [myself|自己]!\""
 					},
 					{
 						"zh": "他 给 每 个 人 都 拿 了 一 块{piece} 蛋糕。",
-						"en": "He hands everybody a piece of cake."
+						"en": "[He|他] [hands|拿] [everybody|每 个 人 都] [a|一] [piece of|块] [cake|蛋糕]."
 					},
 					{
 						"zh": "“小林，” 他 问，“你 找 什么 呢{[question]}？”",
-						"en": "\"Xiao Lin,\" he asks, \"what are you looking for?\""
+						"en": "\"[Xiao Lin|小林],\" [he|他] [asks|问], \"[what|什么] are [you|你] [looking for|找]?\""
 					},
 					{
 						"zh": "“叉子{fork}。” 小林 说。",
-						"en": "\"A fork,\" says Xiao Lin."
+						"en": "\"A [fork|叉子],\" [says|说] [Xiao Lin|小林]."
 					},
 					{
 						"zh": "“用 筷子 吧，” 经理 说，“很 方便 的。”",
-						"en": "\"Use chopsticks,\" says the manager. \"They're very handy.\""
+						"en": "\"[Use|用] [chopsticks|筷子],\" [says|说] the [manager|经理]. \"They're [very|很] [handy|方便].\""
 					}
 				]
 			],

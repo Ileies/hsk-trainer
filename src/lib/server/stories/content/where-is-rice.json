@@ -17,129 +17,129 @@
 				[
 					{
 						"zh": "小美 家 有 一 只[zhī] 猫。",
-						"en": "Xiaomei's family had a cat."
+						"en": "[Xiaomei's|小美] [family|家] [had|有] [a|一 只] [cat|猫]."
 					},
 					{
 						"zh": "猫 的 名字 叫{is} “米饭”。",
-						"en": "The cat's name was \"Rice\"."
+						"en": "The [cat's|猫 的] [name|名字] [was|叫] \"[Rice|米饭]\"."
 					},
 					{
 						"zh": "米饭 很 小，很 漂亮。",
-						"en": "Rice was small and very pretty."
+						"en": "[Rice|米饭] was [small|小] and [very|很] [pretty|漂亮]."
 					},
 					{
 						"zh": "小美 很 爱 米饭。",
-						"en": "Xiaomei loved Rice very much."
+						"en": "[Xiaomei|小美] [loved|爱] [Rice|米饭] [very much|很]."
 					}
 				],
 				[
 					{
 						"zh": "今天 下午，小美 回+家 了。",
-						"en": "This afternoon, Xiaomei came home."
+						"en": "[This|今天] [afternoon|下午], [Xiaomei|小美] [came home|回家]."
 					},
 					{
 						"zh": "“米饭！米饭！我 回+来 了！”",
-						"en": "\"Rice! Rice! I'm back!\""
+						"en": "\"[Rice|米饭]! [Rice|米饭]! [I'm|我] [back|回来]!\""
 					},
 					{
 						"zh": "米饭 没+有{did not} 来。",
-						"en": "Rice did not come."
+						"en": "[Rice|米饭] [did not|没有] [come|来]."
 					},
 					{
 						"zh": "“妈妈，米饭 在 哪儿？”",
-						"en": "\"Mom, where is Rice?\""
+						"en": "\"[Mom|妈妈], [where|哪儿] [is|在] [Rice|米饭]?\""
 					},
 					{
 						"zh": "妈妈 在{is ...ing} 做 菜。",
-						"en": "Mom was cooking."
+						"en": "[Mom|妈妈] [was|在] [cooking|做 菜]."
 					},
 					{
 						"zh": "她 说：“米饭 在 桌子 上。”",
-						"en": "She said, \"Rice is on the table.\""
+						"en": "[She|她] [said|说], \"[Rice|米饭] [is|在] [on|上] the [table|桌子].\""
 					}
 				],
 				[
 					{
 						"zh": "小美 去 看 桌子。",
-						"en": "Xiaomei went to look at the table."
+						"en": "[Xiaomei|小美] [went|去] [to look at|看] the [table|桌子]."
 					},
 					{
 						"zh": "桌子 上 有 茶，有 菜，有 很 多 米饭。",
-						"en": "On the table there was tea, there were dishes, there was a lot of rice."
+						"en": "[On|上] the [table|桌子] [there was|有] [tea|茶], [there were|有] [dishes|菜], [there was|有] [a lot of|很 多] [rice|米饭]."
 					},
 					{
 						"zh": "桌子 上 没+有 猫。",
-						"en": "There was no cat on the table."
+						"en": "[There was no|没有] [cat|猫] [on|上] the [table|桌子]."
 					},
 					{
 						"zh": "“妈妈，桌子 上 没+有 我 的 米饭！”",
-						"en": "\"Mom, my Rice isn't on the table!\""
+						"en": "\"[Mom|妈妈], [my|我 的] [Rice|米饭] [isn't|没有] [on|上] the [table|桌子]!\""
 					},
 					{
 						"zh": "“有！今天 的 米饭 很 多。”",
-						"en": "\"There is! There is a lot of rice today.\""
+						"en": "\"[There is|有]! There is [a lot of|很 多] [rice|米饭] [today|今天].\""
 					},
 					{
 						"zh": "“很 多？我们 家 有 几 个 米饭？”",
-						"en": "\"A lot? How many Rices do we have?\""
+						"en": "\"[A lot|很 多]? [How many|几 个] [Rices|米饭] do [we|我们] [have|有]?\""
 					}
 				],
 				[
 					{
 						"zh": "爸爸 在{is ...ing} 看 电视。",
-						"en": "Dad was watching TV."
+						"en": "[Dad|爸爸] [was|在] [watching|看] [TV|电视]."
 					},
 					{
 						"zh": "“爸爸，你 看见 米饭 了 吗？”",
-						"en": "\"Dad, have you seen Rice?\""
+						"en": "\"[Dad|爸爸], have [you|你] [seen|看见] [Rice|米饭]?\""
 					},
 					{
 						"zh": "“看见 了，在 桌子 上。” 爸爸 说，“我 很 想 吃 米饭！”",
-						"en": "\"Yes, on the table,\" said Dad. \"I'd really like to eat rice!\""
+						"en": "\"[Yes|看见 了], [on|上] the [table|桌子],\" [said|说] [Dad|爸爸]. \"[I'd|我] [really|很] [like|想] to [eat|吃] [rice|米饭]!\""
 					},
 					{
 						"zh": "“什么？你 想 吃 米饭？” 小美 很 不 高兴。",
-						"en": "\"What? You want to eat Rice?\" Xiaomei was very unhappy."
+						"en": "\"[What|什么]? [You|你] [want|想] to [eat|吃] [Rice|米饭]?\" [Xiaomei|小美] was [very|很] [unhappy|不 高兴]."
 					},
 					{
 						"zh": "“爸爸，你 不 能 吃 米饭！米饭 是 我 的 朋友！”",
-						"en": "\"Dad, you can't eat Rice! Rice is my friend!\""
+						"en": "\"[Dad|爸爸], [you|你] [can't|不 能] [eat|吃] [Rice|米饭]! [Rice|米饭] [is|是] [my|我 的] [friend|朋友]!\""
 					}
 				],
 				[
 					{
 						"zh": "妈妈 来 了，爸爸 看 妈妈。",
-						"en": "Mom came, and Dad looked at Mom."
+						"en": "[Mom|妈妈] [came|来 了], and [Dad|爸爸] [looked at|看] [Mom|妈妈]."
 					},
 					{
 						"zh": "“小美，你 的 朋友 是 米饭？”",
-						"en": "\"Xiaomei, your friend is rice?\""
+						"en": "\"[Xiaomei|小美], [your|你 的] [friend|朋友] [is|是] [rice|米饭]?\""
 					},
 					{
 						"zh": "“是！米饭 是 我 的 猫！”",
-						"en": "\"Yes! Rice is my cat!\""
+						"en": "\"[Yes|是]! [Rice|米饭] [is|是] [my|我 的] [cat|猫]!\""
 					}
 				],
 				[
 					{
 						"zh": "他们 都 去 看 桌子。",
-						"en": "They all went to look at the table."
+						"en": "[They|他们] [all|都] [went|去] [to look at|看] the [table|桌子]."
 					},
 					{
 						"zh": "桌子 上 有 菜，有 米饭。",
-						"en": "On the table there were dishes and there was rice."
+						"en": "[On|上] the [table|桌子] [there were|有] [dishes|菜] and [there was|有] [rice|米饭]."
 					},
 					{
 						"zh": "米饭 后面 有 一 只[zhī] 小 猫。",
-						"en": "Behind the rice there was a little cat."
+						"en": "[Behind|后面] the [rice|米饭] [there was|有] [a|一 只] [little|小] [cat|猫]."
 					},
 					{
 						"zh": "小 猫 在{is ...ing} 做 什么？",
-						"en": "What was the little cat doing?"
+						"en": "[What|什么] [was|在] the [little|小] [cat|猫] [doing|做]?"
 					},
 					{
 						"zh": "米饭 在{is ...ing} 吃 米饭！",
-						"en": "Rice was eating rice!"
+						"en": "[Rice|米饭] [was|在] [eating|吃] [rice|米饭]!"
 					}
 				]
 			],

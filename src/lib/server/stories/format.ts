@@ -2,7 +2,7 @@
 import type { StoryQuestion } from '#lib/stories.js';
 import type { Lexicon } from './markup.js';
 
-/** `zh` uses the markup described in markup.ts, `en` is a natural translation. */
+/** Both use the markup described in markup.ts. `en` is a natural translation, linked to `zh`. */
 export type StoryLine = { zh: string; en: string };
 
 export type StoryChapter = {

@@ -21,225 +21,225 @@
 				[
 					{
 						"zh": "第一 天，星期+一。天气：晴。",
-						"en": "Day 1, Monday. Weather: sunny."
+						"en": "[Day 1|第一 天], [Monday|星期一]. [Weather|天气]: [sunny|晴]."
 					},
 					{
 						"zh": "从 今天 开始，我 要 减肥！",
-						"en": "From today on, I'm losing weight!"
+						"en": "[From|从] [today|今天] [on|开始], [I'm|我 要] [losing weight|减肥]!"
 					},
 					{
 						"zh": "目标[mù biāo]{goal}：一 个 月{month} 瘦 五 公斤。现在 的 体重[tǐ zhòng]{weight}：八+十+五{85} 公斤。",
-						"en": "Goal: five kilos in one month. Current weight: eighty-five kilos."
+						"en": "[Goal|目标]: [five|五] [kilos|公斤] in [one|一 个] [month|月]. [Current|现在 的] [weight|体重]: [eighty-five|八十五] [kilos|公斤]."
 					},
 					{
 						"zh": "我 扔 掉{away} 了 家里 所有 的 饼干、巧克力 和 糖。",
-						"en": "I threw away all the cookies, chocolate and candy in the house."
+						"en": "[I|我] [threw away|扔 掉] [all|所有 的] the [cookies|饼干], [chocolate|巧克力] [and|和] [candy|糖] [in the house|家里]."
 					},
 					{
 						"zh": "扔 掉{away} 太 浪费，所以 有 一 部分 是 先 吃 掉{up} 的。",
-						"en": "Throwing it away is so wasteful, so I ate some of it first."
+						"en": "[Throwing it away|扔 掉] is [so|太] [wasteful|浪费], [so|所以] I [ate|吃 掉] [some|一 部分] of it [first|先]."
 					}
 				],
 				[
 					{
 						"zh": "第+二+天{day 2}，星期+二。阴。",
-						"en": "Day 2, Tuesday. Cloudy."
+						"en": "[Day 2|第二天], [Tuesday|星期二]. [Overcast|阴]."
 					},
 					{
 						"zh": "早饭：一 个 鸡蛋。午饭：一 个 苹果。晚饭：一 杯 水。",
-						"en": "Breakfast: one egg. Lunch: one apple. Dinner: one glass of water."
+						"en": "[Breakfast|早饭]: [one|一 个] [egg|鸡蛋]. [Lunch|午饭]: [one|一 个] [apple|苹果]. [Dinner|晚饭]: [one|一] [glass of|杯] [water|水]."
 					},
 					{
 						"zh": "我 感觉 自己 又{both} 健康 又{and} 成功。",
-						"en": "I feel healthy and successful."
+						"en": "[I|我] [feel|感觉] [healthy|又 健康] [and|又] [successful|成功]."
 					},
 					{
 						"zh": "晚上 十一{11} 点：我 梦 到 了 饺子。",
-						"en": "11 p.m.: I dreamed of dumplings."
+						"en": "[11 p.m.|晚上 十一 点]: [I|我] [dreamed of|梦 到] [dumplings|饺子]."
 					}
 				],
 				[
 					{
 						"zh": "第+三+天{day 3}，星期+三。小+雨{light rain}。",
-						"en": "Day 3, Wednesday. Light rain."
+						"en": "[Day 3|第三天], [Wednesday|星期三]. [Light rain|小雨]."
 					},
 					{
 						"zh": "同事 小刘 过{celebrate} 生日，请 大家 吃 蛋糕。",
-						"en": "My colleague Xiao Liu had a birthday and treated everyone to cake."
+						"en": "My [colleague|同事] [Xiao Liu|小刘] [had|过] a [birthday|生日] and [treated|请] [everyone|大家] to [cake|蛋糕]."
 					},
 					{
 						"zh": "如果 拒绝，会 很 没+有{without} 礼貌。",
-						"en": "Refusing would have been very rude."
+						"en": "[Refusing|拒绝] [would|会] have been [very|很] [rude|没有 礼貌]."
 					},
 					{
 						"zh": "我 是 一 个 特别 有 礼貌 的 人，所以 吃 了 两 块{piece}。",
-						"en": "I am an extremely polite person, so I had two pieces."
+						"en": "[I|我] [am|是] [an|一 个] [extremely|特别] [polite|有 礼貌] [person|人], [so|所以] I [had|吃] [two|两] [pieces|块]."
 					}
 				],
 				[
 					{
 						"zh": "第+五{no. 5} 天，星期+五。晴。",
-						"en": "Day 5, Friday. Sunny."
+						"en": "[Day 5|第五 天], [Friday|星期五]. [Sunny|晴]."
 					},
 					{
 						"zh": "为了 增加 运动 量[liàng]{amount}，我 决定 走路 上班。",
-						"en": "To get more exercise, I decided to walk to work."
+						"en": "[To|为了] [get more|增加] [exercise|运动 量], [I|我] [decided|决定] to [walk|走路] [to work|上班]."
 					},
 					{
 						"zh": "走 了 十 分钟，我 发现 路 边 新 开 了 一 家{[shop]} 包子 店。",
-						"en": "After ten minutes I discovered that a new steamed bun shop had opened by the road."
+						"en": "After [ten|十] [minutes|分钟] [I|我] [discovered|发现] that [a|一 家] [new|新] [steamed bun|包子] [shop|店] had [opened|开] [by|边] the [road|路]."
 					},
 					{
 						"zh": "走路 果然 有 好处：坐 公共汽车 的 时候，我 从来 没+有 注意 到 它。",
-						"en": "Walking really does have advantages: I never noticed it when I took the bus."
+						"en": "[Walking|走路] [really|果然] does [have|有] [advantages|好处]: [I|我] [never|从来 没有] [noticed|注意 到] [it|它] [when|时候] I [took|坐] the [bus|公共汽车]."
 					}
 				],
 				[
 					{
 						"zh": "第+八{no. 8} 天，星期+一。多云{cloudy}。",
-						"en": "Day 8, Monday. Cloudy."
+						"en": "[Day 8|第八 天], [Monday|星期一]. [Cloudy|多云]."
 					},
 					{
 						"zh": "今天 称[chēng]{weigh} 了 一 下{once}：八+十+六{86} 公斤。",
-						"en": "I weighed myself today: eighty-six kilos."
+						"en": "I [weighed myself|称 了 一 下] [today|今天]: [eighty-six|八十六] [kilos|公斤]."
 					},
 					{
 						"zh": "我 怀疑 这 台 体重秤[tǐ zhòng chèng]{scale} 坏 了。",
-						"en": "I suspect the scale is broken."
+						"en": "[I|我] [suspect|怀疑] [the|这 台] [scale|体重秤] is [broken|坏 了]."
 					}
 				],
 				[
 					{
 						"zh": "第+十{no. 10} 天，星期+三。刮风。",
-						"en": "Day 10, Wednesday. Windy."
+						"en": "[Day 10|第十 天], [Wednesday|星期三]. [Windy|刮风]."
 					},
 					{
 						"zh": "朋友 大山 说，减肥 的 关键 不 是 少 吃，而 是 坚持 运动。",
-						"en": "My friend Dashan says the key to losing weight is not eating less but exercising regularly."
+						"en": "My [friend|朋友] [Dashan|大山] [says|说] the [key|关键] to [losing weight|减肥] [is not|不 是] [eating|吃] [less|少] [but|而 是] [exercising regularly|坚持 运动]."
 					},
 					{
 						"zh": "于是 我 花 了 三+千{3000} 块 钱，办 了 一 张 健身房{gym} 的 卡。",
-						"en": "So I spent three thousand yuan on a gym membership."
+						"en": "[So|于是] [I|我] [spent|花] [three thousand|三千] [yuan|块 钱] on [a|一 张] [gym|健身房] [membership|卡]."
 					},
 					{
 						"zh": "看 着 银行 卡，我 的 心 很 疼。但是 钱包 已经 成功 减肥 了。",
-						"en": "It hurts to look at my bank card. But at least my wallet has successfully lost weight."
+						"en": "[It hurts|我 的 心 很 疼] to [look at|看 着] my [bank|银行] [card|卡]. [But|但是] at least my [wallet|钱包] has [successfully|成功] [lost weight|减肥]."
 					}
 				],
 				[
 					{
 						"zh": "第+十+一{no. 11} 天，星期+四。阴。",
-						"en": "Day 11, Thursday. Overcast."
+						"en": "[Day 11|第十一 天], [Thursday|星期四]. [Overcast|阴]."
 					},
 					{
 						"zh": "第一次 去 健身房{gym}，跑 了 二+十{20} 分钟，出 了 一 身{whole body} 汗。",
-						"en": "First time at the gym. I ran for twenty minutes and was covered in sweat."
+						"en": "[First time|第一次] at the [gym|健身房]. I [ran|跑] for [twenty|二十] [minutes|分钟] and was [covered in sweat|出 了 一 身 汗]."
 					},
 					{
 						"zh": "教练{coach} 鼓励 我：“非常 好！明天 继续！”",
-						"en": "The coach encouraged me. \"Very good! Keep it up tomorrow!\""
+						"en": "The [coach|教练] [encouraged|鼓励] [me|我]. \"[Very|非常] [good|好]! [Keep it up|继续] [tomorrow|明天]!\""
 					}
 				],
 				[
 					{
 						"zh": "第+十+二{no. 12} 天，星期+五。",
-						"en": "Day 12, Friday."
+						"en": "[Day 12|第十二 天], [Friday|星期五]."
 					},
 					{
 						"zh": "全身{whole body} 疼。连 笑 的 时候 都 疼。",
-						"en": "My whole body hurts. It even hurts when I laugh."
+						"en": "My [whole body|全身] [hurts|疼]. It [even|连] [hurts|疼] [when|时候] I [laugh|笑]."
 					},
 					{
 						"zh": "我 给 教练{coach} 打电话，说 我 要 出差。",
-						"en": "I called the coach and said I had to go on a business trip."
+						"en": "[I|我] [called|打电话] the [coach|教练] and [said|说] [I|我] [had to|要] [go on a business trip|出差]."
 					}
 				],
 				[
 					{
 						"zh": "第+十+八{no. 18} 天，星期+四。晴。",
-						"en": "Day 18, Thursday. Sunny."
+						"en": "[Day 18|第十八 天], [Thursday|星期四]. [Sunny|晴]."
 					},
 					{
 						"zh": "在 超市 遇到 了 教练{coach}。他 问 我 出差 顺利 不 顺利。",
-						"en": "I ran into the coach at the supermarket. He asked whether my business trip had gone well."
+						"en": "I [ran into|遇到] the [coach|教练] [at|在] the [supermarket|超市]. [He|他] [asked|问] whether my [business trip|出差] had [gone well|顺利]."
 					},
 					{
 						"zh": "他 看 了 看 我 手里 的 啤酒 和 饼干，然后 看 了 看 我。",
-						"en": "He looked at the beer and cookies in my hands, and then he looked at me."
+						"en": "[He|他] [looked at|看 了 看] the [beer|啤酒] [and|和] [cookies|饼干] in [my|我] [hands|手里], and [then|然后] he [looked at|看 了 看] [me|我]."
 					},
 					{
 						"zh": "我 从来 没+有 这么 尴尬[gān gà]{embarrassed} 过。",
-						"en": "I have never been so embarrassed."
+						"en": "[I|我] have [never|从来 没有] been [so|这么] [embarrassed|尴尬]."
 					},
 					{
 						"zh": "可是 他 只 说 了 一 句 话：“明天 早上 七 点，我 等 你。”",
-						"en": "But he said only one thing. \"Tomorrow at seven in the morning. I'll be waiting.\""
+						"en": "[But|可是] [he|他] [said|说] [only|只] [one|一] [thing|句 话]. \"[Tomorrow|明天] at [seven|七 点] in the [morning|早上]. [I'll|我] be [waiting|等 你].\""
 					}
 				],
 				[
 					{
 						"zh": "第+十+九{no. 19} 天，星期+五。晴。",
-						"en": "Day 19, Friday. Sunny."
+						"en": "[Day 19|第十九 天], [Friday|星期五]. [Sunny|晴]."
 					},
 					{
 						"zh": "我 去 了。不+是 因为 有 信心，是 因为 不好意思{embarrassed}。",
-						"en": "I went. Not out of confidence, but out of embarrassment."
+						"en": "[I|我] [went|去 了]. [Not|不是] [out of|因为] [confidence|信心], but [out of|因为] [embarrassment|不好意思]."
 					},
 					{
 						"zh": "教练{coach} 告诉 我，他 以前 比 我 还 胖 二+十{20} 公斤。",
-						"en": "The coach told me that he used to weigh twenty kilos more than me."
+						"en": "The [coach|教练] [told|告诉] [me|我] that [he|他] [used to|以前] weigh [twenty|二十] [kilos|公斤] more [than|比] [me|我]."
 					},
 					{
 						"zh": "“那 你 是 怎么 瘦 的？” 我 吃惊 地 问。",
-						"en": "\"Then how did you lose it?\" I asked, astonished."
+						"en": "\"[Then|那] [how|怎么] did [you|你] [lose it|瘦]?\" [I|我] [asked|问], [astonished|吃惊]."
 					},
 					{
 						"zh": "“我 也 骗过{have fooled} 很 多 人，” 他 说，“后来 发现，被 骗 的 只有 我 自己。”",
-						"en": "\"I fooled a lot of people, too,\" he said. \"Then I realized that the only one being fooled was me.\""
+						"en": "\"[I|我] [fooled|骗过] [a lot of|很 多] [people|人], [too|也],\" [he|他] [said|说]. \"[Then|后来] I [realized|发现] that the [only|只有] one [being|被] [fooled|骗] was [me|我 自己].\""
 					}
 				],
 				[
 					{
 						"zh": "第+二+十+五{no. 25} 天，星期+四。晴。",
-						"en": "Day 25, Thursday. Sunny."
+						"en": "[Day 25|第二十五 天], [Thursday|星期四]. [Sunny|晴]."
 					},
 					{
 						"zh": "这个 星期 我 去 了 四 次。跑步 的 时候，居然{surprisingly} 能 一边 跑 一边 唱歌 了。",
-						"en": "I went four times this week. To my surprise, I can now sing while I run."
+						"en": "[I|我] [went|去] [four|四] [times|次] [this|这个] [week|星期]. [To my surprise|居然], I [can|能] now [sing|唱歌] [while|一边] I [run|跑]."
 					},
 					{
 						"zh": "旁边 的 人 希望 我 只 跑步。",
-						"en": "The people next to me would prefer it if I just ran."
+						"en": "The [people|人] [next to me|旁边 的] [would prefer it if|希望] [I|我] [just|只] [ran|跑步]."
 					}
 				],
 				[
 					{
 						"zh": "第+三+十{no. 30} 天，星期+二。晴。",
-						"en": "Day 30, Tuesday. Sunny."
+						"en": "[Day 30|第三十 天], [Tuesday|星期二]. [Sunny|晴]."
 					},
 					{
 						"zh": "体重[tǐ zhòng]{weight}：八+十+四{84} 公斤。一 个 月{month}，只 瘦 了 一 公斤。",
-						"en": "Weight: eighty-four kilos. In a month, I lost only one kilo."
+						"en": "[Weight|体重]: [eighty-four|八十四] [kilos|公斤]. In [a|一 个] [month|月], I [lost|瘦] [only|只] [one|一] [kilo|公斤]."
 					},
 					{
 						"zh": "按照 原来{original} 的 计划，我 失败 了。",
-						"en": "According to the original plan, I have failed."
+						"en": "[According to|按照] the [original|原来 的] [plan|计划], [I|我] have [failed|失败]."
 					},
 					{
 						"zh": "但是，我 睡 得 更 好 了，上 楼 也 不 累 了，心情 比 以前 轻松 多 了。",
-						"en": "But I sleep better, I'm no longer out of breath on the stairs, and my mood is much lighter than before."
+						"en": "[But|但是] [I|我] [sleep|睡] [better|更 好], I'm [no longer|不] [out of breath|累] [on the stairs|上 楼], and my [mood|心情] is [much|多] [lighter|轻松] [than|比] [before|以前]."
 					},
 					{
 						"zh": "我 把 体重秤[tǐ zhòng chèng]{scale} 放 到 了 床[chuáng]{bed} 下面，决定 不再 每+天 看 它。",
-						"en": "I put the scale under the bed and decided to stop looking at it every day."
+						"en": "[I|我] [put|放 到] the [scale|体重秤] [under|下面] the [bed|床] and [decided|决定] to [stop|不再] [looking at|看] [it|它] [every day|每天]."
 					},
 					{
 						"zh": "今天 小刘 又 请{invite, ask} 大家 吃 蛋糕。他 说，这 次 是 他 的 猫 过{celebrate} 生日。",
-						"en": "Today Xiao Liu treated everyone to cake again. He says this time it's his cat's birthday."
+						"en": "[Today|今天] [Xiao Liu|小刘] [treated|请] [everyone|大家] to [cake|蛋糕] [again|又]. [He|他] [says|说] [this|这] [time|次] [it's|是] [his|他 的] [cat's|猫] [birthday|生日]."
 					},
 					{
 						"zh": "我 吃 了 一 块{piece}。只 吃 了 一 块{piece}。",
-						"en": "I had a piece. Only one piece."
+						"en": "[I|我] [had|吃] [a|一] [piece|块]. [Only|只] [one|一] [piece|块]."
 					}
 				]
 			],

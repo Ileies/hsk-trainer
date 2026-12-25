@@ -25,65 +25,65 @@
 				[
 					{
 						"zh": "汤姆 是 新 学生。今天 他 来 中国 学校 学习。",
-						"en": "Tom is a new student. Today he comes to study at a Chinese school."
+						"en": "[Tom|汤姆] [is|是] a [new|新] [student|学生]. [Today|今天] [he|他] [comes|来] to [study|学习] at a [Chinese|中国] [school|学校]."
 					},
 					{
 						"zh": "他 会 说 三 句[jù]{[sentence]} 话{words}。",
-						"en": "He can say three sentences."
+						"en": "[He|他] [can|会] [say|说] [three|三] [sentences|句 话]."
 					},
 					{
 						"zh": "一：“你 好！”",
-						"en": "One: \"Hello!\""
+						"en": "[One|一]: \"[Hello|你 好]!\""
 					},
 					{
 						"zh": "二：“谢谢！”",
-						"en": "Two: \"Thank you!\""
+						"en": "[Two|二]: \"[Thank you|谢谢]!\""
 					},
 					{
 						"zh": "三：“没关系。”",
-						"en": "Three: \"It doesn't matter.\""
+						"en": "[Three|三]: \"[It doesn't matter|没关系].\""
 					},
 					{
 						"zh": "他 想：“三 句[jù]{[sentence]} 话{words}，很 多 了！”",
-						"en": "He thinks, \"Three sentences, that's plenty!\""
+						"en": "[He|他] [thinks|想], \"[Three|三] [sentences|句 话], that's [plenty|很 多]!\""
 					}
 				],
 				[
 					{
 						"zh": "老师 来 了。“同学+们，你们 好！”",
-						"en": "The teacher comes in. \"Hello, class!\""
+						"en": "The [teacher|老师] [comes in|来]. \"[Hello|你们 好], [class|同学们]!\""
 					},
 					{
 						"zh": "“你 好！” 汤姆 说。",
-						"en": "\"Hello!\" says Tom."
+						"en": "\"[Hello|你 好]!\" [says|说] [Tom|汤姆]."
 					},
 					{
 						"zh": "“你 是 新 同学 吗？你 叫 什么 名字？”",
-						"en": "\"Are you the new classmate? What's your name?\""
+						"en": "\"[Are|是] [you|你] the [new|新] [classmate|同学]? [What's|叫 什么] [your|你] [name|名字]?\""
 					},
 					{
 						"zh": "汤姆 想 了 想，说：“谢谢！”",
-						"en": "Tom thinks for a moment and says, \"Thank you!\""
+						"en": "[Tom|汤姆] [thinks for a moment|想 了 想] and [says|说], \"[Thank you|谢谢]!\""
 					},
 					{
 						"zh": "同学+们 都 看 他。",
-						"en": "All the classmates look at him."
+						"en": "[All|都] the [classmates|同学们] [look at|看] [him|他]."
 					},
 					{
 						"zh": "“你 叫 ‘谢谢’？” 老师 说。",
-						"en": "\"Your name is 'Thank You'?\" says the teacher."
+						"en": "\"[Your|你] [name is|叫] '[Thank You|谢谢]'?\" [says|说] the [teacher|老师]."
 					},
 					{
 						"zh": "“没关系。” 汤姆 说。",
-						"en": "\"It doesn't matter,\" says Tom."
+						"en": "\"[It doesn't matter|没关系],\" [says|说] [Tom|汤姆]."
 					},
 					{
 						"zh": "老师 写 了 两 个 字：谢谢。",
-						"en": "The teacher writes two characters: \"Thank You\"."
+						"en": "The [teacher|老师] [writes|写] [two|两 个] [characters|字]: \"[Thank You|谢谢]\"."
 					},
 					{
 						"zh": "“谢谢 同学，请 坐！”",
-						"en": "\"Please sit down, Thank You!\""
+						"en": "\"[Please|请] [sit down|坐], [Thank You|谢谢 同学]!\""
 					}
 				]
 			],
@@ -109,87 +109,87 @@
 				[
 					{
 						"zh": "中午，汤姆 去 吃+饭。",
-						"en": "At noon, Tom goes to eat."
+						"en": "At [noon|中午], [Tom|汤姆] [goes|去] to [eat|吃饭]."
 					},
 					{
 						"zh": "“你 好！” 汤姆 说。",
-						"en": "\"Hello!\" says Tom."
+						"en": "\"[Hello|你 好]!\" [says|说] [Tom|汤姆]."
 					},
 					{
 						"zh": "“你 好！你 吃 什么？”",
-						"en": "\"Hello! What will you have?\""
+						"en": "\"[Hello|你 好]! [What|什么] will [you|你] [have|吃]?\""
 					},
 					{
 						"zh": "“谢谢！”",
-						"en": "\"Thank you!\""
+						"en": "\"[Thank you|谢谢]!\""
 					},
 					{
 						"zh": "“你 吃 米饭 吗？”",
-						"en": "\"Do you want rice?\""
+						"en": "\"Do [you|你] want [rice|米饭]?\""
 					},
 					{
 						"zh": "“谢谢！”",
-						"en": "\"Thank you!\""
+						"en": "\"[Thank you|谢谢]!\""
 					},
 					{
 						"zh": "“菜 呢{[and...?]}？”",
-						"en": "\"And vegetables?\""
+						"en": "\"And [vegetables|菜]?\""
 					},
 					{
 						"zh": "“谢谢！”",
-						"en": "\"Thank you!\""
+						"en": "\"[Thank you|谢谢]!\""
 					},
 					{
 						"zh": "“水果 呢{[and...?]}？苹果 呢{[and...?]}？茶 呢{[and...?]}？”",
-						"en": "\"And fruit? And apples? And tea?\""
+						"en": "\"And [fruit|水果]? And [apples|苹果]? And [tea|茶]?\""
 					},
 					{
 						"zh": "“谢谢！谢谢！谢谢！”",
-						"en": "\"Thank you! Thank you! Thank you!\""
+						"en": "\"[Thank you|谢谢]! [Thank you|谢谢]! [Thank you|谢谢]!\""
 					}
 				],
 				[
 					{
 						"zh": "汤姆 的 桌子 上 有 很 多 东西。",
-						"en": "There are a lot of things on Tom's table."
+						"en": "[There are|有] [a lot of|很 多] [things|东西] [on|上] [Tom's|汤姆 的] [table|桌子]."
 					},
 					{
 						"zh": "有 三 个 菜，四 个 苹果，五 杯{cup of} 茶。",
-						"en": "There are three dishes, four apples and five cups of tea."
+						"en": "[There are|有] [three|三 个] [dishes|菜], [four|四 个] [apples|苹果] and [five|五] [cups of|杯] [tea|茶]."
 					},
 					{
 						"zh": "“六+十 块 钱。”",
-						"en": "\"Sixty yuan.\""
+						"en": "\"[Sixty|六十] [yuan|块 钱].\""
 					},
 					{
 						"zh": "汤姆 说：“没关系。”",
-						"en": "Tom says, \"It doesn't matter.\""
+						"en": "[Tom|汤姆] [says|说], \"[It doesn't matter|没关系].\""
 					},
 					{
 						"zh": "“有 关系{importance}！六+十 块 钱！”",
-						"en": "\"It does matter! Sixty yuan!\""
+						"en": "\"[It does matter|有 关系]! [Sixty|六十] [yuan|块 钱]!\""
 					}
 				],
 				[
 					{
 						"zh": "一 个 同学 来 了。她 叫 小雨。",
-						"en": "A classmate comes over. Her name is Xiaoyu."
+						"en": "[A|一 个] [classmate|同学] [comes over|来]. [Her|她] [name is|叫] [Xiaoyu|小雨]."
 					},
 					{
 						"zh": "“你 一+个+人{alone} 能 吃 这么 多 吗？”",
-						"en": "\"Can you eat this much by yourself?\""
+						"en": "\"[Can|能] [you|你] [eat|吃] [this|这么] [much|多] [by yourself|一个人]?\""
 					},
 					{
 						"zh": "汤姆 看 了 看 小雨，看 了 看 桌子。",
-						"en": "Tom looks at Xiaoyu, then at the table."
+						"en": "[Tom|汤姆] [looks at|看 了 看] [Xiaoyu|小雨], then [at|看 了 看] the [table|桌子]."
 					},
 					{
 						"zh": "“谢谢？” 他 说。",
-						"en": "\"Thank you?\" he says."
+						"en": "\"[Thank you|谢谢]?\" [he|他] [says|说]."
 					},
 					{
 						"zh": "小雨 坐+下{sit down} 了。她 很 喜欢 吃 苹果。",
-						"en": "Xiaoyu sits down. She really likes apples."
+						"en": "[Xiaoyu|小雨] [sits down|坐下]. [She|她] [really|很] [likes|喜欢] [apples|苹果]."
 					}
 				]
 			],
@@ -219,57 +219,57 @@
 				[
 					{
 						"zh": "下午，小雨 和 汤姆 坐 在 学校 前面。",
-						"en": "In the afternoon, Xiaoyu and Tom sit in front of the school."
+						"en": "In the [afternoon|下午], [Xiaoyu|小雨] [and|和] [Tom|汤姆] [sit|坐] [in|在] [front of|前面] the [school|学校]."
 					},
 					{
 						"zh": "小雨 有 一 本 汉语 书。",
-						"en": "Xiaoyu has a Chinese book."
+						"en": "[Xiaoyu|小雨] [has|有] [a|一 本] [Chinese|汉语] [book|书]."
 					},
 					{
 						"zh": "“听 我 说：我 叫 小雨。你 叫 什么 名字？”",
-						"en": "\"Listen to me: my name is Xiaoyu. What's your name?\""
+						"en": "\"[Listen to|听] [me|我]: [my|我] [name is|叫] [Xiaoyu|小雨]. [What's|叫 什么] [your|你] [name|名字]?\""
 					},
 					{
 						"zh": "“我…… 叫…… 汤姆。”",
-						"en": "\"My... name is... Tom.\""
+						"en": "\"[My|我]... [name is|叫]... [Tom|汤姆].\""
 					},
 					{
 						"zh": "“你 不 叫 ‘谢谢’？”",
-						"en": "\"Your name isn't 'Thank You'?\""
+						"en": "\"[Your|你] [name isn't|不 叫] '[Thank You|谢谢]'?\""
 					},
 					{
 						"zh": "“不！我 不 叫 ‘谢谢’，我 叫 汤姆！”",
-						"en": "\"No! My name isn't 'Thank You', my name is Tom!\""
+						"en": "\"[No|不]! [My|我] [name isn't|不 叫] '[Thank You|谢谢]', [my|我] [name is|叫] [Tom|汤姆]!\""
 					},
 					{
 						"zh": "小雨 很 高兴：“你 会 说 汉语 了！”",
-						"en": "Xiaoyu is delighted. \"You can speak Chinese now!\""
+						"en": "[Xiaoyu|小雨] is [delighted|很 高兴]. \"[You|你] [can|会] [speak|说] [Chinese|汉语] now!\""
 					},
 					{
 						"zh": "汤姆 写 了 一 个 句子：“我 想 学习 汉语。”",
-						"en": "Tom writes a sentence: \"I want to learn Chinese.\""
+						"en": "[Tom|汤姆] [writes|写] [a|一 个] [sentence|句子]: \"[I|我] [want|想] to [learn|学习] [Chinese|汉语].\""
 					}
 				],
 				[
 					{
 						"zh": "星期+二，老师 说：“谢谢 同学，你 好！”",
-						"en": "On Tuesday, the teacher says, \"Hello, Thank You!\""
+						"en": "On [Tuesday|星期二], the [teacher|老师] [says|说], \"[Hello|你 好], [Thank You|谢谢 同学]!\""
 					},
 					{
 						"zh": "“老师 好！” 汤姆 说，“我 不 叫 ‘谢谢’，我 叫 汤姆。”",
-						"en": "\"Hello, teacher!\" says Tom. \"My name isn't 'Thank You', it's Tom.\""
+						"en": "\"[Hello|好], [teacher|老师]!\" [says|说] [Tom|汤姆]. \"[My|我] [name isn't|不 叫] '[Thank You|谢谢]', [it's|我 叫] [Tom|汤姆].\""
 					},
 					{
 						"zh": "“对不起，汤姆！” 老师 说。",
-						"en": "\"I'm sorry, Tom!\" says the teacher."
+						"en": "\"[I'm sorry|对不起], [Tom|汤姆]!\" [says|说] the [teacher|老师]."
 					},
 					{
 						"zh": "汤姆 很 高兴。这 句[jù]{[sentence]} 话{words}，他 会 说！",
-						"en": "Tom is very happy. This is a sentence he can say!"
+						"en": "[Tom|汤姆] is [very|很] [happy|高兴]. [This|这] is a [sentence|句 话] [he|他] [can|会] [say|说]!"
 					},
 					{
 						"zh": "“没关系！”",
-						"en": "\"It doesn't matter!\""
+						"en": "\"[It doesn't matter|没关系]!\""
 					}
 				]
 			],

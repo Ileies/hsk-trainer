@@ -12,7 +12,7 @@ the database only stores who finished which chapter and who knows which word.
 After every change run:
 
 ```bash
-bun scripts/check-stories.ts [story-id] [--glosses]
+bun scripts/check-stories.ts [story-id] [--glosses] [--links]
 ```
 
 It fails on unknown words, missing translations or meanings, words too hard for the level, and
@@ -39,6 +39,42 @@ Meanings from `words` and the lexicon win over the dictionary definition.
 Readers can mark every word. One that is not exactly its vocabulary (哪儿 only has the part 哪) counts
 as known as its `parts` until the reader marks it. It is stored in `user_story_word` by characters
 and pinyin, so changing the pinyin of a published word forgets what readers marked.
+
+## Links in the translation
+
+Readers start with the English translation. Every word they know in Chinese takes the place of its
+English counterpart, and once they can read all linked words, the sentence turns into the original
+Chinese. For this, `en` links English words to the Chinese ones:
+
+```json
+"zh": "猫 的 名字 叫{is} “米饭”。",
+"en": "The [cat's|猫 的] [name|名字] [was|叫] \"[Rice|米饭]\"."
+```
+
+Only the sentences of the text have links, not titles, questions or descriptions.
+`content/where-is-rice.json` is a complete example.
+
+- **Link by meaning in this sentence.** Swapping the English for the Chinese must make sense: in
+  "The māo de míngzi jiào 'Mǐfàn'" every Chinese word stands where its meaning belongs.
+- **Link nearly everything.** Nouns, verbs, adjectives, adverbs, pronouns, numbers, question words
+  and names always, prepositions and conjunctions when English has a word for them. A word that is
+  not linked stays English until the sentence turns. At least 80% of the words must be linked, not
+  counting grammar words with a meaning in square brackets like 了.
+- **As small as possible.** One English word or phrase to one Chinese word. Several Chinese words
+  share a link only when English cannot be split: `[my|我 的]`, `[a|一 只]`, `[can't|不 能]`,
+  `[cooking|做 菜]`. List them in Chinese order. They must stand next to each other in Chinese,
+  otherwise link only the main one.
+- **Whole English words.** Contractions and `'s` belong inside: `[I'm|我]`, `[Xiaomei's|小美]`.
+  A phrase belongs together when one Chinese word says it: `[to look at|看]`, `[there was|有]`.
+- **Leave out** articles in front of a noun, `to`, helping verbs and punctuation, unless a Chinese
+  word stands for them: `The [cat|猫]`, `have [you|你] [seen|看见]`.
+- **Write the Chinese word as it appears in the text**, without markup: `没+有{did not}` is `没有`,
+  `只[zhī]` is `只`. When a word occurs twice, the first link takes the first one, and
+  a link to several words takes the first place where they stand together.
+- **Do not force it.** When the translation is free and nothing matches, leave the word out. When a
+  sentence would have no link at all, change the translation a little so that it follows the Chinese.
+
+`bun scripts/check-stories.ts <story-id> --links` lists all sentences with the words that have no link.
 
 ## Writing a good story
 

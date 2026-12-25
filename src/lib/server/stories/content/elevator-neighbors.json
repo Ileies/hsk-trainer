@@ -21,163 +21,163 @@
 				[
 					{
 						"zh": "每+天 早上 八 点，高 先生 都 会 在 电梯 里 遇到 林 小姐。",
-						"en": "Every morning at eight, Mr. Gao met Miss Lin in the elevator."
+						"en": "[Every|每天] [morning|早上] at [eight|八 点], [Mr. Gao|高 先生] [met|遇到] [Miss Lin|林 小姐] [in|里] the [elevator|电梯]."
 					},
 					{
 						"zh": "电梯 里 总是 有 很 多 人。",
-						"en": "The elevator was always full of people."
+						"en": "The [elevator|电梯] [was|有] [always|总是] [full of|很 多] [people|人]."
 					},
 					{
 						"zh": "“早上 好，今天 天气 不错{not bad}。” 高 先生 说。",
-						"en": "\"Good morning, nice weather today,\" Mr. Gao would say."
+						"en": "\"[Good morning|早上 好], [nice|不错] [weather|天气] [today|今天],\" [Mr. Gao|高 先生] would [say|说]."
 					},
 					{
 						"zh": "“是 啊，不错{not bad}。” 林 小姐 说。",
-						"en": "\"Yes, not bad,\" Miss Lin would say."
+						"en": "\"[Yes|是], [not bad|不错],\" [Miss Lin|林 小姐] would [say|说]."
 					},
 					{
 						"zh": "然后 他们 就 不 说话 了，一起 看 着 电梯 上 的 数字{number}。",
-						"en": "Then they would stop talking and look at the numbers together."
+						"en": "[Then|然后] [they|他们] would [stop talking|不 说话 了] and [look at|看] the [numbers|数字] [together|一起]."
 					},
 					{
 						"zh": "三 个 星期 了，他们 每+天 都 只 说 这 两 句 话。",
-						"en": "For three weeks they had spoken only these two sentences a day."
+						"en": "For [three|三 个] [weeks|星期] [they|他们] had [spoken|说] [only|只] [these|这] [two|两] [sentences|句 话] [a day|每天]."
 					}
 				],
 				[
 					{
 						"zh": "有+一+天，电梯 里 只 有 他们 两 个 人。",
-						"en": "One day, the two of them were alone in the elevator."
+						"en": "[One day|有一天], the [two|两 个 人] of [them|他们] were alone [in|里] the [elevator|电梯]."
 					},
 					{
 						"zh": "电梯 突然 停{stop} 了，灯 也 坏 了。",
-						"en": "It suddenly stopped, and the light went out too."
+						"en": "[It|电梯] [suddenly|突然] [stopped|停], and the [light|灯] [went out|坏] [too|也]."
 					},
 					{
 						"zh": "“怎么 了？” 林 小姐 有点儿 害怕。",
-						"en": "\"What's going on?\" Miss Lin was a little scared."
+						"en": "\"[What's going on|怎么 了]?\" [Miss Lin|林 小姐] was [a little|有点儿] [scared|害怕]."
 					},
 					{
 						"zh": "“别 担心，我 打 个 电话。”",
-						"en": "\"Don't worry, I'll make a call.\""
+						"en": "\"[Don't|别] [worry|担心], [I'll|我] [make|打] [a|个] [call|电话].\""
 					},
 					{
 						"zh": "高 先生 打+完{finish calling} 电话，说：“他们 说 要 等 一 个 小时。”",
-						"en": "When he was done, Mr. Gao said, \"They say we have to wait an hour.\""
+						"en": "When he was [done|打完 电话], [Mr. Gao|高 先生] [said|说], \"[They|他们] [say|说] we [have to|要] [wait|等] [an|一 个] [hour|小时].\""
 					},
 					{
 						"zh": "“一 个 小时？那…… 今天 天气 不错{not bad}。”",
-						"en": "\"An hour? Well... nice weather today.\""
+						"en": "\"[An|一 个] [hour|小时]? [Well|那]... [nice|不错] [weather|天气] [today|今天].\""
 					},
 					{
 						"zh": "两 个 人 都 笑 了。",
-						"en": "They both laughed."
+						"en": "[They|两 个 人] [both|都] [laughed|笑]."
 					}
 				],
 				[
 					{
 						"zh": "“你 看+起来{look} 很 累。” 高 先生 说。",
-						"en": "\"You look tired,\" said Mr. Gao."
+						"en": "\"[You|你] [look|看起来] [tired|累],\" [said|说] [Mr. Gao|高 先生]."
 					},
 					{
 						"zh": "“因为 我 的 邻居。” 林 小姐 说，“他 住 在 我 楼下，脾气{temper} 特别 坏。”",
-						"en": "\"It's because of my neighbor,\" said Miss Lin. \"He lives below me and has a terrible temper.\""
+						"en": "\"It's [because of|因为] [my|我 的] [neighbor|邻居],\" [said|说] [Miss Lin|林 小姐]. \"[He|他] [lives|住 在] [below|楼下] [me|我] and has a [terrible|特别 坏] [temper|脾气].\""
 					},
 					{
 						"zh": "“他 做 什么 了？”",
-						"en": "\"What did he do?\""
+						"en": "\"[What|什么] did [he|他] [do|做]?\""
 					},
 					{
 						"zh": "“每+天 晚上 九 点，他 都 用 东西 敲{knock} 我 家 的 地[dì]{floor}。咚！咚！咚！”",
-						"en": "\"Every evening at nine he knocks on my floor with something. Bang! Bang! Bang!\""
+						"en": "\"[Every|每天] [evening|晚上] at [nine|九 点] [he|他] [knocks on|敲] [my|我 家 的] [floor|地] [with|用] [something|东西]. [Bang|咚]! [Bang|咚]! [Bang|咚]!\""
 					},
 					{
 						"zh": "“真 奇怪！” 高 先生 说，“我 的 邻居 也 很 奇怪。”",
-						"en": "\"How strange!\" said Mr. Gao. \"My neighbor is strange too.\""
+						"en": "\"[How|真] [strange|奇怪]!\" [said|说] [Mr. Gao|高 先生]. \"[My|我 的] [neighbor|邻居] is [strange|奇怪] [too|也].\""
 					},
 					{
 						"zh": "“是 吗？”",
-						"en": "\"Really?\""
+						"en": "\"[Really|是 吗]?\""
 					},
 					{
 						"zh": "“他 住 在 我 楼上，每+天 晚上 九 点 都 要 搬 桌子！声音 大 极 了！”",
-						"en": "\"He lives above me, and every evening at nine he moves tables around! The noise is awful!\""
+						"en": "\"[He|他] [lives|住 在] [above|楼上] [me|我], and [every|每天] [evening|晚上] at [nine|九 点] he [moves|搬] [tables|桌子] around! The [noise|声音] is [awful|大 极 了]!\""
 					},
 					{
 						"zh": "“搬 桌子？每+天？”",
-						"en": "\"Moving tables? Every day?\""
+						"en": "\"[Moving|搬] [tables|桌子]? [Every day|每天]?\""
 					},
 					{
 						"zh": "“对，每+天。我 觉得 他 应该 去 看{see, visit} 医生。”",
-						"en": "\"Yes, every day. I think he ought to see a doctor.\""
+						"en": "\"[Yes|对], [every day|每天]. [I|我] [think|觉得] [he|他] [ought to|应该] [see|去 看] a [doctor|医生].\""
 					}
 				],
 				[
 					{
 						"zh": "林 小姐 想 了 想，慢慢 地 问：“你 住 在 几 楼？”",
-						"en": "Miss Lin thought for a moment and asked slowly, \"Which floor do you live on?\""
+						"en": "[Miss Lin|林 小姐] [thought for a moment|想 了 想] and [asked|问] [slowly|慢慢 地], \"[Which|几] [floor|楼] do [you|你] [live|住] [on|在]?\""
 					},
 					{
 						"zh": "“七 楼。你 呢{[and...?]}？”",
-						"en": "\"The seventh. And you?\""
+						"en": "\"The [seventh|七 楼]. And [you|你]?\""
 					},
 					{
 						"zh": "“…… 八 楼。”",
-						"en": "\"...The eighth.\""
+						"en": "\"...The [eighth|八 楼].\""
 					},
 					{
 						"zh": "电梯 里 突然 特别 安静。",
-						"en": "Suddenly it was very quiet in the elevator."
+						"en": "[Suddenly|突然] it was [very|特别] [quiet|安静] [in|里] the [elevator|电梯]."
 					}
 				],
 				[
 					{
 						"zh": "“我 没+有{do not} 搬 桌子，” 林 小姐 的 脸 红 了，“我 在{is ...ing} 练习 跳舞。”",
-						"en": "\"I'm not moving tables,\" said Miss Lin, blushing. \"I'm practicing dancing.\""
+						"en": "\"[I'm|我] [not|没有] [moving|搬] [tables|桌子],\" said [Miss Lin|林 小姐], [blushing|脸 红 了]. \"[I'm|我] [practicing|在 练习] [dancing|跳舞].\""
 					},
 					{
 						"zh": "“一+个+人 跳{dance}？”",
-						"en": "\"By yourself?\""
+						"en": "\"[By yourself|一个人]?\""
 					},
 					{
 						"zh": "“对。下 个 月{month} 我 要 参加 一 个 比赛，但是 我 还 没 找+到 一起 跳{dance} 的 人。”",
-						"en": "\"Yes. I'm entering a competition next month, but I haven't found a partner yet.\""
+						"en": "\"[Yes|对]. [I'm|我 要] [entering|参加] [a|一 个] [competition|比赛] [next|下 个] [month|月], [but|但是] [I|我] [haven't|没] [found|找到] a [partner|一起 跳 的 人] [yet|还].\""
 					},
 					{
 						"zh": "高 先生 看 着 自己 的 鞋。",
-						"en": "Mr. Gao looked at his shoes."
+						"en": "[Mr. Gao|高 先生] [looked at|看] [his|自己 的] [shoes|鞋]."
 					},
 					{
 						"zh": "“其实，” 他 小声 地 说，“我 年轻 的 时候，跳舞 跳{dance} 得 还 可以{not bad}。”",
-						"en": "\"Actually,\" he said quietly, \"when I was young, I wasn't a bad dancer.\""
+						"en": "\"[Actually|其实],\" [he|他] [said|说] [quietly|小声 地], \"[when|时候] [I|我] was [young|年轻], I [wasn't a bad dancer|跳舞 跳 得 还 可以].\""
 					}
 				],
 				[
 					{
 						"zh": "一 个 小时 以后，电梯 的 门 终于 打开 了。",
-						"en": "An hour later, the elevator doors finally opened."
+						"en": "[An|一 个] [hour|小时] [later|以后], the [elevator|电梯 的] [doors|门] [finally|终于] [opened|打开]."
 					},
 					{
 						"zh": "“你们 没事 吧？” 外面 的 人 着急 地 问。",
-						"en": "\"Are you all right?\" asked the people outside anxiously."
+						"en": "\"Are [you|你们] [all right|没事]?\" [asked|问] the [people|人] [outside|外面] [anxiously|着急 地]."
 					},
 					{
 						"zh": "他们 没+有{did not} 听见：高 先生 正在 教 林 小姐 怎么 转[zhuàn]{spin}。",
-						"en": "They didn't hear: Mr. Gao was busy showing Miss Lin how to turn."
+						"en": "[They|他们] [didn't|没有] [hear|听见]: [Mr. Gao|高 先生] [was busy|正在] [showing|教] [Miss Lin|林 小姐] [how to|怎么] [turn|转]."
 					}
 				],
 				[
 					{
 						"zh": "从 那天 开始，八 楼 的 晚上 很 安静。",
-						"en": "From that day on, evenings on the eighth floor were quiet."
+						"en": "[From|从] [that day|那天] [on|开始], [evenings|晚上] on the [eighth|八] [floor|楼] were [quiet|安静]."
 					},
 					{
 						"zh": "但是 六 楼 的 邻居 非常 生气。",
-						"en": "But the neighbor on the sixth floor was furious."
+						"en": "[But|但是] the [neighbor|邻居] on the [sixth|六] [floor|楼] was [furious|非常 生气]."
 					},
 					{
 						"zh": "“每+天 晚上 九 点，” 他 说，“楼上 有 两 个 人 在{is ...ing} 搬 桌子！”",
-						"en": "\"Every evening at nine,\" he said, \"two people upstairs are moving tables!\""
+						"en": "\"[Every|每天] [evening|晚上] at [nine|九 点],\" [he|他] [said|说], \"[two|两 个] [people|人] [upstairs|楼上] [are|在] [moving|搬] [tables|桌子]!\""
 					}
 				]
 			],

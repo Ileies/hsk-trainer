@@ -17,155 +17,155 @@
 				[
 					{
 						"zh": "我 爷爷 有 一 只[zhī] 绿色 的 鸟，它 会 说话。",
-						"en": "My grandpa has a green bird, and it can talk."
+						"en": "[My|我] [grandpa|爷爷] [has|有] [a|一 只] [green|绿色] [bird|鸟], and [it|它] [can|会] [talk|说话]."
 					},
 					{
 						"zh": "爷爷 教 了 它 一 年，它 只 学+会{learn} 了 一 句 话：“吃 了 吗？”",
-						"en": "Grandpa taught it for a year, and it learned only one sentence: \"Have you eaten?\""
+						"en": "[Grandpa|爷爷] [taught|教] [it|它] for [a|一] [year|年], and [it|它] [learned|学会] [only|只] [one|一] [sentence|句 话]: \"[Have you eaten|吃 了 吗]?\""
 					},
 					{
 						"zh": "早上，它 说：“吃 了 吗？”",
-						"en": "In the morning it says, \"Have you eaten?\""
+						"en": "In the [morning|早上] [it|它] [says|说], \"[Have you eaten|吃 了 吗]?\""
 					},
 					{
 						"zh": "半夜{midnight}，它 也 说：“吃 了 吗？”",
-						"en": "At midnight it also says, \"Have you eaten?\""
+						"en": "At [midnight|半夜] [it|它] [also|也] [says|说], \"[Have you eaten|吃 了 吗]?\""
 					}
 				],
 				[
 					{
 						"zh": "上{last} 个 月{month}，奶奶 生 爷爷 的 气 了。",
-						"en": "Last month, Grandma got angry with Grandpa."
+						"en": "[Last|上 个] [month|月], [Grandma|奶奶] [got angry with Grandpa|生 爷爷 的 气]."
 					},
 					{
 						"zh": "其实 是 一 件 很 小 的 事情：爷爷 忘记 了 他们 结婚 的 日子{day}。",
-						"en": "It was really a very small matter: Grandpa had forgotten their wedding anniversary."
+						"en": "It [was|是] [really|其实] [a|一 件] [very|很] [small|小] [matter|事情]: [Grandpa|爷爷] had [forgotten|忘记] [their|他们] [wedding anniversary|结婚 的 日子]."
 					},
 					{
 						"zh": "奶奶 做 了 一 桌子 的 菜，爷爷 却{however} 在 公园 和 朋友 喝 啤酒。",
-						"en": "Grandma had made a whole table of food, and Grandpa was in the park drinking beer with his friends."
+						"en": "[Grandma|奶奶] had [made|做] [a whole table|一 桌子] of [food|菜], and [Grandpa|爷爷] was [in|在] the [park|公园] [drinking|喝] [beer|啤酒] [with|和] his [friends|朋友]."
 					},
 					{
 						"zh": "从 那天 开始，奶奶 就 不 跟 爷爷 说话 了。",
-						"en": "From that day on, Grandma stopped talking to Grandpa."
+						"en": "[From|从] [that day|那天] [on|开始], [Grandma|奶奶] [stopped|不] [talking|说话] [to|跟] [Grandpa|爷爷]."
 					}
 				],
 				[
 					{
 						"zh": "如果 有 事情，奶奶 就 让 我 去 说。",
-						"en": "If there was something to say, Grandma sent me."
+						"en": "[If|如果] [there was|有] [something|事情] to [say|说], [Grandma|奶奶] [sent|让] [me|我]."
 					},
 					{
 						"zh": "“告诉 你 爷爷，饭 做 好 了。”",
-						"en": "\"Tell your grandfather that dinner is ready.\""
+						"en": "\"[Tell|告诉] [your|你] [grandfather|爷爷] that [dinner|饭] is [ready|做 好 了].\""
 					},
 					{
 						"zh": "爷爷 就{right there} 坐 在 旁边，他 当然 听见 了。",
-						"en": "Grandpa was sitting right there. Of course he had heard."
+						"en": "[Grandpa|爷爷] was [sitting|坐] [right|就] [there|在 旁边]. [Of course|当然] [he|他] had [heard|听见]."
 					},
 					{
 						"zh": "“爷爷，饭 做 好 了。” 我 说。",
-						"en": "\"Grandpa, dinner is ready,\" I said."
+						"en": "\"[Grandpa|爷爷], [dinner|饭] is [ready|做 好 了],\" [I|我] [said|说]."
 					},
 					{
 						"zh": "“告诉 你 奶奶，我 知道 了。” 爷爷 说。",
-						"en": "\"Tell your grandmother that I know,\" said Grandpa."
+						"en": "\"[Tell|告诉] [your|你] [grandmother|奶奶] that [I|我] [know|知道],\" [said|说] [Grandpa|爷爷]."
 					},
 					{
 						"zh": "我 觉得 他们 比 我 还{even more} 像 孩子。",
-						"en": "I thought they were more like children than I was."
+						"en": "[I|我] [thought|觉得] [they|他们] were [more|还] [like|像] [children|孩子] [than|比] [I|我] was."
 					}
 				],
 				[
 					{
 						"zh": "一 个 星期 过去{pass} 了，奶奶 还是 不 说话。",
-						"en": "A week went by, and Grandma still wasn't talking."
+						"en": "[A|一 个] [week|星期] [went by|过去], and [Grandma|奶奶] [still|还是] [wasn't|不] [talking|说话]."
 					},
 					{
 						"zh": "爷爷 每+天 吃+完{finish eating} 饭，就 去 小 房间 里 跟 鸟 在 一起。",
-						"en": "Every day after dinner, Grandpa went to the little room to be with the bird."
+						"en": "[Every day|每天] [after dinner|吃完 饭], [Grandpa|爷爷] [went|去] to the [little|小] [room|房间] to [be|在 一起] [with|跟] the [bird|鸟]."
 					},
 					{
 						"zh": "他 把 门 关+上，一+个+人 在 里面 说 了 很 久。",
-						"en": "He closed the door and talked in there by himself for a long time."
+						"en": "[He|他] [closed|关上] the [door|门] and [talked|说] [in there|在 里面] [by himself|一个人] [for a long time|很 久]."
 					},
 					{
 						"zh": "“爷爷，你 在{is ...ing} 跟 谁 说话？” 我 问。",
-						"en": "\"Grandpa, who are you talking to?\" I asked."
+						"en": "\"[Grandpa|爷爷], [who|谁] [are|在] [you|你] [talking|说话] [to|跟]?\" [I|我] [asked|问]."
 					},
 					{
 						"zh": "“没+有{no} 谁，我 在{is ...ing} 教 鸟。”",
-						"en": "\"Nobody. I'm teaching the bird.\""
+						"en": "\"[Nobody|没有 谁]. [I'm|我] [teaching|在 教] the [bird|鸟].\""
 					}
 				],
 				[
 					{
 						"zh": "星期+天，爷爷 去 超市 买 菜 了。",
-						"en": "On Sunday, Grandpa went to the supermarket to buy groceries."
+						"en": "On [Sunday|星期天], [Grandpa|爷爷] [went|去] to the [supermarket|超市] to [buy|买] [groceries|菜]."
 					},
 					{
 						"zh": "奶奶 在 小 房间 里 打扫，鸟 在 旁边 看 着 她。",
-						"en": "Grandma was sweeping the little room, and the bird was watching her."
+						"en": "[Grandma|奶奶] was [sweeping|打扫] the [little|小] [room|房间], and the [bird|鸟] was [watching|看] [her|她]."
 					},
 					{
 						"zh": "突然，鸟 说话 了：“小兰，对不起。”",
-						"en": "Suddenly the bird spoke. \"Xiaolan, I'm sorry.\""
+						"en": "[Suddenly|突然] the [bird|鸟] [spoke|说话]. \"[Xiaolan|小兰], [I'm sorry|对不起].\""
 					},
 					{
 						"zh": "奶奶 停+了+下来{stop}。小兰 是 奶奶 的 名字。",
-						"en": "Grandma froze. Xiaolan is her name."
+						"en": "[Grandma|奶奶] [froze|停了下来]. [Xiaolan|小兰] [is|是] [her|奶奶 的] [name|名字]."
 					},
 					{
 						"zh": "这个{this} 世界 上，只有{only} 爷爷 这样 叫 她。",
-						"en": "In the whole world, only Grandpa calls her that."
+						"en": "[In|上] the whole [world|世界], [only|只有] [Grandpa|爷爷] [calls|叫] [her|她] [that|这样]."
 					},
 					{
 						"zh": "“小兰，我 错 了。” 鸟 又 说，“别 生气 了。”",
-						"en": "\"Xiaolan, I was wrong,\" the bird went on. \"Don't be angry.\""
+						"en": "\"[Xiaolan|小兰], [I|我] was [wrong|错],\" the [bird|鸟] [went on|又 说]. \"[Don't|别] be [angry|生气].\""
 					},
 					{
 						"zh": "奶奶 看 着 鸟，没+有{did not} 说话。",
-						"en": "Grandma looked at the bird and said nothing."
+						"en": "[Grandma|奶奶] [looked at|看] the [bird|鸟] and [said nothing|没有 说话]."
 					},
 					{
 						"zh": "鸟 想 了 想，最后{finally} 说：“你 做 的 菜 最 好吃…… 吃 了 吗？”",
-						"en": "The bird thought for a moment and finally said, \"Your cooking is the best... Have you eaten?\""
+						"en": "The [bird|鸟] [thought for a moment|想 了 想] and [finally|最后] [said|说], \"[Your|你] [cooking|做 的 菜] is [the best|最 好吃]... [Have you eaten|吃 了 吗]?\""
 					},
 					{
 						"zh": "奶奶 笑 了，笑 着 笑 着，眼睛 就 红 了。",
-						"en": "Grandma laughed, and as she laughed her eyes turned red."
+						"en": "[Grandma|奶奶] [laughed|笑 了], and [as she laughed|笑 着 笑 着] her [eyes|眼睛] [turned red|红 了]."
 					}
 				],
 				[
 					{
 						"zh": "爷爷 回+来 的 时候，桌子 上 都 是 他 爱 吃 的 菜。",
-						"en": "When Grandpa came back, the table was full of his favorite dishes."
+						"en": "[When|时候] [Grandpa|爷爷] [came back|回来], the [table|桌子] [was full of|上 都 是] [his|他] [favorite|爱 吃 的] [dishes|菜]."
 					},
 					{
 						"zh": "奶奶 对[duì]{to, toward} 他 说：“吃 了 吗？”",
-						"en": "Grandma said to him, \"Have you eaten?\""
+						"en": "[Grandma|奶奶] [said|说] [to|对] [him|他], \"[Have you eaten|吃 了 吗]?\""
 					},
 					{
 						"zh": "爷爷 站 在 门口，不 敢 相信 自己 的 耳朵。",
-						"en": "Grandpa stood in the doorway and could not believe his ears."
+						"en": "[Grandpa|爷爷] [stood|站] [in|在] the [doorway|门口] and [could not|不 敢] [believe|相信] [his|自己 的] [ears|耳朵]."
 					},
 					{
 						"zh": "“没…… 没+有{not yet}。” 他 说。",
-						"en": "\"N... not yet,\" he said."
+						"en": "\"[N|没]... [not yet|没有],\" [he|他] [said|说]."
 					},
 					{
 						"zh": "“那 还 站 着 做 什么？快 去 洗 手。”",
-						"en": "\"Then what are you standing there for? Go and wash your hands.\""
+						"en": "\"[Then|那] [what|什么] are you [standing|站] there for? [Go|去] and [wash|洗] your [hands|手].\""
 					}
 				],
 				[
 					{
 						"zh": "晚上，我 听见 鸟 又 说 了 一 句 新 的 话。",
-						"en": "That evening I heard the bird say another new sentence."
+						"en": "That [evening|晚上] [I|我] [heard|听见] the [bird|鸟] [say|说] another [new|新] [sentence|话]."
 					},
 					{
 						"zh": "它 学 的 是 奶奶 的 声音：“你 这个{this} 老 东西！”",
-						"en": "It was imitating Grandma's voice: \"You silly old thing!\""
+						"en": "[It|它] was [imitating|学] [Grandma's|奶奶 的] [voice|声音]: \"[You|你] silly [old|老] [thing|东西]!\""
 					}
 				]
 			],

@@ -3,16 +3,22 @@
  * Validates every story in src/lib/server/stories/content against the vocabulary database
  * (read-only): markup, unknown words, words above the story's level, translations, questions.
  *
- * Usage: bun scripts/check-stories.ts [story-id] [--glosses]
+ * Usage: bun scripts/check-stories.ts [story-id] [--glosses] [--links]
  *   --glosses  also list every word with the meaning(s) readers will see
+ *   --links    also list every sentence with its links and the words that have none
  */
 import { Database } from 'bun:sqlite';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { getDatabasePath } from '#lib/server/db/path.js';
-import { buildVocabIndex, parseSentence, type Lexicon } from '#lib/server/stories/markup.js';
+import {
+	buildVocabIndex,
+	parseSentence,
+	parseTranslation,
+	type Lexicon
+} from '#lib/server/stories/markup.js';
 import type { StoryFile, StoryLine } from '#lib/server/stories/format.js';
-import type { StoryVocab } from '#lib/stories.js';
+import type { StoryToken, StoryVocab } from '#lib/stories.js';
 
 /**
  * Share of running words that may be harder than the story's level. They are always glossed.
@@ -20,6 +26,8 @@ import type { StoryVocab } from '#lib/stories.js';
  */
 const maxHardShare = (hskLevel: number) => (hskLevel === 6 ? 0.2 : 0.125);
 const MAX_GLOSS_LENGTH = 22;
+/** Share of the Chinese words, without grammar words, that the translation must link to. */
+const MIN_LINKED_SHARE = 0.8;
 
 const DIR = join(import.meta.dir, '../src/lib/server/stories');
 const args = process.argv.slice(2);
@@ -48,8 +56,39 @@ for (const file of readdirSync(join(DIR, 'content')).sort()) {
 	let hard = 0;
 	let characters = 0;
 	let sentences = 0;
+	let linkable = 0;
+	let linked = 0;
 	const hardWords = new Map<string, number>();
 	const seen = new Map<string, number>();
+
+	const checkLinks = (line: StoryLine, tokens: StoryToken[]) => {
+		let mix;
+		try {
+			({ mix } = parseTranslation(line.en, tokens));
+		} catch (err) {
+			return problem(`${err instanceof Error ? err.message : err} in "${line.en}"`);
+		}
+		const linkedTokens = new Set(mix.flatMap((part) => part.tokens));
+		if (linkedTokens.size === 0) problem(`no links in "${line.en}"`);
+		if (/[,;:!?]\p{L}/u.test(mix.map((part) => part.text).join(''))) {
+			problem(`no space after a mark in "${line.en}"`);
+		}
+		mix.forEach(({ text, tokens: own }, i) => {
+			if (own.length === 0) return;
+			const before = mix[i - 1]?.text.at(-1) ?? '';
+			const after = mix[i + 1]?.text[0] ?? '';
+			if (/\p{L}/u.test(before + after)) problem(`link inside a word: "${text}" in "${line.en}"`);
+		});
+		// Meanings in square brackets mark grammar words, which English has no word for
+		const content = tokens.map((t, i) => ({ t, i })).filter(({ t }) => !t.gloss.startsWith('['));
+		const missing = content.filter(({ i }) => !linkedTokens.has(i));
+		linkable += content.length;
+		linked += content.length - missing.length;
+		if (args.includes('--links')) {
+			const rest = missing.map(({ t }) => t.text).join(' ');
+			console.log(`${line.zh}\n  ${line.en}${rest ? `\n  not linked: ${rest}` : ''}`);
+		}
+	};
 
 	const check = (line: StoryLine, isText: boolean) => {
 		if (!line.en.trim()) problem(`no translation for "${line.zh}"`);
@@ -61,6 +100,7 @@ for (const file of readdirSync(join(DIR, 'content')).sort()) {
 			return problem(`${err instanceof Error ? err.message : err} in "${line.zh}"`);
 		}
 		if (isText && !/[。！？…：][”’]*$/.test(line.zh.trim())) problem(`no final mark: "${line.zh}"`);
+		if (isText) checkLinks(line, tokens);
 		for (const token of tokens) {
 			const isName = /^\p{Lu}/u.test(token.pinyin) && token.vocabIds.length === 0;
 			const key = `${token.text} ${token.pinyin}`;
@@ -99,6 +139,9 @@ for (const file of readdirSync(join(DIR, 'content')).sort()) {
 	if (hard / running > maxHardShare(story.hskLevel)) {
 		problem(`${((hard / running) * 100).toFixed(1)}% of the words are above HSK ${story.hskLevel}`);
 	}
+	if (linked / linkable < MIN_LINKED_SHARE) {
+		problem(`only ${((linked / linkable) * 100).toFixed(1)}% of the words are linked`);
+	}
 	rows.push({
 		id,
 		hsk: story.hskLevel,
@@ -106,6 +149,7 @@ for (const file of readdirSync(join(DIR, 'content')).sort()) {
 		sentences,
 		characters,
 		words: seen.size,
+		linked: `${Math.round((linked / linkable) * 100)}% linked`,
 		hard: [...hardWords].map(([w, n]) => `${w}${n > 1 ? n : ''}`).join(' ')
 	});
 }

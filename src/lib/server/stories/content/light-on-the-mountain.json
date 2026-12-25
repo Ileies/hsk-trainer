@@ -25,69 +25,69 @@
 				[
 					{
 						"zh": "去年 秋天{autumn}，我 和 小方 去 北方 爬山。",
-						"en": "Last autumn, Xiaofang and I went hiking in the north."
+						"en": "[Last|去年] [autumn|秋天], [Xiaofang|小方] [and|和] [I|我] [went|去] [hiking|爬山] in the [north|北方]."
 					},
 					{
 						"zh": "我们 住 在 山 下 的 一 个 小 宾馆 里。",
-						"en": "We stayed at a small guesthouse at the foot of the mountain."
+						"en": "[We|我们] [stayed|住] [at|在] [a|一 个] [small|小] [guesthouse|宾馆] [at the foot of|下] the [mountain|山]."
 					},
 					{
 						"zh": "宾馆 的 阿姨 很 热情，早上 给 我们 做 了 面条 和 鸡蛋。",
-						"en": "The landlady was very warm. In the morning she made us noodles and eggs."
+						"en": "The [landlady|宾馆 的 阿姨] was [very|很] [warm|热情]. In the [morning|早上] she [made|做] [us|给 我们] [noodles|面条] [and|和] [eggs|鸡蛋]."
 					},
 					{
 						"zh": "“你们 打算 走 哪 条 路？” 她 问。",
-						"en": "\"Which path do you plan to take?\" she asked."
+						"en": "\"[Which|哪 条] [path|路] do [you|你们] [plan|打算] to [take|走]?\" [she|她] [asked|问]."
 					},
 					{
 						"zh": "“左边 那 条，听+说{hear that} 那边 的 花 很 漂亮。”",
-						"en": "\"The one on the left, we hear the flowers are beautiful there.\""
+						"en": "\"[The one|那 条] on the [left|左边], [we hear|听说] the [flowers|花] are [beautiful|漂亮] [there|那边].\""
 					},
 					{
 						"zh": "阿姨 突然 不 笑 了。“下午 三 点 以前，一定 要 下山。”",
-						"en": "Suddenly she stopped smiling. \"You must be down before three in the afternoon.\""
+						"en": "[Suddenly|突然] [she|阿姨] [stopped smiling|不 笑 了]. \"You [must|一定 要] [be down|下山] [before|以前] [three|三 点] in the [afternoon|下午].\""
 					},
 					{
 						"zh": "“为什么？”",
-						"en": "\"Why?\""
+						"en": "\"[Why|为什么]?\""
 					},
 					{
 						"zh": "“山 上 的 天气 变化 很 快。” 她 说，“而且，天黑{nightfall} 以后，左边 的 路 很 危险{dangerous}。”",
-						"en": "\"The weather changes fast up there,\" she said. \"And after dark, the left path is very dangerous.\""
+						"en": "\"The [weather|天气] [changes|变化] [fast|很 快] [up there|山 上],\" [she|她] [said|说]. \"[And|而且] [after|以后] [dark|天黑], the [left|左边] [path|路] is [very|很] [dangerous|危险].\""
 					}
 				],
 				[
 					{
 						"zh": "那天 的 天气 好 极 了，天 很 蓝，没+有{without} 云。",
-						"en": "The weather that day was perfect, the sky blue, without a cloud."
+						"en": "The [weather|天气] [that day|那天] was [perfect|好 极 了], the [sky|天] [blue|蓝], [without|没有] a [cloud|云]."
 					},
 					{
 						"zh": "我们 一边 爬，一边 唱歌，一边 照相{take photos}。",
-						"en": "We climbed, sang and took pictures."
+						"en": "[We|我们] [climbed|一边 爬], [sang|一边 唱歌] and [took pictures|一边 照相]."
 					},
 					{
 						"zh": "中午 十二{12} 点，我们 就 到 了 山 上 最 高 的 地方。",
-						"en": "At twelve noon we had already reached the top."
+						"en": "At [twelve|十二 点] [noon|中午] [we|我们] had [already|就] [reached|到] [the top|山 上 最 高 的 地方]."
 					},
 					{
 						"zh": "“时间 还 早，” 小方 说，“我们 再 走 远 一点儿 吧。”",
-						"en": "\"It's still early,\" said Xiaofang. \"Let's walk a little farther.\""
+						"en": "\"It's [still|还] [early|早],\" [said|说] [Xiaofang|小方]. \"[Let's|我们] [walk|走] [a little|一点儿] [farther|远].\""
 					},
 					{
 						"zh": "这+时候，一 只[zhī] 很 大 的 白 鸟 从 我们 头 上 飞+过{fly past}。",
-						"en": "Just then a big white bird flew over our heads."
+						"en": "[Just then|这时候] [a|一 只] [big|大] [white|白] [bird|鸟] [flew|飞过] [over|上] [our|我们] [heads|头]."
 					},
 					{
 						"zh": "小方 是 一 个 特别 爱 照相{take photos} 的 人。",
-						"en": "Xiaofang loves taking pictures more than anything."
+						"en": "[Xiaofang|小方] [loves|爱] [taking pictures|照相] [more than anything|特别]."
 					},
 					{
 						"zh": "他 拿 着 照相机，跟 着{following} 那 只[zhī] 鸟，离开 了 小 路。",
-						"en": "Holding his camera, he followed the bird and left the path."
+						"en": "[Holding|拿 着] his [camera|照相机], [he|他] [followed|跟 着] [the|那 只] [bird|鸟] and [left|离开] the [path|小 路]."
 					},
 					{
 						"zh": "我 当然 也 跟 着{following} 他 去 了。",
-						"en": "And I, of course, followed him."
+						"en": "And [I|我], [of course|当然], [followed|跟 着] [him|他]."
 					}
 				]
 			],
@@ -117,77 +117,77 @@
 				[
 					{
 						"zh": "下午 四 点，我们 发现 找 不 到 路 了。",
-						"en": "At four in the afternoon, we realized that we could not find the path."
+						"en": "At [four|四 点] in the [afternoon|下午], [we|我们] [realized|发现] that we [could not find|找 不 到] the [path|路]."
 					},
 					{
 						"zh": "“应该 向 南 走。” 小方 说。",
-						"en": "\"We should go south,\" said Xiaofang."
+						"en": "\"We [should|应该] [go|走] [south|向 南],\" [said|说] [Xiaofang|小方]."
 					},
 					{
 						"zh": "“哪边{which way} 是 南？” 我 问。他 没+有 回答。",
-						"en": "\"Which way is south?\" I asked. He did not answer."
+						"en": "\"[Which way|哪边] [is|是] [south|南]?\" [I|我] [asked|问]. [He|他] [did not|没有] [answer|回答]."
 					},
 					{
 						"zh": "太阳 不见 了，山 上 起 雾{fog} 了。",
-						"en": "The sun was gone, and fog came up on the mountain."
+						"en": "The [sun|太阳] was [gone|不见 了], and [fog|雾] [came up|起] [on|上] the [mountain|山]."
 					},
 					{
 						"zh": "五 米 以外{beyond} 的 东西，我们 都 看 不 清楚。",
-						"en": "We could not make out anything more than five meters away."
+						"en": "[We|我们] [could not make out|看 不 清楚] [anything|东西] [more than|以外] [five|五] [meters|米] away."
 					},
 					{
 						"zh": "“别 担心，手机 里 有 地图。”",
-						"en": "\"Don't worry, there's a map on my phone.\""
+						"en": "\"[Don't|别] [worry|担心], [there's|有] a [map|地图] [on|里] my [phone|手机].\""
 					},
 					{
 						"zh": "小方 拿+出 手机，看 了 一会儿，脸 慢慢 变 白 了。",
-						"en": "Xiaofang took out his phone, looked at it for a while, and slowly his face turned pale."
+						"en": "[Xiaofang|小方] [took out|拿出] his [phone|手机], [looked at|看] it [for a while|一会儿], and [slowly|慢慢] his [face|脸] [turned|变] [pale|白]."
 					},
 					{
 						"zh": "“没+有{no} 电 了。你 的 呢{[and...?]}？”",
-						"en": "\"The battery's dead. What about yours?\""
+						"en": "\"[The battery's dead|没有 电 了]. [What about|呢] [yours|你 的]?\""
 					},
 					{
 						"zh": "“在 宾馆 的 桌子 上。” 我 说。",
-						"en": "\"It's on the table at the guesthouse,\" I said."
+						"en": "\"[It's|在] [on|上] the [table|桌子] at the [guesthouse|宾馆],\" [I|我] [said|说]."
 					}
 				],
 				[
 					{
 						"zh": "天{sky} 越 来 越 黑，也 越 来 越 冷。",
-						"en": "It grew darker and darker, and colder and colder."
+						"en": "[It|天] grew [darker and darker|越 来 越 黑], [and|也] [colder and colder|越 来 越 冷]."
 					},
 					{
 						"zh": "我们 只 有 半 个 面包 和 一点儿 水。",
-						"en": "All we had was half a loaf of bread and a little water."
+						"en": "All [we|我们] [had|有] was [half a loaf of|半 个] [bread|面包] [and|和] [a little|一点儿] [water|水]."
 					},
 					{
 						"zh": "“都 是 我 不 好，” 小方 说，“如果 我 没+有 去 照 那 只[zhī] 鸟……”",
-						"en": "\"It's all my fault,\" said Xiaofang. \"If I hadn't gone after that bird...\""
+						"en": "\"[It's|是] [all|都] [my fault|我 不 好],\" [said|说] [Xiaofang|小方]. \"[If|如果] [I|我] [hadn't|没有] [gone|去] after [that|那 只] [bird|鸟]...\""
 					},
 					{
 						"zh": "“别 说 了，留{save} 点儿 力气{strength} 走 路。”",
-						"en": "\"Don't. Save your strength for walking.\""
+						"en": "\"[Don't|别 说 了]. [Save|留] your [strength|力气] for [walking|走 路].\""
 					},
 					{
 						"zh": "突然，我 听见 了 一 个 声音。",
-						"en": "Suddenly I heard a sound."
+						"en": "[Suddenly|突然] [I|我] [heard|听见] [a|一 个] [sound|声音]."
 					},
 					{
 						"zh": "“你 听！是 狗！”",
-						"en": "\"Listen! It's a dog!\""
+						"en": "\"[Listen|你 听]! [It's|是] a [dog|狗]!\""
 					},
 					{
 						"zh": "我们 向 那个 声音 走+去，走 了 大概{about} 十 分钟。",
-						"en": "We walked toward the sound for about ten minutes."
+						"en": "[We|我们] [walked|走去] [toward|向] [the|那个] [sound|声音] for [about|大概] [ten|十] [minutes|分钟]."
 					},
 					{
 						"zh": "雾{fog} 里 出现 了 一点儿 黄色 的 光{light}。",
-						"en": "A faint yellow light appeared in the fog."
+						"en": "[A faint|一点儿] [yellow|黄色] [light|光] [appeared|出现] [in|里] the [fog|雾]."
 					},
 					{
 						"zh": "那 是 一 个 很 小 的 房子{house}，窗户 里 有 灯。",
-						"en": "It was a very small house with a light in the window."
+						"en": "[It|那] [was|是] [a|一 个] [very|很] [small|小] [house|房子] [with|有] a [light|灯] [in|里] the [window|窗户]."
 					}
 				]
 			],
@@ -217,97 +217,97 @@
 				[
 					{
 						"zh": "我们 还 没+有 敲{knock} 门，门 就 开 了。",
-						"en": "We had not even knocked when the door opened."
+						"en": "[We|我们] [had not even|还 没有] [knocked|敲 门] [when|就] the [door|门] [opened|开]."
 					},
 					{
 						"zh": "一 个 老+人 站 在 门口，旁边 是 一 只[zhī] 黑色 的 大 狗。",
-						"en": "An old man stood in the doorway, a big black dog beside him."
+						"en": "[An|一 个] [old man|老人] [stood|站] [in|在] the [doorway|门口], [a|一 只] [big|大] [black|黑色] [dog|狗] [beside him|旁边]."
 					},
 					{
 						"zh": "“进+来 吧，” 他 说，“我 知道 你们 会 来。”",
-						"en": "\"Come in,\" he said. \"I knew you would come.\""
+						"en": "\"[Come in|进来],\" [he|他] [said|说]. \"[I|我] [knew|知道] [you|你们] [would|会] [come|来].\""
 					},
 					{
 						"zh": "“您 怎么 知道？” 小方 问。",
-						"en": "\"How did you know?\" asked Xiaofang."
+						"en": "\"[How|怎么] did [you|您] [know|知道]?\" [asked|问] [Xiaofang|小方]."
 					},
 					{
 						"zh": "“黑子 告诉 我 的。” 老+人 看 了 看 狗。",
-						"en": "\"Heizi told me.\" The old man glanced at the dog."
+						"en": "\"[Heizi|黑子] [told|告诉] [me|我].\" The [old man|老人] [glanced at|看 了 看] the [dog|狗]."
 					}
 				],
 				[
 					{
 						"zh": "房子{house} 里 没+有{was no} 电视，也 没+有{was no} 电话，但是 非常 干净。",
-						"en": "There was no TV in the house, and no telephone, but it was very clean."
+						"en": "[There was no|没有] [TV|电视] [in|里] the [house|房子], [and|也] [no|没有] [telephone|电话], [but|但是] it was [very|非常] [clean|干净]."
 					},
 					{
 						"zh": "老+人 给 我们 做 了 两 碗 面条。",
-						"en": "The old man made us two bowls of noodles."
+						"en": "The [old man|老人] [made|做] [us|给 我们] [two|两] [bowls of|碗] [noodles|面条]."
 					},
 					{
 						"zh": "那 是 我 吃过 的 最 好吃 的 面条。",
-						"en": "They were the best noodles I have ever eaten."
+						"en": "[They|那] [were|是] the [best|最 好吃] [noodles|面条] [I|我] [have ever eaten|吃过]."
 					},
 					{
 						"zh": "“您 一+个+人 住 在 这儿 吗？” 我 问。",
-						"en": "\"Do you live here all by yourself?\" I asked."
+						"en": "\"Do [you|您] [live|住] [here|在 这儿] [all by yourself|一个人]?\" [I|我] [asked|问]."
 					},
 					{
 						"zh": "“我 有 黑子。” 他 说，“以前，我 在 山 下 有 一 个 家，还 有 一 个 女儿。”",
-						"en": "\"I have Heizi,\" he said. \"I used to have a home at the foot of the mountain, and a daughter.\""
+						"en": "\"[I|我] [have|有] [Heizi|黑子],\" [he|他] [said|说]. \"[I|我] [used to|以前] [have|有] [a|一 个] [home|家] [at the foot of|下] the [mountain|山], [and|还 有] [a|一 个] [daughter|女儿].\""
 					},
 					{
 						"zh": "“您 不 想{miss} 她 吗？”",
-						"en": "\"Don't you miss her?\""
+						"en": "\"[Don't|不] [you|您] [miss|想] [her|她]?\""
 					},
 					{
 						"zh": "“每+天 都 想{miss}。但是 山 上 总是 有人 迷路，我 不 能 走{leave}。”",
-						"en": "\"Every day. But there is always someone getting lost up here. I can't leave.\""
+						"en": "\"[Every day|每天]. [But|但是] there is [always|总是] [someone|有人] [getting lost|迷路] [up here|山 上]. [I|我] [can't|不 能] [leave|走].\""
 					}
 				],
 				[
 					{
 						"zh": "外面 开始 下{fall} 雪。黑子 睡 在 我 的 脚 边，很 暖和{warm}。",
-						"en": "Outside it began to snow. Heizi slept by my feet, nice and warm."
+						"en": "[Outside|外面] it [began|开始] to [snow|下 雪]. [Heizi|黑子] [slept|睡] [by|边] [my|我 的] [feet|脚], [nice and|很] [warm|暖和]."
 					},
 					{
 						"zh": "“明天 早上，走 右边 的 路。” 老+人 说，“记住{remember}，别 走 左边。”",
-						"en": "\"Tomorrow morning, take the path on the right,\" said the old man. \"Remember, not the left one.\""
+						"en": "\"[Tomorrow|明天] [morning|早上], [take|走] the [path|路] on the [right|右边],\" [said|说] the [old man|老人]. \"[Remember|记住], [not|别 走] the [left|左边] one.\""
 					},
 					{
 						"zh": "“谢谢 您！我们 怎么 感谢{thank} 您 呢{[question]}？”",
-						"en": "\"Thank you! How can we ever repay you?\""
+						"en": "\"[Thank you|谢谢 您]! [How|怎么] can [we|我们] ever [repay|感谢] [you|您]?\""
 					},
 					{
 						"zh": "他 想 了 很 久。",
-						"en": "He thought for a long time."
+						"en": "[He|他] [thought|想] for [a long time|很 久]."
 					},
 					{
 						"zh": "“如果 遇到 我 女儿，告诉 她，那天 我 没+有 忘记 她 的 生日。”",
-						"en": "\"If you meet my daughter, tell her that I did not forget her birthday that day.\""
+						"en": "\"[If|如果] you [meet|遇到] [my|我] [daughter|女儿], [tell|告诉] [her|她] that [I|我] [did not|没有] [forget|忘记] [her|她 的] [birthday|生日] [that day|那天].\""
 					}
 				],
 				[
 					{
 						"zh": "第+二+天 我们 起床 的 时候，老+人 和 狗 都 不 在 了。",
-						"en": "When we got up the next day, the old man and the dog were gone."
+						"en": "[When|时候] [we|我们] [got up|起床] the [next day|第二天], the [old man|老人] [and|和] the [dog|狗] were [gone|不 在 了]."
 					},
 					{
 						"zh": "桌子 上 还 有 两 碗 热 面条。",
-						"en": "On the table stood two bowls of hot noodles."
+						"en": "[On|上] the [table|桌子] [stood|有] [two|两] [bowls of|碗] [hot|热] [noodles|面条]."
 					},
 					{
 						"zh": "小方 写 了 一 张 字条{note}：“谢谢！”",
-						"en": "Xiaofang wrote a note: \"Thank you!\""
+						"en": "[Xiaofang|小方] [wrote|写] [a|一 张] [note|字条]: \"[Thank you|谢谢]!\""
 					},
 					{
 						"zh": "他 把 字条{note} 跟 一+百{hundred} 块 钱 一起 放 在 碗 下面。",
-						"en": "He put it under the bowls together with a hundred yuan."
+						"en": "[He|他] [put|放] [it|字条] [under|下面] the [bowls|碗] [together|一起] [with|跟] [a hundred|一百] [yuan|块 钱]."
 					},
 					{
 						"zh": "然后，我们 走 了 右边 的 路。",
-						"en": "Then we took the path on the right."
+						"en": "[Then|然后] [we|我们] [took|走] the [path|路] on the [right|右边]."
 					}
 				]
 			],
@@ -346,105 +346,105 @@
 				[
 					{
 						"zh": "中午，我们 终于 回到 了 宾馆。",
-						"en": "At noon we were finally back at the guesthouse."
+						"en": "At [noon|中午] [we|我们] were [finally|终于] [back at|回到] the [guesthouse|宾馆]."
 					},
 					{
 						"zh": "阿姨 跑+出来{run out}，差+点儿{almost} 哭 了：“你们 昨天 晚上 在 哪儿？”",
-						"en": "The landlady came running out, almost in tears. \"Where were you last night?\""
+						"en": "The [landlady|阿姨] [came running out|跑出来], [almost|差点儿] [in tears|哭]. \"[Where|哪儿] [were|在] [you|你们] [last night|昨天 晚上]?\""
 					},
 					{
 						"zh": "“山 上 有 一 个 老+人 帮助 了 我们，” 小方 说，“他 有 一 只[zhī] 黑 狗。”",
-						"en": "\"An old man on the mountain helped us,\" said Xiaofang. \"He has a black dog.\""
+						"en": "\"[An|有 一 个] [old man|老人] [on|上] the [mountain|山] [helped|帮助] [us|我们],\" [said|说] [Xiaofang|小方]. \"[He|他] [has|有] [a|一 只] [black|黑] [dog|狗].\""
 					},
 					{
 						"zh": "阿姨 手 里 的 盘子 掉{fall} 在 了 地[dì]{ground} 上。",
-						"en": "The plate in her hand fell to the floor."
+						"en": "The [plate|盘子] [in|里] [her|阿姨] [hand|手] [fell|掉] [to|在] the [floor|地 上]."
 					},
 					{
 						"zh": "“你们 说 什么？”",
-						"en": "\"What did you say?\""
+						"en": "\"[What|什么] did [you|你们] [say|说]?\""
 					}
 				],
 				[
 					{
 						"zh": "她 走+进 房间，拿 来 了 一 张 很 旧 的 照片。",
-						"en": "She went into a room and brought out a very old photograph."
+						"en": "[She|她] [went into|走进] a [room|房间] and [brought out|拿 来] [a|一 张] [very|很] [old|旧] [photograph|照片]."
 					},
 					{
 						"zh": "照片 上 有 一 个 老+人、一 个 年轻 的 女人 和 一 只[zhī] 黑色 的 大 狗。",
-						"en": "It showed an old man, a young woman and a big black dog."
+						"en": "[It|照片 上] [showed|有] [an|一 个] [old man|老人], [a|一 个] [young|年轻] [woman|女人] [and|和] [a|一 只] [big|大] [black|黑色] [dog|狗]."
 					},
 					{
 						"zh": "“就+是{that's exactly} 他！” 我 说，“还 有 黑子！”",
-						"en": "\"That's him!\" I said. \"And Heizi!\""
+						"en": "\"[That's|就是] [him|他]!\" [I|我] [said|说]. \"[And|还 有] [Heizi|黑子]!\""
 					},
 					{
 						"zh": "“这 个 女人 是 我，” 阿姨 说，“这 个 老+人 是 我 爸爸。”",
-						"en": "\"The woman is me,\" said the landlady. \"The old man is my father.\""
+						"en": "\"[The|这 个] [woman|女人] [is|是] [me|我],\" [said|说] the [landlady|阿姨]. \"[The|这 个] [old man|老人] [is|是] [my|我] [father|爸爸].\""
 					},
 					{
 						"zh": "“三+十{30} 年 以前，有 两 个 学生 在 山 上 迷路 了。”",
-						"en": "\"Thirty years ago, two students got lost on the mountain.\""
+						"en": "\"[Thirty|三十] [years|年] [ago|以前], [two|两 个] [students|学生] [got lost|迷路] [on|上] the [mountain|山].\""
 					},
 					{
 						"zh": "“那天 晚上 下{fall} 大雪{heavy snow}，爸爸 带 着 黑子 去 找 他们。”",
-						"en": "\"It was snowing hard that night. Dad took Heizi and went looking for them.\""
+						"en": "\"It was [snowing hard|下 大雪] [that|那天] [night|晚上]. [Dad|爸爸] [took|带 着] [Heizi|黑子] and [went|去] [looking for|找] [them|他们].\""
 					},
 					{
 						"zh": "“学生 回+来 了。爸爸 和 黑子 没+有 回+来。”",
-						"en": "\"The students came back. Dad and Heizi did not.\""
+						"en": "\"The [students|学生] [came back|回来]. [Dad|爸爸] [and|和] [Heizi|黑子] [did not|没有 回来].\""
 					}
 				],
 				[
 					{
 						"zh": "我们 都 不 说话 了。",
-						"en": "None of us said a word."
+						"en": "[None of us|我们 都 不] [said a word|说话]."
 					},
 					{
 						"zh": "“那天，” 我 小声 地 问，“是 不 是 您 的 生日？”",
-						"en": "\"That day,\" I asked quietly, \"was it your birthday?\""
+						"en": "\"[That day|那天],\" [I|我] [asked|问] [quietly|小声 地], \"[was it|是 不 是] [your|您 的] [birthday|生日]?\""
 					},
 					{
 						"zh": "阿姨 看 着 我，眼睛 红 了：“你 怎么 知道？”",
-						"en": "The landlady looked at me, and her eyes turned red. \"How do you know?\""
+						"en": "The [landlady|阿姨] [looked at|看 着] [me|我], and her [eyes|眼睛] [turned red|红 了]. \"[How|怎么] do [you|你] [know|知道]?\""
 					},
 					{
 						"zh": "“他 让 我 告诉 您，他 没+有 忘记。”",
-						"en": "\"He asked me to tell you that he didn't forget.\""
+						"en": "\"[He|他] [asked|让] [me|我] to [tell|告诉] [you|您] that [he|他] [didn't|没有] [forget|忘记].\""
 					}
 				],
 				[
 					{
 						"zh": "下午，我们 又 跟 阿姨 一起 上山 了。",
-						"en": "In the afternoon we went up the mountain again, together with her."
+						"en": "In the [afternoon|下午] [we|我们] [went up the mountain|上山] [again|又], [together|一起] [with|跟] [her|阿姨]."
 					},
 					{
 						"zh": "那个 小 房子{house} 还 在，但是 门 坏 了，窗户 也 没+有 了。",
-						"en": "The little house was still there, but the door was broken and the windows were gone."
+						"en": "[The|那个] [little|小] [house|房子] was [still|还] [there|在], [but|但是] the [door|门] was [broken|坏 了] [and|也] the [windows|窗户] were [gone|没有 了]."
 					},
 					{
 						"zh": "里面 都 是 草 和 叶子{leaves}，很 多 年 没+有{no} 人 住 了。",
-						"en": "Inside it was all grass and leaves. Nobody had lived there for many years."
+						"en": "[Inside|里面] it [was|是] [all|都] [grass|草] [and|和] [leaves|叶子]. [Nobody|没有 人] had [lived|住] there for [many|很 多] [years|年]."
 					},
 					{
 						"zh": "“我们 是 不 是 找 错 了 地方？” 小方 说。",
-						"en": "\"Maybe we've got the wrong place,\" said Xiaofang."
+						"en": "\"[Maybe|是 不 是] [we've|我们] [got|找] the [wrong|错] [place|地方],\" [said|说] [Xiaofang|小方]."
 					},
 					{
 						"zh": "我 没+有 回答。我 在{is ...ing} 看 那 张 旧 桌子。",
-						"en": "I did not answer. I was looking at the old table."
+						"en": "[I|我] [did not|没有] [answer|回答]. [I|我] [was|在] [looking at|看] [the|那 张] [old|旧] [table|桌子]."
 					},
 					{
 						"zh": "桌子 上 有 两 个 干净 的 碗。",
-						"en": "On the table stood two clean bowls."
+						"en": "[On|上] the [table|桌子] [stood|有] [two|两 个] [clean|干净] [bowls|碗]."
 					},
 					{
 						"zh": "碗 下面，是 一+百{hundred} 块 钱 和 那 张 字条{note}。",
-						"en": "Under them were a hundred yuan and a thank-you note."
+						"en": "[Under|下面] [them|碗] [were|是] [a hundred|一百] [yuan|块 钱] [and|和] [the|那 张] thank-you [note|字条]."
 					},
 					{
 						"zh": "很 远 的 地方，有 一 只[zhī] 狗 在{is ...ing} 叫{bark}。",
-						"en": "Somewhere far away, a dog was barking."
+						"en": "[Somewhere far away|很 远 的 地方], [a|一 只] [dog|狗] [was|在] [barking|叫]."
 					}
 				]
 			],

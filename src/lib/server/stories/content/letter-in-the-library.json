@@ -41,79 +41,79 @@
 				[
 					{
 						"zh": "李月 是 大学生{college student}，周末 在 一 个 老 图书馆 帮忙。",
-						"en": "Li Yue is a college student. On weekends she helps out in an old library."
+						"en": "[Li Yue|李月] [is|是] a [college student|大学生]. On [weekends|周末] she [helps out|帮忙] [in|在] [an|一 个] [old|老] [library|图书馆]."
 					},
 					{
 						"zh": "这个 图书馆 很 旧，下 个 月{month} 就 要 搬+到 一 个 新 的 地方。",
-						"en": "The library is very old, and next month it will move to a new place."
+						"en": "[The|这个] [library|图书馆] is [very|很] [old|旧], and [next|下 个] [month|月] it [will|就 要] [move to|搬到] [a|一 个] [new|新 的] [place|地方]."
 					},
 					{
 						"zh": "李月 的 工作 是 检查 旧 书，决定 哪些 书 可以 搬 走{away}。",
-						"en": "Li Yue's job is to check the old books and decide which ones can be moved."
+						"en": "[Li Yue's|李月 的] [job|工作] [is|是] to [check|检查] the [old|旧] [books|书] and [decide|决定] [which ones|哪些 书] [can|可以] be [moved|搬 走]."
 					},
 					{
 						"zh": "星期+六 下午，图书馆 里 很 安静。",
-						"en": "On Saturday afternoon, the library is very quiet."
+						"en": "On [Saturday|星期六] [afternoon|下午], the [library|图书馆] is [very|很] [quiet|安静]."
 					},
 					{
 						"zh": "只有 一 个 老 奶奶 坐 在 窗户 旁边 看 书，她 每 个 星期+六 都 来。",
-						"en": "Only one old lady is sitting by the window, reading. She comes every Saturday."
+						"en": "[Only|只有] [one|一 个] [old|老] [lady|奶奶] is [sitting|坐] [by|旁边] the [window|窗户], [reading|看 书]. [She|她] [comes|来] [every|每 个] [Saturday|星期六]."
 					}
 				],
 				[
 					{
 						"zh": "李月 拿 起{up} 一 本 书，名字 叫 《北方 的 鸟》。",
-						"en": "Li Yue picks up a book called \"Birds of the North\"."
+						"en": "[Li Yue|李月] [picks up|拿 起] [a|一 本] [book|书] [called|名字 叫] \"[Birds|鸟] of the [North|北方]\"."
 					},
 					{
 						"zh": "书 很 旧，几乎 没+有{no} 人 借。",
-						"en": "The book is very old, and hardly anyone borrows it."
+						"en": "The [book|书] is [very|很] [old|旧], and [hardly anyone|几乎 没有 人] [borrows|借] it."
 					},
 					{
 						"zh": "突然，一 张 纸 从 书 里 掉+出来{fall out} 了。",
-						"en": "Suddenly a sheet of paper falls out of the book."
+						"en": "[Suddenly|突然] [a sheet of|一 张] [paper|纸] [falls out|掉出来] [of|从] the [book|书]."
 					},
 					{
 						"zh": "那 是 一 封{[letter]} 信，上面 写 着：“一九八三{1983} 年 五 月{month} 六 日”。",
-						"en": "It is a letter, and on it is written: \"May 6, 1983\"."
+						"en": "[It|那] [is|是] [a|一 封] [letter|信], and [on it|上面] is [written|写 着]: \"[May|五 月] [6|六 日], [1983|一九八三 年]\"."
 					},
 					{
 						"zh": "“四+十{40} 多 年 以前！” 李月 坐 在 地[dì]{floor} 上，开始 读 信。",
-						"en": "\"More than forty years ago!\" Li Yue sits down on the floor and begins to read."
+						"en": "\"[More than forty|四十 多] [years|年] [ago|以前]!\" [Li Yue|李月] [sits down|坐] [on|上] the [floor|地] and [begins|开始] to [read|读 信]."
 					}
 				],
 				[
 					{
 						"zh": "“27 号，你 好！”",
-						"en": "\"Hello, number 27!\""
+						"en": "\"[Hello|你 好], [number 27|27 号]!\""
 					},
 					{
 						"zh": "“我 不 知道 你 的 名字，只 知道 你 的 借+书+卡{library card} 是 27 号。”",
-						"en": "\"I don't know your name, only that your library card is number 27.\""
+						"en": "\"[I|我] [don't|不] [know|知道] [your|你 的] [name|名字], [only|只 知道] that [your|你 的] [library card|借书卡] [is|是] [number 27|27 号].\""
 					},
 					{
 						"zh": "“每 次 我 借 一 本 书，都 发现 27 号 已经 借过 了。”",
-						"en": "\"Every time I borrow a book, I discover that number 27 has already borrowed it.\""
+						"en": "\"[Every|每] [time|次] [I|我] [borrow|借] [a|一 本] [book|书], I [discover|发现] that [number 27|27 号] has [already|已经] [borrowed|借过] it.\""
 					},
 					{
 						"zh": "“关于 鸟 的 书，关于 历史 的 书，关于 月亮 的 书……”",
-						"en": "\"Books about birds, books about history, books about the moon...\""
+						"en": "\"[Books|书] [about|关于] [birds|鸟], [books|书] [about|关于] [history|历史], [books|书] [about|关于] the [moon|月亮]...\""
 					},
 					{
 						"zh": "“这个 城市 里，怎么 会 有 一 个 跟 我 这么 像 的 人？”",
-						"en": "\"How can there be someone in this city who is so much like me?\""
+						"en": "\"[How|怎么] [can|会] [there be|有] [someone|人] [in|里] [this|这个] [city|城市] who is [so much|这么] [like|像] [me|我]?\""
 					},
 					{
 						"zh": "“我 很 想 认识 你，但是 我 不 敢 在 图书馆 里 问。”",
-						"en": "\"I'd very much like to meet you, but I don't dare to ask in the library.\""
+						"en": "\"[I'd|我] [very much|很] [like|想] to [meet|认识] [you|你], [but|但是] [I|我] [don't|不] [dare|敢] to [ask|问] [in|在] the [library|图书馆].\""
 					},
 					{
 						"zh": "“如果 你 也 愿意，就 去 公园 吧。河 边 有 一 把{[chair]} 石头{stone} 椅子，看看 椅子 下面。”",
-						"en": "\"If you'd like to as well, go to the park. There is a stone bench by the river. Look under the bench.\""
+						"en": "\"[If|如果] [you'd|你] [like to|愿意] [as well|也], [go to|去] the [park|公园]. [There is|有] [a|一 把] [stone|石头] [bench|椅子] [by|边] the [river|河]. [Look|看看] [under|下面] the [bench|椅子].\""
 					},
 					{
 						"zh": "信 的 最后{at the end}，没+有{was no} 名字，只 写 着：“19 号”。",
-						"en": "At the end of the letter there is no name, only \"Number 19\"."
+						"en": "At the [end|最后] of the [letter|信] [there is no|没有] [name|名字], [only|只] \"[Number 19|19 号]\"."
 					}
 				]
 			],
@@ -156,93 +156,93 @@
 				[
 					{
 						"zh": "李月 马上 给 同学 陈明 打 了 一 个 电话。",
-						"en": "Li Yue immediately calls her classmate Chen Ming."
+						"en": "[Li Yue|李月] [immediately|马上] [calls|打 了 一 个 电话] her [classmate|同学] [Chen Ming|陈明]."
 					},
 					{
 						"zh": "“你 有 时间 吗？我们 去 公园 找 一 把{[chair]} 椅子。”",
-						"en": "\"Do you have time? Let's go to the park and look for a bench.\""
+						"en": "\"Do [you|你] [have|有] [time|时间]? [Let's|我们] [go to|去] the [park|公园] and [look for|找] [a|一 把] [bench|椅子].\""
 					},
 					{
 						"zh": "“公园 里 有 一+百{100} 把{[chair]} 椅子。” 陈明 说。",
-						"en": "\"There are a hundred benches in the park,\" says Chen Ming."
+						"en": "\"[There are|有] [a hundred|一百 把] [benches|椅子] [in|里] the [park|公园],\" [says|说] [Chen Ming|陈明]."
 					},
 					{
 						"zh": "“我 要 找 的 是 四+十{40} 年 以前 的。”",
-						"en": "\"I'm looking for one from forty years ago.\""
+						"en": "\"[I'm|我] [looking for|要 找] one from [forty|四十] [years|年] [ago|以前].\""
 					},
 					{
 						"zh": "陈明 是 一 个 对[duì]{in} 什么 都 感 兴趣 的 人，十 分钟 就 骑 着 自行车 来 了。",
-						"en": "Chen Ming is interested in everything. Ten minutes later he is there on his bicycle."
+						"en": "[Chen Ming|陈明] is [interested|感 兴趣] [in|对] [everything|什么 都]. [Ten|十] [minutes|分钟] later he [is there|来 了] [on|骑 着] his [bicycle|自行车]."
 					}
 				],
 				[
 					{
 						"zh": "公园 的 变化 很 大。河 边 现在 都 是 新 的 椅子。",
-						"en": "The park has changed a lot. Along the river, all the benches are new now."
+						"en": "The [park|公园] has [changed|变化] [a lot|很 大]. [Along|边] the [river|河], [all|都] the [benches|椅子] [are|是] [new|新 的] [now|现在]."
 					},
 					{
 						"zh": "他们 找 了 一 个 多 小时，什么 都 没 找+到。",
-						"en": "They search for more than an hour and find nothing."
+						"en": "[They|他们] [search|找] for [more than an|一 个 多] [hour|小时] and [find|找到] [nothing|什么 都 没]."
 					},
 					{
 						"zh": "一 个 叔叔 在 旁边 打扫，李月 就 去 问 他。",
-						"en": "A man is sweeping nearby, so Li Yue asks him."
+						"en": "[A|一 个] [man|叔叔] is [sweeping|打扫] [nearby|在 旁边], [so|就] [Li Yue|李月] [asks|问] [him|他]."
 					},
 					{
 						"zh": "“石头{stone} 的 椅子？有 一 把{[chair]}，在 那 棵 大 树 后面，没+有{no} 人 坐。”",
-						"en": "\"A stone bench? There is one, behind that big tree. Nobody sits there.\""
+						"en": "\"A [stone|石头 的] [bench|椅子]? [There is|有] [one|一 把], [behind|后面] [that|那 棵] [big|大] [tree|树]. [Nobody|没有 人] [sits|坐] there.\""
 					}
 				],
 				[
 					{
 						"zh": "椅子 上 都 是 叶子{leaves}。陈明 用 手机 的 灯 照{shine on} 椅子 下面。",
-						"en": "The bench is covered in leaves. Chen Ming shines his phone's light underneath."
+						"en": "The [bench|椅子] [is covered in|上 都 是] [leaves|叶子]. [Chen Ming|陈明] [shines|照] his [phone's|手机 的] [light|灯] [underneath|椅子 下面]."
 					},
 					{
 						"zh": "“有 东西！” 他 大声 说。",
-						"en": "\"There's something here!\" he shouts."
+						"en": "\"[There's|有] [something|东西] here!\" [he|他] [shouts|大声 说]."
 					},
 					{
 						"zh": "那 是 一 个 小 铁+盒{tin box}，因为 时间 太 久，很 难 打开。",
-						"en": "It is a small tin box. After so long, it is hard to open."
+						"en": "[It|那] [is|是] [a|一 个] [small|小] [tin box|铁盒]. After [so long|时间 太 久], it is [hard|难] to [open|打开]."
 					},
 					{
 						"zh": "李月 的 手 都 疼 了，盒子{box} 终于 开 了。",
-						"en": "Li Yue's hands are hurting by the time the box finally opens."
+						"en": "[Li Yue's|李月 的] [hands|手] are [hurting|疼] by the time the [box|盒子] [finally|终于] [opens|开]."
 					},
 					{
 						"zh": "里面 有 一 张 黑+白[bái]{black and white} 照片，照片 上 是 一 个 茶 馆{house}。",
-						"en": "Inside is a black-and-white photograph of a teahouse."
+						"en": "[Inside|里面] [is|有] [a|一 张] [black-and-white|黑白] [photograph|照片] of [a|一 个] [teahouse|茶 馆]."
 					},
 					{
 						"zh": "照片 后面 写 着 几 句 话：",
-						"en": "On the back a few lines are written:"
+						"en": "On the [back|后面] [a few|几 句] [lines|话] are [written|写 着]:"
 					},
 					{
 						"zh": "“你 真的 来 了！我 太 高兴 了。”",
-						"en": "\"You really came! I'm so happy.\""
+						"en": "\"[You|你] [really|真的] [came|来]! [I'm|我] [so|太] [happy|高兴].\""
 					},
 					{
 						"zh": "“每 个 星期+六 下午 四 点，我 都 在 这个 茶 馆{house} 等 你。”",
-						"en": "\"Every Saturday at four in the afternoon, I'll be waiting for you in this teahouse.\""
+						"en": "\"[Every|每 个] [Saturday|星期六] at [four|四 点] in the [afternoon|下午], [I'll|我] be [waiting for|等] [you|你] [in|在] [this|这个] [teahouse|茶 馆].\""
 					},
 					{
 						"zh": "“我 会 坐 在 窗户 旁边，桌子 上 放 一 本 关于 鸟 的 书。”",
-						"en": "\"I'll be sitting by the window, with a book about birds on the table.\""
+						"en": "\"[I'll|我 会] be [sitting|坐] [by|旁边] the [window|窗户], with [a|一 本] [book|书] [about|关于] [birds|鸟] [on|上] the [table|桌子].\""
 					}
 				],
 				[
 					{
 						"zh": "“他 等 了 多久？” 陈明 小声 地 问。",
-						"en": "\"How long did he wait?\" asks Chen Ming quietly."
+						"en": "\"[How long|多久] did [he|他] [wait|等]?\" [asks|问] [Chen Ming|陈明] [quietly|小声 地]."
 					},
 					{
 						"zh": "李月 看 着 照片，没+有 回答。",
-						"en": "Li Yue looks at the photograph and does not answer."
+						"en": "[Li Yue|李月] [looks at|看 着] the [photograph|照片] and [does not|没有] [answer|回答]."
 					},
 					{
 						"zh": "盒子{box} 从来{ever} 没+有{not} 被 打开过。",
-						"en": "The box had never been opened."
+						"en": "The [box|盒子] [had never|从来 没有] [been|被] [opened|打开过]."
 					}
 				]
 			],
@@ -281,77 +281,77 @@
 				[
 					{
 						"zh": "第+二+天，他们 拿 着 照片 去 老 城区{old town}。",
-						"en": "The next day they go to the old town with the photograph."
+						"en": "The [next day|第二天] [they|他们] [go to|去] the [old town|老 城区] [with|拿 着] the [photograph|照片]."
 					},
 					{
 						"zh": "但是 那里 的 街道 跟 照片 上 完全{completely} 不 一样。",
-						"en": "But the streets there look nothing like the picture."
+						"en": "[But|但是] the [streets|街道] [there|那里] look [nothing like|完全 不 一样] the [picture|照片]."
 					},
 					{
 						"zh": "他们 问 了 很 多 人，大家 都 说 不 知道。",
-						"en": "They ask many people, and nobody knows."
+						"en": "[They|他们] [ask|问] [many|很 多] [people|人], and [nobody knows|大家 都 说 不 知道]."
 					},
 					{
 						"zh": "“照片 太 旧 了，” 陈明 说，“而且 我 饿 了。我们 先 吃 点儿 东西 吧。”",
-						"en": "\"The photo is too old,\" says Chen Ming. \"And I'm hungry. Let's have something to eat first.\""
+						"en": "\"The [photo|照片] is [too|太] [old|旧],\" [says|说] [Chen Ming|陈明]. \"[And|而且] [I'm|我] [hungry|饿]. [Let's|我们] have [something|点儿 东西] to [eat|吃] [first|先].\""
 					}
 				],
 				[
 					{
 						"zh": "街 角 有 一 个 小 咖啡 店，他们 走+进+去，坐 在 窗户 旁边。",
-						"en": "On the corner is a small café. They go in and sit down by the window."
+						"en": "On the [corner|街 角] [is|有] [a|一 个] [small|小] [café|咖啡 店]. [They|他们] [go in|走进去] and [sit down|坐] [by|旁边] the [window|窗户]."
 					},
 					{
 						"zh": "李月 把 照片 放 在 桌子 上，突然 不 动 了。",
-						"en": "Li Yue puts the photo on the table and suddenly freezes."
+						"en": "[Li Yue|李月] [puts|放] the [photo|照片] [on|上] the [table|桌子] and [suddenly|突然] [freezes|不 动]."
 					},
 					{
 						"zh": "“你 看 这个 窗户，” 她 说，“再 看看 照片。”",
-						"en": "\"Look at this window,\" she says. \"And now look at the photo.\""
+						"en": "\"[Look at|你 看] [this|这个] [window|窗户],\" [she|她] [says|说]. \"[And now|再] [look at|看看] the [photo|照片].\""
 					},
 					{
 						"zh": "一样 的 窗户，一样 的 门，只 是 桌子 变 了。",
-						"en": "The same window, the same door. Only the tables have changed."
+						"en": "The [same|一样 的] [window|窗户], the [same|一样 的] [door|门]. [Only|只 是] the [tables|桌子] have [changed|变]."
 					},
 					{
 						"zh": "“我们 就{right} 坐 在 茶 馆{house} 里！”",
-						"en": "\"We're sitting right in the teahouse!\""
+						"en": "\"[We're|我们] [sitting|坐] [right|就] [in|在] the [teahouse|茶 馆]!\""
 					}
 				],
 				[
 					{
 						"zh": "咖啡 店 的 经理 是 一 个 年轻 的 女人，她 姓 周。",
-						"en": "The manager of the café is a young woman called Zhou."
+						"en": "The [manager|经理] of the [café|咖啡 店] [is|是] [a|一 个] [young|年轻 的] [woman|女人] [called|姓] [Zhou|周]."
 					},
 					{
 						"zh": "“对，这里 以前 是 我 爷爷 的 茶 馆{house}。” 她 说。",
-						"en": "\"That's right, this used to be my grandfather's teahouse,\" she says."
+						"en": "\"[That's right|对], [this|这里] [used to|以前] [be|是] [my|我] [grandfather's|爷爷 的] [teahouse|茶 馆],\" [she|她] [says|说]."
 					},
 					{
 						"zh": "“你 爷爷 是 不 是 很 喜欢 看 书？他 的 借+书+卡{library card} 是 不 是 19 号？” 李月 着急 地 问。",
-						"en": "\"Does your grandfather love reading? Was his library card number 19?\" asks Li Yue eagerly."
+						"en": "\"[Does|是 不 是] [your|你] [grandfather|爷爷] [love|很 喜欢] [reading|看 书]? [Was|是 不 是] [his|他 的] [library card|借书卡] [number 19|19 号]?\" [asks|问] [Li Yue|李月] [eagerly|着急 地]."
 					},
 					{
 						"zh": "周 小姐 笑 了：“你们 自己 问 他 吧，他 就{right} 在 楼上。”",
-						"en": "Miss Zhou laughs. \"Ask him yourselves, he's right upstairs.\""
+						"en": "[Miss Zhou|周 小姐] [laughs|笑]. \"[Ask|问] [him|他] [yourselves|你们 自己], [he's|他] [right|就] [upstairs|在 楼上].\""
 					}
 				],
 				[
 					{
 						"zh": "周 爷爷 已经 八+十{80} 多 岁 了，但是 耳朵 很 好。",
-						"en": "Grandpa Zhou is over eighty, but his hearing is excellent."
+						"en": "[Grandpa Zhou|周 爷爷] is [over eighty|八十 多 岁], [but|但是] his [hearing|耳朵] is [excellent|很 好]."
 					},
 					{
 						"zh": "他 看 着 照片，看 了 很 长 时间。",
-						"en": "He looks at the photograph for a very long time."
+						"en": "[He|他] [looks at|看 着] the [photograph|照片] for a [very|很] [long|长] [time|时间]."
 					},
 					{
 						"zh": "“这 张 照片 是 我 照{take (a photo)} 的，” 他 说，“但是 我 不 是 19 号。”",
-						"en": "\"I took this picture,\" he says. \"But I'm not number 19.\""
+						"en": "\"[I|我] [took|照] [this|这 张] [picture|照片],\" [he|他] [says|说]. \"[But|但是] [I'm|我] [not|不 是] [number 19|19 号].\""
 					},
 					{
 						"zh": "“19 号 是 我 最 好 的 朋友。”",
-						"en": "\"Number 19 is my best friend.\""
+						"en": "\"[Number 19|19 号] [is|是] [my|我] [best|最 好 的] [friend|朋友].\""
 					}
 				]
 			],
@@ -382,81 +382,81 @@
 				[
 					{
 						"zh": "“他 姓 王，是 一 个 数学 老师。” 周 爷爷 说。",
-						"en": "\"His name is Wang, and he was a math teacher,\" says Grandpa Zhou."
+						"en": "\"[His name is|他 姓] [Wang|王], and he [was|是] [a|一 个] [math|数学] [teacher|老师],\" [says|说] [Grandpa Zhou|周 爷爷]."
 					},
 					{
 						"zh": "“他 很 聪明，但是 一 看见 女孩，就 一 句 话 都 说 不 出来{out}。”",
-						"en": "\"He was very clever, but whenever he saw a girl, he couldn't get out a single word.\""
+						"en": "\"[He|他] was [very|很] [clever|聪明], [but|但是] [whenever he saw|一 看见] a [girl|女孩], he [couldn't get out|说 不 出来] [a single|一 句] [word|话].\""
 					},
 					{
 						"zh": "“所以 他 才 写 信？” 陈明 问。",
-						"en": "\"So that's why he wrote a letter?\" asks Chen Ming."
+						"en": "\"[So|所以] that's why [he|他] [wrote|写] a [letter|信]?\" [asks|问] [Chen Ming|陈明]."
 					},
 					{
 						"zh": "“对。他 写 了 十 几{a few more than} 次 才 写+好{finish writing}。”",
-						"en": "\"Yes. It took him more than ten tries to finish it.\""
+						"en": "\"[Yes|对]. It took [him|他] [more than ten|十 几] [tries|次] to [finish|写好] it.\""
 					}
 				],
 				[
 					{
 						"zh": "“他 每 个 星期+六 都 来，坐 在 窗户 旁边，桌子 上 放 着 那 本 书。”",
-						"en": "\"He came every Saturday and sat by the window with that book on the table.\""
+						"en": "\"[He|他] [came|来] [every|每 个] [Saturday|星期六] and [sat|坐] [by|旁边] the [window|窗户] with [that|那 本] [book|书] [on|上] the [table|桌子].\""
 					},
 					{
 						"zh": "“门 一 响，他 就 站+起来{stand up}。但是 进+来 的 总是 别人。”",
-						"en": "\"Whenever the door opened, he stood up. But it was always somebody else.\""
+						"en": "\"Whenever the [door|门] [made a sound|响], [he|他] [stood up|站起来]. [But|但是] it was [always|总是] [somebody else|别人].\""
 					},
 					{
 						"zh": "“他 等 了 多久？” 李月 问。",
-						"en": "\"How long did he wait?\" asks Li Yue."
+						"en": "\"[How long|多久] did [he|他] [wait|等]?\" [asks|问] [Li Yue|李月]."
 					},
 					{
 						"zh": "“两 年。”",
-						"en": "\"Two years.\""
+						"en": "\"[Two|两] [years|年].\""
 					},
 					{
 						"zh": "房间 里 很 安静。",
-						"en": "The room is very quiet."
+						"en": "The [room|房间] is [very|很] [quiet|安静]."
 					},
 					{
 						"zh": "“后来{later}，他 的 学校 让 他 去 南方{the south} 工作。”",
-						"en": "\"Later, his school sent him to work in the south.\""
+						"en": "\"[Later|后来], [his|他 的] [school|学校] [sent|让] [him|他] to [work|工作] in the [south|南方].\""
 					},
 					{
 						"zh": "“走{leave} 以前，他 对[duì]{to, toward} 我 说：‘可能 27 号 不 喜欢 我 的 信。’”",
-						"en": "\"Before he left, he said to me, 'Maybe number 27 didn't like my letter.'\""
+						"en": "\"[Before|以前] he [left|走], [he|他] [said|说] [to|对] [me|我], '[Maybe|可能] [number 27|27 号] [didn't|不] [like|喜欢] [my|我 的] [letter|信].'\""
 					},
 					{
 						"zh": "“我 说：‘可能 她 没+有 看见。’ 但是 他 不 相信。”",
-						"en": "\"I said, 'Maybe she never saw it.' But he didn't believe me.\""
+						"en": "\"[I|我] [said|说], '[Maybe|可能] [she|她] [never|没有] [saw|看见] it.' [But|但是] [he|他] [didn't|不] [believe|相信] me.\""
 					}
 				],
 				[
 					{
 						"zh": "“他 现在 在 哪儿？” 陈明 问。",
-						"en": "\"Where is he now?\" asks Chen Ming."
+						"en": "\"[Where|哪儿] [is|在] [he|他] [now|现在]?\" [asks|问] [Chen Ming|陈明]."
 					},
 					{
 						"zh": "“还 在 南方{the south}。每 年 春节{Chinese New Year}，他 都 给 我 打电话。”",
-						"en": "\"Still in the south. He calls me every year at Chinese New Year.\""
+						"en": "\"[Still|还] [in|在] the [south|南方]. [He|他] [calls|打电话] [me|我] [every|每] [year|年] at [Chinese New Year|春节].\""
 					},
 					{
 						"zh": "“他…… 结婚 了 吗？” 李月 小心 地 问。",
-						"en": "\"Did he... get married?\" asks Li Yue carefully."
+						"en": "\"Did [he|他]... [get married|结婚]?\" [asks|问] [Li Yue|李月] [carefully|小心 地]."
 					},
 					{
 						"zh": "“结 了。他 的 妻子 十 年 以前 去世{pass away} 了。现在 他 一+个+人 住，养{keep} 了 很 多 鸟。”",
-						"en": "\"He did. His wife died ten years ago. Now he lives alone and keeps a lot of birds.\""
+						"en": "\"[He did|结 了]. [His|他 的] [wife|妻子] [died|去世] [ten|十] [years|年] [ago|以前]. [Now|现在] [he|他] [lives|住] [alone|一个人] and [keeps|养] [a lot of|很 多] [birds|鸟].\""
 					}
 				],
 				[
 					{
 						"zh": "李月 站+起来{stand up}：“周 爷爷，请 您 先 别 告诉 他。”",
-						"en": "Li Yue stands up. \"Grandpa Zhou, please don't tell him yet.\""
+						"en": "[Li Yue|李月] [stands up|站起来]. \"[Grandpa Zhou|周 爷爷], [please|请] [don't|别] [tell|告诉] [him|他] [yet|先].\""
 					},
 					{
 						"zh": "“我们 要 先 找+到 27 号。”",
-						"en": "\"First we have to find number 27.\""
+						"en": "\"[First|先] [we|我们] [have to|要] [find|找到] [number 27|27 号].\""
 					}
 				]
 			],
@@ -495,109 +495,109 @@
 				[
 					{
 						"zh": "星期+一，李月 去 问 图书馆 的 馆长[guǎn zhǎng]{director}。",
-						"en": "On Monday, Li Yue asks the director of the library."
+						"en": "On [Monday|星期一], [Li Yue|李月] [asks|问] the [director|馆长] of the [library|图书馆]."
 					},
 					{
 						"zh": "“四+十{40} 年 以前 的 借+书+卡{library card}？在 楼下 的 旧 箱子{box} 里。”",
-						"en": "\"Library cards from forty years ago? In the old boxes downstairs.\""
+						"en": "\"[Library cards|借书卡] from [forty|四十] [years|年] [ago|以前]? [In|在] the [old|旧] [boxes|箱子] [downstairs|楼下].\""
 					},
 					{
 						"zh": "楼下 有 五+十{50} 多 个 箱子{box}。",
-						"en": "Downstairs there are more than fifty boxes."
+						"en": "[Downstairs|楼下] [there are|有] [more than fifty|五十 多 个] [boxes|箱子]."
 					},
 					{
 						"zh": "李月 和 陈明 找 了 三 个 晚上，他们 的 脸 和 手 都 黑 了。",
-						"en": "Li Yue and Chen Ming search for three evenings. Their faces and hands are black."
+						"en": "[Li Yue|李月] [and|和] [Chen Ming|陈明] [search|找] for [three|三 个] [evenings|晚上]. [Their|他们 的] [faces|脸] [and|和] [hands|手] are [black|黑]."
 					},
 					{
 						"zh": "“找+到 了！” 陈明 终于 叫+了+起来{cry out}，“27 号，白兰！”",
-						"en": "\"Found it!\" Chen Ming finally shouts. \"Number 27, Bai Lan!\""
+						"en": "\"[Found it|找到 了]!\" [Chen Ming|陈明] [finally|终于] [shouts|叫了起来]. \"[Number 27|27 号], [Bai Lan|白兰]!\""
 					},
 					{
 						"zh": "李月 觉得 这个 名字 很 熟{familiar}，但是 想 不 起来{recall} 在 哪儿 听过。",
-						"en": "The name sounds familiar to Li Yue, but she can't remember where she has heard it."
+						"en": "[The|这个] [name|名字] sounds [familiar|熟] to [Li Yue|李月], [but|但是] she [can't remember|想 不 起来] [where|在 哪儿] she has [heard|听过] it."
 					}
 				],
 				[
 					{
 						"zh": "星期+六 又 到 了。",
-						"en": "Saturday comes around again."
+						"en": "[Saturday|星期六] [comes around|到] [again|又]."
 					},
 					{
 						"zh": "那个 老 奶奶 又 坐 在 窗户 旁边 看 书。",
-						"en": "The old lady is sitting by the window again, reading."
+						"en": "[The|那个] [old|老] [lady|奶奶] is [sitting|坐] [by|旁边] the [window|窗户] [again|又], [reading|看 书]."
 					},
 					{
 						"zh": "李月 给 她 拿 去 一 杯 热 茶：“奶奶，您 总是 看 关于 鸟 的 书。”",
-						"en": "Li Yue brings her a cup of hot tea. \"You always read books about birds, ma'am.\""
+						"en": "[Li Yue|李月] [brings|拿 去] [her|她] [a cup of|一 杯] [hot|热] [tea|茶]. \"[You|您] [always|总是] [read|看] [books|书] [about|关于] [birds|鸟], [ma'am|奶奶].\""
 					},
 					{
 						"zh": "“是 啊，” 奶奶 笑 着 说，“我 年轻 的 时候 就 喜欢。”",
-						"en": "\"Yes,\" says the old lady with a smile. \"I've loved them since I was young.\""
+						"en": "\"[Yes|是 啊],\" [says|说] the [old lady|奶奶] [with a smile|笑 着]. \"[I've|我] [loved|喜欢] them since I was [young|年轻].\""
 					},
 					{
 						"zh": "“那 时候，我 每 个 星期 都 来 借 书。”",
-						"en": "\"Back then I came here every week to borrow books.\""
+						"en": "\"[Back then|那 时候] [I|我] [came|来] here [every|每 个] [week|星期] to [borrow|借] [books|书].\""
 					},
 					{
 						"zh": "李月 的 心 跳 得 很 快：“奶奶，您…… 贵+姓{your surname}？”",
-						"en": "Li Yue's heart is beating fast. \"May I ask... your name, ma'am?\""
+						"en": "[Li Yue's|李月 的] [heart|心] is [beating|跳] [fast|快]. \"May I ask... [your name|贵姓], [ma'am|奶奶]?\""
 					},
 					{
 						"zh": "“我 姓 白。”",
-						"en": "\"My name is Bai.\""
+						"en": "\"[My name is|我 姓] [Bai|白].\""
 					}
 				],
 				[
 					{
 						"zh": "李月 把 那 封{[letter]} 信 放 在 她 面前[miàn qián]{in front of}。",
-						"en": "Li Yue places the letter in front of her."
+						"en": "[Li Yue|李月] [places|放] [the|那 封] [letter|信] [in front of|面前] [her|她]."
 					},
 					{
 						"zh": "白 奶奶 戴+上{put on} 眼镜，慢慢 地 读，读 了 一 遍，又 读 了 一 遍。",
-						"en": "Grandma Bai puts on her glasses and reads slowly, once, and then once more."
+						"en": "[Grandma Bai|白 奶奶] [puts on|戴上] her [glasses|眼镜] and [reads|读] [slowly|慢慢 地], [once|读 了 一 遍], and then [once more|又 读 了 一 遍]."
 					},
 					{
 						"zh": "“我 没+有 看见过 这 封{[letter]} 信。” 她 的 声音 很 小。",
-						"en": "\"I never saw this letter,\" she says in a very small voice."
+						"en": "\"[I|我] [never|没有] [saw|看见过] [this|这 封] [letter|信],\" [she|她] says in a [very|很] [small|小] [voice|声音]."
 					},
 					{
 						"zh": "“为什么 呢{[and...?]}？” 陈明 问，“这 本 书 您 不 是 借过 吗？”",
-						"en": "\"But why?\" asks Chen Ming. \"Didn't you borrow this book?\""
+						"en": "\"But [why|为什么]?\" [asks|问] [Chen Ming|陈明]. \"[Didn't|不 是] [you|您] [borrow|借过] [this|这 本] [book|书]?\""
 					},
 					{
 						"zh": "白 奶奶 看 着 他，笑 了，眼睛 里 都 是 泪{tears}。",
-						"en": "Grandma Bai looks at him and smiles, her eyes full of tears."
+						"en": "[Grandma Bai|白 奶奶] [looks at|看 着] [him|他] and [smiles|笑], her [eyes|眼睛] [full of|里 都 是] [tears|泪]."
 					},
 					{
 						"zh": "“孩子，因为 我 已经 看+完 了！谁 会 把 看+完 的 书 再 借 一 次？”",
-						"en": "\"Because I had already finished it, my child! Who borrows a book again after finishing it?\""
+						"en": "\"[Because|因为] [I|我] had [already|已经] [finished|看完] it, my [child|孩子]! [Who|谁] [borrows|借] a [book|书] [again|再] after [finishing|看完] it?\""
 					}
 				],
 				[
 					{
 						"zh": "李月 和 陈明 都 说 不 出 话{words} 来。",
-						"en": "Li Yue and Chen Ming are speechless."
+						"en": "[Li Yue|李月] [and|和] [Chen Ming|陈明] are [speechless|说 不 出 话 来]."
 					},
 					{
 						"zh": "19 号 那么 聪明，可是{but} 他 忘+了 这 一 点{point}。",
-						"en": "Number 19 was so clever, but he had forgotten this one thing."
+						"en": "[Number 19|19 号] was [so|那么] [clever|聪明], [but|可是] [he|他] had [forgotten|忘了] [this|这] [one|一] [thing|点]."
 					},
 					{
 						"zh": "“其实，” 白 奶奶 说，“我 也 发现 了 19 号。”",
-						"en": "\"Actually,\" says Grandma Bai, \"I had noticed number 19, too.\""
+						"en": "\"[Actually|其实],\" [says|说] [Grandma Bai|白 奶奶], \"[I|我] had [noticed|发现] [number 19|19 号], [too|也].\""
 					},
 					{
 						"zh": "“他 总是 借 我 刚 还[huán] 的 书。所以 我 也 写 了 一 张 字条。”",
-						"en": "\"He always borrowed the books I had just returned. So I wrote a note as well.\""
+						"en": "\"[He|他] [always|总是] [borrowed|借] the [books|书] [I|我] had [just|刚] [returned|还]. [So|所以] [I|我] [wrote|写] [a|一 张] [note|字条] [as well|也].\""
 					},
 					{
 						"zh": "“在 哪儿？” 李月 和 陈明 一起 问。",
-						"en": "\"Where?\" ask Li Yue and Chen Ming at the same time."
+						"en": "\"[Where|在 哪儿]?\" [ask|问] [Li Yue|李月] [and|和] [Chen Ming|陈明] [at the same time|一起]."
 					},
 					{
 						"zh": "“在 我 还[huán] 的 最后{last} 一 本 书 里，《月亮 的 故事》。”",
-						"en": "\"In the last book I returned, 'Stories of the Moon'.\""
+						"en": "\"[In|在] the [last|最后 一 本] [book|书] [I|我] [returned|还], '[Stories|故事] of the [Moon|月亮]'.\""
 					}
 				]
 			],
@@ -640,103 +640,103 @@
 				[
 					{
 						"zh": "《月亮 的 故事》 还 在 图书馆 里，在 书架[shū jià]{bookshelf} 最 高 的 一 层{shelf}。",
-						"en": "\"Stories of the Moon\" is still in the library, on the highest shelf."
+						"en": "\"[Stories|故事] of the [Moon|月亮]\" is [still|还] [in|在] the [library|图书馆], [on|在] the [highest|最 高 的] [shelf|一 层]."
 					},
 					{
 						"zh": "字条 也 还 在：“19 号，你 也 喜欢 鸟 吗？27 号。”",
-						"en": "And the note is still there, too: \"Number 19, do you like birds, too? Number 27.\""
+						"en": "And the [note|字条] is [still|还] [there|在], [too|也]: \"[Number 19|19 号], do [you|你] [like|喜欢] [birds|鸟], [too|也]? [Number 27|27 号].\""
 					},
 					{
 						"zh": "“他 为什么 没+有 看见？” 陈明 问。",
-						"en": "\"Why didn't he see it?\" asks Chen Ming."
+						"en": "\"[Why|为什么] [didn't|没有] [he|他] [see|看见] it?\" [asks|问] [Chen Ming|陈明]."
 					},
 					{
 						"zh": "李月 看 了 看 借 书 的 日期{date}：“因为 那 时候 他 已经 去 南方{the south} 了。”",
-						"en": "Li Yue looks at the borrowing dates. \"Because by then he had already left for the south.\""
+						"en": "[Li Yue|李月] [looks at|看 了 看] the [borrowing|借 书 的] [dates|日期]. \"[Because|因为] [by then|那 时候] [he|他] had [already|已经] [left for|去] the [south|南方].\""
 					},
 					{
 						"zh": "“两 封{[letter]} 信，两 本 书，等 了 四+十{40} 年。”",
-						"en": "\"Two letters, two books, and forty years of waiting.\""
+						"en": "\"[Two|两 封] [letters|信], [two|两 本] [books|书], and [forty|四十] [years|年] of [waiting|等].\""
 					}
 				],
 				[
 					{
 						"zh": "那天 晚上，周 爷爷 给 老 朋友 打 了 电话。",
-						"en": "That evening, Grandpa Zhou calls his old friend."
+						"en": "[That|那天] [evening|晚上], [Grandpa Zhou|周 爷爷] [calls|打 了 电话] his [old|老] [friend|朋友]."
 					},
 					{
 						"zh": "“老 王，你 记得 27 号 吗？”",
-						"en": "\"Old Wang, do you remember number 27?\""
+						"en": "\"[Old|老] [Wang|王], do [you|你] [remember|记得] [number 27|27 号]?\""
 					},
 					{
 						"zh": "电话 里 很 久 没+有{was no} 声音。",
-						"en": "For a long time there is no sound on the line."
+						"en": "[For a long time|很 久] [there is no|没有] [sound|声音] [on|里] the [line|电话]."
 					},
 					{
 						"zh": "“她 问 你，” 周 爷爷 说，“你 是 不 是 也 喜欢 鸟。”",
-						"en": "\"She's asking,\" says Grandpa Zhou,\"whether you like birds, too.\""
+						"en": "\"[She's|她] [asking|问 你],\" [says|说] [Grandpa Zhou|周 爷爷], \"[whether|是 不 是] [you|你] [like|喜欢] [birds|鸟], [too|也].\""
 					}
 				],
 				[
 					{
 						"zh": "下{next} 一 个 星期+六，咖啡 店 里 坐 着 一 个 老 先生。",
-						"en": "The next Saturday, an old gentleman is sitting in the café."
+						"en": "The [next|下 一 个] [Saturday|星期六], [an|一 个] [old|老] [gentleman|先生] is [sitting|坐 着] [in|里] the [café|咖啡 店]."
 					},
 					{
 						"zh": "他 坐 了 九 个 小时 的 火车，穿 着 最 好 的 衬衫。",
-						"en": "He has spent nine hours on the train and is wearing his best shirt."
+						"en": "[He|他] has spent [nine|九 个] [hours|小时] [on|坐] the [train|火车] and is [wearing|穿 着] his [best|最 好 的] [shirt|衬衫]."
 					},
 					{
 						"zh": "他 坐 在 窗户 旁边，桌子 上 放 着 一 本 关于 鸟 的 书。",
-						"en": "He sits by the window, with a book about birds on the table."
+						"en": "[He|他] [sits|坐] [by|旁边] the [window|窗户], with [a|一 本] [book|书] [about|关于] [birds|鸟] [on|上] the [table|桌子]."
 					},
 					{
 						"zh": "四 点，门 响 了。他 马上 站+起来{stand up}。",
-						"en": "At four, the door opens. He stands up at once."
+						"en": "At [four|四 点], the [door|门] [makes a sound|响]. [He|他] [stands up|站起来] [at once|马上]."
 					},
 					{
 						"zh": "这 次，进+来 的 不 是 别人。",
-						"en": "This time, it is not somebody else."
+						"en": "[This|这] [time|次], it [is not|不 是] [somebody else|别人]."
 					}
 				],
 				[
 					{
 						"zh": "白 奶奶 看 着 他，他 看 着 白 奶奶。",
-						"en": "Grandma Bai looks at him, and he looks at Grandma Bai."
+						"en": "[Grandma Bai|白 奶奶] [looks at|看 着] [him|他], and [he|他] [looks at|看 着] [Grandma Bai|白 奶奶]."
 					},
 					{
 						"zh": "他 的 脸 红 了，还是 一 句 话 都 说 不 出来{out}。",
-						"en": "He blushes and still cannot get out a single word."
+						"en": "[He|他] [blushes|脸 红] and [still|还是] [cannot get out|说 不 出来] [a single|一 句] [word|话]."
 					},
 					{
 						"zh": "白 奶奶 坐+下，看 了 看 桌子 上 的 书，笑 着 说：“这 本 书，我 已经 看+完 了。”",
-						"en": "Grandma Bai sits down, looks at the book on the table and says with a smile, \"I've already finished this one.\""
+						"en": "[Grandma Bai|白 奶奶] [sits down|坐下], [looks at|看 了 看] the [book|书] [on|上] the [table|桌子] and [says|说] [with a smile|笑 着], \"[I've|我] [already|已经] [finished|看完] [this one|这 本 书].\""
 					},
 					{
 						"zh": "“那，” 王 爷爷 终于 说，“你 可以 告诉 我 最后{at the end} 怎么样 了 吗？”",
-						"en": "\"Then,\" Grandpa Wang finally says, \"could you tell me how it ends?\""
+						"en": "\"[Then|那],\" [Grandpa Wang|王 爷爷] [finally|终于] [says|说], \"[could|可以] [you|你] [tell|告诉] [me|我] [how it ends|最后 怎么样]?\""
 					}
 				],
 				[
 					{
 						"zh": "一 个 月{month} 以后，图书馆 搬+到 了 新 的 地方。",
-						"en": "A month later, the library has moved to its new place."
+						"en": "[A|一 个] [month|月] [later|以后], the [library|图书馆] has [moved to|搬到] its [new|新 的] [place|地方]."
 					},
 					{
 						"zh": "李月 把 《北方 的 鸟》 放 好，想 了 想，又 拿 了 下来。",
-						"en": "Li Yue puts \"Birds of the North\" on the shelf, thinks for a moment, and takes it down again."
+						"en": "[Li Yue|李月] [puts|放 好] \"[Birds|鸟] of the [North|北方]\" on the shelf, [thinks for a moment|想 了 想], and [takes it down|拿 了 下来] [again|又]."
 					},
 					{
 						"zh": "她 写 了 一 张 小 字条，放 在 书 里。",
-						"en": "She writes a little note and puts it in the book."
+						"en": "[She|她] [writes|写] [a|一 张] [little|小] [note|字条] and [puts|放] it [in|在] the [book|书]."
 					},
 					{
 						"zh": "第+二+天，她 发现 那 本 书 被 借 走{away} 了。",
-						"en": "The next day she finds that the book has been borrowed."
+						"en": "The [next day|第二天] [she|她] [finds|发现] that [the|那 本] [book|书] has [been|被] [borrowed|借 走]."
 					},
 					{
 						"zh": "借 书 的 人，叫 陈明。",
-						"en": "By someone called Chen Ming."
+						"en": "By [someone|人] [called|叫] [Chen Ming|陈明]."
 					}
 				]
 			],

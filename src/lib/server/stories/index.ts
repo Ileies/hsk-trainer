@@ -25,6 +25,7 @@ import lexicon from './lexicon.json';
 import {
 	buildVocabIndex,
 	parseSentence,
+	parseTranslation,
 	type Lexicon,
 	type ResolvedToken,
 	type VocabIndex
@@ -84,10 +85,10 @@ function resolveStory(id: string, file: StoryFile, vocabIndex: VocabIndex): Reso
 		for (const word of tokenVocab) vocab.set(word.id, word);
 		return token;
 	};
-	const resolveLine = (line: StoryLine): StorySentence => ({
-		tokens: parseSentence(line.zh, vocabIndex, words).map(toClientToken),
-		english: line.en
-	});
+	const resolveLine = (line: StoryLine): StorySentence => {
+		const tokens = parseSentence(line.zh, vocabIndex, words).map(toClientToken);
+		return { tokens, ...parseTranslation(line.en, tokens) };
+	};
 
 	return {
 		id,
