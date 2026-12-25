@@ -1,6 +1,11 @@
 /** Reading preferences, kept in localStorage. */
 
 export const SCRIPTS = [
+	{
+		id: 'mixed',
+		label: 'Mixed',
+		hint: 'English that turns into Chinese with every word you learn'
+	},
 	{ id: 'pinyin', label: 'Pinyin', hint: 'Pinyin, and characters you know' },
 	{ id: 'both', label: 'Both', hint: 'Characters with pinyin above' },
 	{ id: 'hanzi', label: '汉字', hint: 'Characters only' }
@@ -16,10 +21,10 @@ export type Help = (typeof HELPS)[number]['id'];
 
 export const RATES = [0.6, 0.8, 1] as const;
 
-const STORAGE_KEY = 'story-reader';
+const STORAGE_KEY = 'story-display';
 
 class ReaderSettings {
-	script = $state<Script>('pinyin');
+	script = $state<Script>('mixed');
 	help = $state<Help>('fade');
 	rate = $state<number>(0.8);
 

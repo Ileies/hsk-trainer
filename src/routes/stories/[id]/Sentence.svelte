@@ -8,13 +8,14 @@
 		type StoryToken,
 		type WordStates
 	} from '#lib/stories.js';
+	import { MASTERY_STYLE } from '../mastery.js';
 
 	interface Props {
 		tokens: StoryToken[];
 		states: WordStates;
 		/** Which words show their meaning, by position in the sentence */
 		glossed?: boolean[];
-		script?: Script;
+		script?: Exclude<Script, 'mixed'>;
 		/** Position of a word to replace by a gap */
 		gap?: number;
 		highlight?: number;
@@ -25,7 +26,7 @@
 		tokens,
 		states,
 		glossed = [],
-		script = reader.script,
+		script = reader.script === 'mixed' ? 'pinyin' : reader.script,
 		gap,
 		highlight,
 		onword
@@ -68,11 +69,7 @@
 					role={onword ? undefined : 'text'}
 					class="inline-flex flex-col items-center rounded px-0.5 leading-snug {onword
 						? 'cursor-pointer transition-colors hover:bg-base-300'
-						: ''} {highlight === i ? 'bg-warning/30' : ''} {onword &&
-					mastery === 'new' &&
-					token.gloss
-						? 'text-primary'
-						: ''}"
+						: ''} {highlight === i ? 'bg-warning/40' : ''} {MASTERY_STYLE[mastery].text}"
 					onclick={onword
 						? (e: MouseEvent) => onword(i, e.currentTarget as HTMLElement)
 						: undefined}

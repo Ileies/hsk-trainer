@@ -6,9 +6,12 @@
 	import {
 		ArrowLeft,
 		Check,
+		Ellipsis,
 		Languages,
 		MessageCircle,
+		PartyPopper,
 		Play,
+		RefreshCw,
 		SlidersHorizontal,
 		Square,
 		Volume2
@@ -17,19 +20,27 @@
 	import { HELPS, RATES, SCRIPTS, reader } from '#lib/reader.svelte.js';
 	import { speech } from '#lib/speech.svelte.js';
 	import {
+		MASTERY,
 		chineseText,
+		linkedWords,
 		masteryOf,
+		stateKeys,
+		unreadWords,
 		wordKey,
 		type StoryToken,
 		type WordState,
 		type WordStates
 	} from '#lib/stories.js';
 	import type { PageData } from './$types';
+	import MasteryBar from '../MasteryBar.svelte';
+	import { MASTERY_STYLE } from '../mastery.js';
 	import AskPanel from './AskPanel.svelte';
+	import MixedSentence from './MixedSentence.svelte';
 	import Questions from './Questions.svelte';
 	import Review, { type ReviewCard, type ReviewKind } from './Review.svelte';
 	import Sentence from './Sentence.svelte';
 	import WordCard from './WordCard.svelte';
+	import { turnOver } from './transitions.js';
 
 	let { data }: { data: PageData } = $props();
 
@@ -52,14 +63,39 @@
 		const seen: Record<string, number> = {};
 		return sentences.map(({ tokens }) =>
 			tokens.map((token) => {
-				if (reader.help === 'off' || !token.gloss) return false;
-				if (masteryOf(token, states) !== 'new') return false;
+				if (!token.gloss || masteryOf(token, states) !== 'new') return false;
+				// A sentence that has turned into Chinese no longer shows the English
+				if (reader.script === 'mixed') return true;
+				if (reader.help === 'off') return false;
 				seen[token.text] = (seen[token.text] ?? 0) + 1;
 				return reader.help === 'always' || seen[token.text] <= FADE_AFTER;
 			})
 		);
 	});
 
+	// --- Turning into Chinese ---
+
+	const readableIn = (known: WordStates) =>
+		sentences.map((sentence) => unreadWords(sentence, known).length === 0);
+	let readable = $derived(readableIn(states));
+	let readableCount = $derived(readable.filter(Boolean).length);
+	let wordCounts = $derived.by(() => {
+		const counts = { new: 0, pinyin: 0, hanzi: 0 };
+		const words = new Map(sentences.flatMap(linkedWords).map((word) => [wordKey(word), word]));
+		for (const word of words.values()) counts[masteryOf(word, states)]++;
+		return counts;
+	});
+	/** Sentences shown in the other language than the learner's progress asks for */
+	const turnedByHand = new SvelteSet<number>();
+
+	/** How many more sentences are readable once the learner can read this word */
+	function turnsWith(token: StoryToken): number {
+		const state = { learned: true, hanziLearned: true };
+		const known = Object.fromEntries(stateKeys(token).map((key) => [key, state]));
+		return readableIn({ ...states, ...known }).filter(Boolean).length - readableCount;
+	}
+
+	let openMenu = $state<number | null>(null);
 	let translateAll = $state(false);
 	const translated = new SvelteSet<number>();
 	const lookedUp = new SvelteSet<number>();
@@ -136,26 +172,29 @@
 		return false;
 	}
 
-	async function markLearned(token: StoryToken, learned: boolean) {
-		openWord = null;
-		const { vocabIds } = token;
-		const state = { learned, hanziLearned: false };
-		if (!token.isVocab) await markOwn(token, state);
-		else if (await post('story-word-learned', { vocabIds, learned })) setStates(vocabIds, state);
-	}
+	const markLearned = (token: StoryToken, learned: boolean) =>
+		mark(token, { learned, hanziLearned: false }, 'story-word-learned', { learned });
 
-	async function markHanzi(token: StoryToken, hanziLearned: boolean) {
-		openWord = null;
-		const { vocabIds } = token;
-		const state = { learned: true, hanziLearned };
-		if (!token.isVocab) await markOwn(token, state);
-		else if (await post('story-hanzi', { vocabIds, hanziLearned })) setStates(vocabIds, state);
-	}
+	const markHanzi = (token: StoryToken, hanziLearned: boolean) =>
+		mark(token, { learned: true, hanziLearned }, 'story-hanzi', { hanziLearned });
 
-	/** Names and words outside the vocabulary */
-	async function markOwn(token: StoryToken, state: WordState) {
-		const word = wordKey(token);
-		if (await post('story-word', { word, ...state })) setStates([word], state);
+	/** Shows the change right away and takes it back when it could not be saved. */
+	async function mark(token: StoryToken, state: WordState, vocabApi: string, change: object) {
+		openWord = null;
+		const keys = stateKeys(token);
+		const before = states;
+		setStates(keys, state);
+		const saved = token.isVocab
+			? await post(vocabApi, { vocabIds: token.vocabIds, ...change })
+			: // Names and words outside the vocabulary
+				await post('story-word', { word: wordKey(token), ...state });
+		if (saved) return;
+		const restored = { ...states };
+		for (const key of keys) {
+			if (before[key]) restored[key] = before[key];
+			else delete restored[key];
+		}
+		states = restored;
 	}
 
 	// --- Review ---
@@ -264,11 +303,13 @@
 		>
 			<Languages size={14} /> Translation
 		</button>
-		<details class="group w-full sm:w-auto sm:flex-1">
+		<details class="open:w-full sm:flex-1 sm:open:w-auto">
 			<summary class="btn list-none btn-sm"><SlidersHorizontal size={14} /> Display</summary>
 			<div class="mt-2 space-y-3 rounded-box bg-base-100 p-4 text-sm shadow-sm">
 				{@render choice('Script', SCRIPTS, reader.script, (script) => reader.set({ script }))}
-				{@render choice('Meanings', HELPS, reader.help, (help) => reader.set({ help }))}
+				{#if reader.script !== 'mixed'}
+					{@render choice('Meanings', HELPS, reader.help, (help) => reader.set({ help }))}
+				{/if}
 				{#if speech.available}
 					{@render choice(
 						'Speed',
@@ -290,60 +331,118 @@
 		</h2>
 	{/if}
 
-	<article class="space-y-8">
+	<div class="sticky top-0 z-10 -mx-2 space-y-2 rounded-b-box bg-base-200 px-2 py-2">
+		<MasteryBar counts={wordCounts} />
+		<p class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-base-content/70">
+			{#each MASTERY as mastery (mastery)}
+				<span class="flex items-center gap-1.5">
+					<span class="size-2 rounded-full {MASTERY_STYLE[mastery].fill}"></span>
+					{wordCounts[mastery]}
+					{MASTERY_STYLE[mastery].label}
+				</span>
+			{/each}
+			<span class="ml-auto font-medium text-green-700">
+				{readableCount} of {sentences.length} sentences in Chinese
+			</span>
+		</p>
+	</div>
+
+	{#if reader.script === 'mixed' && readableCount === 0}
+		<p class="text-sm text-base-content/70">
+			Tap a word to learn it. When you can read the characters of all words in a sentence, it turns
+			into Chinese. A golden word is the last one missing.
+		</p>
+	{/if}
+
+	<article class="space-y-6 rounded-box bg-base-100 px-4 py-5 shadow-sm sm:px-6">
 		{#each paragraphs as paragraph, p (p)}
-			<div class="space-y-3">
+			<div class="space-y-1.5">
 				{#each paragraph as { sentence, index } (index)}
+					{@const inChinese = readable[index] !== turnedByHand.has(index)}
 					<div
 						bind:this={rows[index]}
-						class="-mx-2 rounded-box px-2 py-1 transition-colors {playing === index
+						class="-mx-2 rounded-box px-2 transition-colors {playing === index
 							? 'bg-primary/10'
 							: ''}"
 					>
-						<div class="flex items-start gap-2">
+						<div class="flex items-start gap-1">
 							<div class="min-w-0 flex-1">
-								<Sentence
-									tokens={sentence.tokens}
-									{states}
-									glossed={glossed[index]}
-									highlight={openWord?.sentence === index ? openWord.index : undefined}
-									onword={(i, anchor) => showWord(index, i, anchor)}
-								/>
+								{#if reader.script === 'mixed' && !inChinese}
+									<div in:turnOver>
+										<MixedSentence
+											{sentence}
+											{states}
+											highlight={openWord?.sentence === index ? openWord.index : undefined}
+											onword={(i, anchor) => showWord(index, i, anchor)}
+										/>
+									</div>
+								{:else}
+									<div in:turnOver class="rounded-box py-1">
+										<Sentence
+											tokens={sentence.tokens}
+											{states}
+											script={reader.script === 'mixed'
+												? sentence.tokens.every((token) => masteryOf(token, states) === 'hanzi')
+													? 'hanzi'
+													: 'both'
+												: reader.script}
+											glossed={glossed[index]}
+											highlight={openWord?.sentence === index ? openWord.index : undefined}
+											onword={(i, anchor) => showWord(index, i, anchor)}
+										/>
+									</div>
+								{/if}
 							</div>
-							<div class="flex shrink-0 text-base-content/50">
+							<button
+								type="button"
+								class="btn mt-1.5 btn-square text-base-content/50 btn-ghost btn-xs"
+								aria-label="More for this sentence"
+								aria-expanded={openMenu === index}
+								onclick={() => (openMenu = openMenu === index ? null : index)}
+							>
+								<Ellipsis size={16} />
+							</button>
+						</div>
+						{#if openMenu === index}
+							<div class="flex flex-wrap gap-1 pb-1">
 								{#if speech.available}
+									<button type="button" class="btn btn-xs" onclick={() => playOne(index)}>
+										<Volume2 size={14} /> Listen
+									</button>
+								{/if}
+								{#if reader.script === 'mixed'}
 									<button
 										type="button"
-										class="btn btn-square btn-ghost btn-xs"
-										aria-label="Listen to this sentence"
-										onclick={() => playOne(index)}
+										class="btn btn-xs"
+										onclick={() => {
+											if (!turnedByHand.delete(index)) turnedByHand.add(index);
+										}}
 									>
-										<Volume2 size={14} />
+										<RefreshCw size={14} />
+										{inChinese ? 'Turn back' : 'Turn into Chinese'}
 									</button>
 								{/if}
 								<button
 									type="button"
-									class="btn btn-square btn-ghost btn-xs"
-									aria-label="Translate this sentence"
+									class="btn btn-xs"
 									aria-pressed={translated.has(index)}
 									onclick={() => {
 										if (!translated.delete(index)) translated.add(index);
 									}}
 								>
-									<Languages size={14} />
+									<Languages size={14} /> Translate
 								</button>
 								<button
 									type="button"
-									class="btn btn-square btn-ghost btn-xs"
-									aria-label="Ask about this sentence"
+									class="btn btn-xs"
 									onclick={() =>
 										(asking =
 											asking?.sentence === index && !asking.token ? null : { sentence: index })}
 								>
-									<MessageCircle size={14} />
+									<MessageCircle size={14} /> Ask
 								</button>
 							</div>
-						</div>
+						{/if}
 						{#if translateAll || translated.has(index)}
 							<p class="mt-1 text-sm text-base-content/70">{sentence.english}</p>
 						{/if}
@@ -364,6 +463,19 @@
 			</div>
 		{/each}
 	</article>
+
+	{#if readableCount === sentences.length}
+		<div
+			class="flex items-center gap-3 rounded-box bg-green-500/15 p-4 text-green-800"
+			role="status"
+		>
+			<PartyPopper size={24} class="shrink-0" />
+			<p>
+				<span class="hanzi text-lg font-semibold">太棒了！</span>
+				You can read this whole {data.chapters.length > 1 ? 'chapter' : 'story'} in Chinese.
+			</p>
+		</div>
+	{/if}
 
 	{#if data.chapter.questions.length > 0}
 		<section class="space-y-4 border-t border-base-300 pt-6">
@@ -447,6 +559,7 @@
 		{anchor}
 		vocab={data.vocab}
 		{states}
+		turns={reader.script === 'mixed' ? turnsWith(token) : 0}
 		onclose={() => (openWord = null)}
 		onask={() => {
 			asking = { sentence, token, index };

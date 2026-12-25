@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { Check } from '@lucide/svelte';
+	import MasteryBar from './MasteryBar.svelte';
 
 	let { data } = $props();
 
@@ -45,7 +46,8 @@
 	<div>
 		<h1 class="text-3xl font-bold">Stories</h1>
 		<p class="mt-1 text-base-content/70">
-			{doneCount} of {data.stories.length} finished. New words show their meaning until you know them.
+			{doneCount} of {data.stories.length} finished. English stories that turn into Chinese with every
+			word you learn.
 		</p>
 	</div>
 
@@ -125,7 +127,8 @@
 		<span class="badge shrink-0 badge-ghost">HSK {story.hskLevel}</span>
 	</div>
 	<p class="text-sm text-base-content/80">{story.description}</p>
-	<p class="mt-auto pt-1 text-xs text-base-content/60">
+	<MasteryBar counts={story.counts} class="mt-auto h-1.5" />
+	<p class="text-xs text-base-content/60">
 		{facts(story)}, {Math.round(story.known * 100)}% known{story.newWords > 0
 			? `, ${story.newWords} new ${story.newWords === 1 ? 'word' : 'words'}`
 			: ''}

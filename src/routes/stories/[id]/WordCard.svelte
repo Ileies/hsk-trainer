@@ -9,19 +9,22 @@
 	} from '#lib/stories.js';
 	import { speech } from '#lib/speech.svelte.js';
 	import { reader } from '#lib/reader.svelte.js';
+	import { MASTERY_STYLE } from '../mastery.js';
 
 	interface Props {
 		token: StoryToken;
 		anchor: HTMLElement;
 		vocab: Record<number, StoryVocab>;
 		states: WordStates;
+		/** How many sentences turn into Chinese when the learner can read this word */
+		turns: number;
 		onclose: () => void;
 		onask: () => void;
 		onlearned: (learned: boolean) => void;
 		onhanzi: (hanziLearned: boolean) => void;
 	}
 
-	let { token, anchor, vocab, states, onclose, onask, onlearned, onhanzi }: Props = $props();
+	let { token, anchor, vocab, states, turns, onclose, onask, onlearned, onhanzi }: Props = $props();
 
 	const WIDTH = 288;
 	const MARGIN = 8;
@@ -65,7 +68,9 @@
 >
 	<div class="flex items-start justify-between gap-2">
 		<div class="min-w-0">
-			<div class="hanzi text-4xl leading-tight font-bold text-primary">{token.text}</div>
+			<div class="hanzi text-4xl leading-tight font-bold {MASTERY_STYLE[mastery].text}">
+				{token.text}
+			</div>
 			<div class="text-base-content/70">{token.pinyin}</div>
 		</div>
 		<div class="flex shrink-0">
@@ -102,6 +107,14 @@
 	</div>
 
 	<div class="flex flex-col gap-1.5">
+		{#if turns > 0}
+			<p class="text-sm text-green-700">
+				{turns === 1
+					? 'The last word before a sentence'
+					: `The last word before ${turns} sentences`}
+				{turns === 1 ? 'turns' : 'turn'} into Chinese.
+			</p>
+		{/if}
 		{#if mastery === 'new'}
 			<button type="button" class="btn btn-sm btn-primary" onclick={() => onlearned(true)}>
 				I know this word

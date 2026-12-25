@@ -14,16 +14,17 @@ export const load: PageServerLoad = async ({ locals }) => {
 	]);
 
 	const stories = summaries.map(({ words, ...story }) => {
-		const total = words.reduce((n, w) => n + w.count, 0);
-		const known = words
-			.filter((w) => masteryOf(w.word, states) !== 'new')
-			.reduce((n, w) => n + w.count, 0);
+		// Running words at each step
+		const counts = { new: 0, pinyin: 0, hanzi: 0 };
+		for (const { word, count } of words) counts[masteryOf(word, states)] += count;
+		const known = counts.pinyin + counts.hanzi;
 		const chaptersDone = (finished.get(story.id) ?? []).filter(
 			(chapter) => chapter < story.chapterCount
 		).length;
 		return {
 			...story,
-			known: total > 0 ? known / total : 0,
+			counts,
+			known: known / (known + counts.new || 1),
 			newWords: words.filter((w) => masteryOf(w.word, states) === 'new').length,
 			chaptersDone,
 			done: chaptersDone === story.chapterCount
