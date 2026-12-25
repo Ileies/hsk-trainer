@@ -120,7 +120,7 @@ New users are automatically created on first login - there is no separate regist
 
 `locals.user` is `{ id, email }` or `null` on every server load/action. The layout server passes `user` to the client as `data.user`.
 
-**Admin-only endpoints:** `ADMIN_MAIL` env var - if set, only that email may call `POST /api/repair`.
+**Admin-only endpoints:** `POST /api/repair` and `POST /api/repair-hint` change the vocabulary for all users, so they call `requireAdmin` (`src/lib/server/admin.ts`). Only the email in the `ADMIN_MAIL` env var may use them, nobody if it is unset.
 
 ## Route map
 
@@ -143,6 +143,7 @@ New users are automatically created on first login - there is no separate regist
 | `POST /api/check-answer` | AI typo check - returns `{valid: 0                                                         | 1, reason}` |
 | `POST /api/explain`      | AI explanation - body `{wordId, userAnswer}`, saves to DB, streams NDJSON lines            |
 | `POST /api/repair`       | AI flashcard repair (admin only) - updates `vocabulary.english` in DB, returns `{english}` |
+| `POST /api/repair-hint`  | "Fix hint" (admin only) - body `{wordId}`, replaces and returns `{exampleSentences}`       |
 | `POST /api/star`         | Toggle star - body `{wordId, starred}`                                                     |
 | `GET /api/practice-next` | Next word for client-side session navigation                                               |
 
@@ -173,6 +174,8 @@ New users are automatically created on first login - there is no separate regist
 - `/api/check-answer` when the AI declares a typo
 
 **`mistake_count`** is incremented in `user_word_state` on every wrong answer (including AI-confirmed wrong answers).
+
+**Hint:** the example sentences, with the word hidden by `maskSentences` (`src/lib/example-sentences.ts`) until the answer is revealed. Tones are ignored when looking for the word, because they change in a sentence (yī bān becomes yì bān). "Fix hint" replaces the sentences of a word when they are bad.
 
 ## Root layout - important gotcha
 
@@ -220,6 +223,7 @@ Every AI call goes through `generateText(op, params)` in `src/lib/server/openai.
 | `/api/check-answer`   | Ultra-fast; `max_output_tokens: 32`; replies `"0"` for typos, short reason otherwise |
 | `/api/explain`        | Streamed; prompt in `src/lib/server/explain-prompt.ts`; stored to `explains` table   |
 | `/api/repair`         | Returns `{english: "..."}` JSON; updates `vocabulary.english` in DB                  |
+| `/api/repair-hint`    | Prompt and checks in `src/lib/server/sentence-prompt.ts`; up to 3 attempts           |
 | `/api/story-question` | Answers a question about a sentence or word in a story                               |
 
 Failures become real HTTP errors (and are logged): `503` no key configured, `429` provider rate limit, `504` timeout, `502` anything else (provider error, empty reply, invalid JSON from the model). `check-answer` only needs the key when it actually has to ask the AI, so heuristic typo acceptance works without one. The UI logs the server's message and request id to the browser console and degrades gracefully.
@@ -236,7 +240,7 @@ All server logging goes through `src/lib/server/logger.ts`: `const log = createL
 
 ## Scripts
 
-**`scripts/generate-sentences.ts`** - AI-generates example sentences for vocabulary words that have none. Uses OpenAI (`AI_MODEL`, key from `OPENAI_API_KEY`) with concurrency 20, writes results back to `vocabulary.example_sentences`. Run with `bun scripts/generate-sentences.ts [--limit N]`.
+**`scripts/generate-sentences.ts`** - AI-generates example sentences for vocabulary words that have none. Uses OpenAI (`AI_MODEL`, key from `OPENAI_API_KEY`) with concurrency 20, writes results back to `vocabulary.example_sentences`. Shares prompt and checks with "Fix hint". Run with `bun scripts/generate-sentences.ts [--limit N]`.
 
 **`scripts/deploy.ts`** - installs production dependencies in `build/`, rsyncs to `home:/var/www/hsk-trainer`, and restarts `hsk-trainer.service` via systemd. Preserves the server's `.env`, `local.db` (including SQLite sidecars), and `data/`. Run via `bun run deploy`.
 
