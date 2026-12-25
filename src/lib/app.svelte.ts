@@ -29,6 +29,9 @@ export const practiceSession = $state({
 	answer: '',
 	result: null as WordResult | null,
 	explanation: null as string | null,
+	// Identifies the explanation that is being streamed in, null when there is none.
+	// Resetting it makes a running stream stop, so it cannot write into the next card.
+	explainRun: null as symbol | null,
 	aiCorrected: false,
 	aiReason: null as string | null,
 	starred: false,

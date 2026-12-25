@@ -19,7 +19,7 @@
 	import { SvelteURLSearchParams } from 'svelte/reactivity';
 	import { practiceSession, type WordResult, type PracticeWord } from '#lib/app.svelte.js';
 	import { renderMarkdown } from '#lib/markdown.js';
-	import { reportApiFailure, reportClientError } from '#lib/api.js';
+	import { readTextStream, reportApiFailure, reportClientError } from '#lib/api.js';
 
 	let { data }: { data: PageData } = $props();
 
@@ -34,13 +34,13 @@
 	// Transient loading/UI state that doesn't need to survive navigation
 	let loading = $state(false);
 	let submitting = $state(false);
-	let explaining = $state(false);
 	let inputEl: HTMLInputElement | undefined = $state();
 
 	// Read-only derived aliases so the template doesn't need to change much
 	const currentWord = $derived(practiceSession.word);
 	const remaining = $derived(practiceSession.remaining);
 	const total = $derived(practiceSession.total);
+	const explaining = $derived(practiceSession.explainRun !== null);
 
 	function parseExplanation(text: string, word: { pinyin: string; hanzi: string }) {
 		const pinyinPattern = word.pinyin
@@ -96,6 +96,7 @@
 			practiceSession.result = null;
 			practiceSession.showHint = false;
 			practiceSession.explanation = null;
+			practiceSession.explainRun = null;
 			practiceSession.aiCorrected = false;
 			practiceSession.aiReason = null;
 			practiceSession.loadError = null;
@@ -124,7 +125,8 @@
 	async function explain() {
 		const word = practiceSession.result?.word ?? currentWord;
 		if (!word || explaining) return;
-		explaining = true;
+		const run = Symbol('explain');
+		practiceSession.explainRun = run;
 		practiceSession.explanation = null;
 		try {
 			const res = await fetch('/api/explain', {
@@ -132,26 +134,24 @@
 				headers: { 'Content-Type': 'application/json' },
 				body: JSON.stringify({
 					wordId: word.id,
-					hanzi: word.hanzi,
-					pinyin: word.pinyin,
-					pinyinPlain: word.pinyinPlain,
-					english: word.english,
-					hskLevel: word.hskLevel,
 					userAnswer: practiceSession.result?.userAnswer ?? ''
 				})
 			});
 			if (!res.ok) {
 				await reportApiFailure('explain', res);
-				practiceSession.explanation = 'Could not load explanation. Please try again.';
-				return;
+				throw new Error(`explain HTTP ${res.status}`);
 			}
-			const json = await res.json();
-			practiceSession.explanation = json.explanation ?? null;
+			for await (const text of readTextStream(res)) {
+				if (practiceSession.explainRun !== run) return;
+				practiceSession.explanation = (practiceSession.explanation ?? '') + text;
+			}
 		} catch (err) {
 			reportClientError('explain', err);
-			practiceSession.explanation = 'Could not load explanation. Please try again.';
+			if (practiceSession.explainRun === run) {
+				practiceSession.explanation = 'Could not load explanation. Please try again.';
+			}
 		} finally {
-			explaining = false;
+			if (practiceSession.explainRun === run) practiceSession.explainRun = null;
 		}
 	}
 
@@ -267,6 +267,7 @@
 			practiceSession.answer = '';
 			practiceSession.result = null;
 			practiceSession.explanation = null;
+			practiceSession.explainRun = null;
 			practiceSession.showHint = false;
 			practiceSession.aiCorrected = false;
 			practiceSession.aiReason = null;
