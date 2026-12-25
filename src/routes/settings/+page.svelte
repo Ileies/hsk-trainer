@@ -1,6 +1,9 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import { Settings, RotateCcw, TriangleAlert } from '@lucide/svelte';
+	import { Link2, Settings, RotateCcw, TriangleAlert } from '@lucide/svelte';
+	import type { PageData } from './$types';
+
+	let { data }: { data: PageData } = $props();
 
 	const CONFIRM_WORD = 'RESET';
 	let confirmText = $state('');
@@ -16,6 +19,43 @@
 		<Settings size={28} class="text-base-content/60" />
 		<h1 class="text-3xl font-bold">Settings</h1>
 	</div>
+
+	{#if data.rizinosMessage}
+		<div
+			class={['alert mb-6 text-sm', data.rizinosMessage.ok ? 'alert-success' : 'alert-warning']}
+			role="alert"
+		>
+			<span>{data.rizinosMessage.text}</span>
+		</div>
+	{/if}
+
+	{#if data.rizinos}
+		<div class="card bg-base-100 shadow-sm mb-6">
+			<div class="card-body">
+				<div class="flex items-center gap-2 mb-1">
+					<Link2 size={18} class="text-base-content/60" />
+					<h2 class="card-title">Rizinos account</h2>
+				</div>
+				{#if data.rizinos.connected}
+					<p class="text-sm text-base-content/60 mb-4">
+						Connected. You can sign in with Rizinos or with your email.
+					</p>
+					<form method="POST" action="?/disconnectRizinos" use:enhance>
+						<button type="submit" class="btn btn-outline btn-sm">Disconnect</button>
+					</form>
+				{:else}
+					<p class="text-sm text-base-content/60 mb-4">
+						Connect your Rizinos account to sign in without an email. Your progress stays as it is.
+					</p>
+					<div>
+						<a href="/auth/rizinos" data-sveltekit-reload class="btn btn-outline btn-sm">
+							Connect Rizinos
+						</a>
+					</div>
+				{/if}
+			</div>
+		</div>
+	{/if}
 
 	<div class="card bg-base-100 shadow-sm border border-error/30">
 		<div class="card-body">
