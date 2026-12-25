@@ -309,6 +309,26 @@
 	><title>Practice{practiceSession.hsk ? ` - HSK ${practiceSession.hsk}` : ''} - HSK Trainer</title
 	></svelte:head
 >
+
+{#snippet hint(sentences: string)}
+	<div class="border-t border-base-content/10 pt-4">
+		{#if practiceSession.showHint}
+			<div class="text-sm leading-relaxed whitespace-pre-line text-base-content/70">
+				{sentences}
+			</div>
+			<button
+				class="btn mt-2 text-base-content/40 btn-ghost btn-xs"
+				onclick={() => (practiceSession.showHint = false)}>Hide hint</button
+			>
+		{:else}
+			<button
+				class="btn gap-1 text-base-content/50 btn-ghost btn-sm"
+				onclick={() => (practiceSession.showHint = true)}>Show hint</button
+			>
+		{/if}
+	</div>
+{/snippet}
+
 <!-- Top bar -->
 
 <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center">
@@ -614,23 +634,8 @@
 				</div>
 			{/if}
 
-			{#if currentWord.exampleSentences}
-				<div class="border-t border-base-200 pt-4">
-					{#if practiceSession.showHint}
-						<div class="text-sm leading-relaxed whitespace-pre-line text-base-content/70">
-							{maskedExampleSentences}
-						</div>
-						<button
-							class="btn mt-2 text-base-content/40 btn-ghost btn-xs"
-							onclick={() => (practiceSession.showHint = false)}>Hide hint</button
-						>
-					{:else}
-						<button
-							class="btn gap-1 text-base-content/50 btn-ghost btn-sm"
-							onclick={() => (practiceSession.showHint = true)}>Show hint</button
-						>
-					{/if}
-				</div>
+			{#if maskedExampleSentences}
+				{@render hint(maskedExampleSentences)}
 			{/if}
 		</div>
 	</div>
@@ -775,6 +780,11 @@
 			</button>
 			{#if practiceSession.loadError}
 				<p class="text-center text-sm text-error">{practiceSession.loadError}</p>
+			{/if}
+
+			<!-- The answer is already revealed here, so the sentences are shown unmasked -->
+			{#if !practiceSession.result.correct && practiceSession.result.word.exampleSentences}
+				{@render hint(practiceSession.result.word.exampleSentences)}
 			{/if}
 		</div>
 	</div>
