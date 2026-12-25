@@ -141,7 +141,7 @@ New users are automatically created on first login - there is no separate regist
 | `/settings`              | Progress reset (danger zone)                                                               |
 | `GET /api/search`        | Typeahead search used by navbar and word map (`?q=&limit=`)                                |
 | `POST /api/check-answer` | AI typo check - returns `{valid: 0                                                         | 1, reason}` |
-| `POST /api/explain`      | AI explanation - saves to DB, returns `{explanation}`                                      |
+| `POST /api/explain`      | AI explanation - body `{wordId, userAnswer}`, saves to DB, streams NDJSON lines            |
 | `POST /api/repair`       | AI flashcard repair (admin only) - updates `vocabulary.english` in DB, returns `{english}` |
 | `POST /api/star`         | Toggle star - body `{wordId, starred}`                                                     |
 | `GET /api/practice-next` | Next word for client-side session navigation                                               |
@@ -212,11 +212,13 @@ Every AI call goes through `generateText(op, params)` in `src/lib/server/openai.
 
 - **Model:** `AI_MODEL` in `src/lib/server/ai-config.ts` (`gpt-6-luna`), used by all routes and by `scripts/generate-sentences.ts`. The model reasons by default, so calls with a small `max_output_tokens` must set `reasoning: { effort: 'none' }`, otherwise reasoning eats the budget and the reply is empty.
 - **Key:** `OPENAI_API_KEY` (the standard name; the agenix secret `ol-openaikey` on the prod host defines exactly this). Resolved by `resolveOpenAIKey` in `ai-config.ts`. Variables must also be declared in `src/env.ts`, or `$app/env/private` will not expose them.
+- **Streaming:** `streamText(op, params)` is the streaming variant of `generateText`. It waits for the first piece of text, so failures before that are still real HTTP errors. The route sends `TextStreamMessage` lines, the client reads them with `readTextStream` (both in `src/lib/api.ts`). Set `x-accel-buffering: no`, otherwise nginx on the prod host holds the response back.
+- **Changing the explain prompt:** move `PROMPT_CHANGED_AT` in `explain-prompt.ts` forward. Saved explanations older than that are generated again when requested.
 
 | Route                 | Notes                                                                                |
 | --------------------- | ------------------------------------------------------------------------------------ |
 | `/api/check-answer`   | Ultra-fast; `max_output_tokens: 32`; replies `"0"` for typos, short reason otherwise |
-| `/api/explain`        | 2-3 sentence explanation in Markdown; stored to `explains` table                     |
+| `/api/explain`        | Streamed; prompt in `src/lib/server/explain-prompt.ts`; stored to `explains` table   |
 | `/api/repair`         | Returns `{english: "..."}` JSON; updates `vocabulary.english` in DB                  |
 | `/api/story-question` | Answers a question about a sentence or word in a story                               |
 
