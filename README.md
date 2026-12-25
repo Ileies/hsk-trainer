@@ -22,7 +22,8 @@ A self-hosted flashcard web app for learning Chinese vocabulary from the officia
 **Stories**
 
 - 30 graded stories for HSK 1-6, from three-minute jokes to a mystery in six chapters
-- New words show their meaning until you know them; read in pinyin, characters or both
+- Stories start in English and turn into Chinese: every word you know appears in pinyin, then in characters, and a sentence you can read turns into the original Chinese
+- Or read in Chinese from the start: in pinyin, characters or both, with meanings under new words
 - Tap a word for details, listen to a sentence or the whole chapter, translate or ask the AI
 - Questions about the plot and a word review after each chapter; correct answers count as learned
 

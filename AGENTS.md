@@ -196,8 +196,11 @@ On auth pages (`/login`, `/auth/*`) the layout skips the vocabulary query and re
 
 Graded reader. The content is version-controlled JSON in `src/lib/server/stories/content/`, never in the database. Read `src/lib/server/stories/README.md` before writing or changing a story, and run `bun scripts/check-stories.ts` afterwards.
 
-- `src/lib/server/stories/markup.ts` parses the Chinese text into words linked to `vocabulary`; `index.ts` loads the files and adds per-user state
-- `src/lib/stories.ts` - types and pure helpers shared with the client. `masteryOf` decides how a word appears: `new` (pinyin plus meaning), `pinyin` (pinyin only), `hanzi` (characters). Every word can be marked: vocabulary words in `user_word_state`, all others (`isVocab: false`) in `user_story_word`
+The default view is mixed (`MixedSentence.svelte`): the English translation, in which every known word is replaced by its Chinese counterpart (blue pinyin, then green characters). When all linked words are known in characters, the sentence turns into the original Chinese (`unreadWords`). The other views show the Chinese sentence from the start.
+
+- `src/lib/server/stories/markup.ts` parses the Chinese text into words linked to `vocabulary` (`parseSentence`) and the links in the translation (`parseTranslation`); `index.ts` loads the files and adds per-user state
+- `src/routes/stories/mastery.ts` - one color per mastery, used by all story components. The site has no dark theme in use, so no `dark:` classes
+- `src/lib/stories.ts` - types and pure helpers shared with the client. `masteryOf` decides how a word appears: `new` (English, or pinyin plus meaning), `pinyin` (pinyin only), `hanzi` (characters). Every word can be marked: vocabulary words in `user_word_state`, all others (`isVocab: false`) in `user_story_word`
 - `src/lib/reader.svelte.ts` - display settings (script, meanings, speed) in localStorage; `src/lib/speech.svelte.ts` - browser text-to-speech, hidden when no Chinese voice is installed
 - `src/routes/stories/[id]/Chapter.svelte` - the reader; after the text come questions about the plot and a review of the chapter's words
 - Story review answers use `recordAnswer` from `practice.ts`, the same function as the practice page
@@ -235,7 +238,7 @@ All server logging goes through `src/lib/server/logger.ts`: `const log = createL
 
 **`scripts/deploy.ts`** - installs production dependencies in `build/`, rsyncs to `home:/var/www/hsk-trainer`, and restarts `hsk-trainer.service` via systemd. Preserves the server's `.env`, `local.db` (including SQLite sidecars), and `data/`. Run via `bun run deploy`.
 
-**`scripts/check-stories.ts`** - validates all stories against the local vocabulary (read-only), exits 1 on problems. Run with `bun scripts/check-stories.ts [story-id] [--glosses]`.
+**`scripts/check-stories.ts`** - validates all stories against the local vocabulary (read-only), exits 1 on problems. Run with `bun scripts/check-stories.ts [story-id] [--glosses] [--links]`.
 
 **Migration scripts** (one-time, keep for reference):
 
