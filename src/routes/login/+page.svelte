@@ -7,6 +7,10 @@
 
 <svelte:head>
 	<title>Sign in - HSK Trainer</title>
+	<meta
+		name="description"
+		content="Learn Chinese vocabulary from the official HSK word lists, levels 1 to 6: flashcards with typed pinyin, graded stories, a word map and AI explanations."
+	/>
 </svelte:head>
 
 <div class="min-h-dvh flex items-center justify-center bg-base-200 px-4">
@@ -18,12 +22,12 @@
 				</div>
 				<h1 class="text-2xl font-bold">HSK Trainer</h1>
 				{#if form?.sent}
-					<p class="text-base-content/60 text-sm">
+					<p class="text-base-content/70 text-sm">
 						Check your inbox at <strong>{form.email}</strong> and enter the PIN below, or click the link
 						in the email.
 					</p>
 				{:else}
-					<p class="text-base-content/60 text-sm">Enter your email to receive a sign-in link.</p>
+					<p class="text-base-content/70 text-sm">Enter your email to receive a sign-in link.</p>
 				{/if}
 			</div>
 
@@ -60,11 +64,11 @@
 					<button type="submit" class="btn btn-primary w-full">Sign in</button>
 				</form>
 
-				<div class="divider text-xs text-base-content/30">or</div>
+				<div class="divider text-xs text-base-content/70">or</div>
 
 				<form method="POST" action="?/send">
 					<input type="hidden" name="email" value={form?.email} />
-					<button type="submit" class="btn btn-ghost btn-sm w-full text-base-content/50">
+					<button type="submit" class="btn btn-ghost btn-sm w-full text-base-content/70">
 						Send a new link
 					</button>
 				</form>
