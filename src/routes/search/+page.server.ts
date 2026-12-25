@@ -1,7 +1,8 @@
 import type { PageServerLoad, Actions } from './$types';
 import { db } from '#lib/server/db/index.js';
 import { vocabulary, userWordState } from '#lib/server/db/schema.js';
-import { like, or, sql, eq, and } from 'drizzle-orm';
+import { vocabularySearch } from '#lib/server/search.js';
+import { sql, eq, and } from 'drizzle-orm';
 import { error } from '@sveltejs/kit';
 
 const wordSelect = () => ({
@@ -40,9 +41,7 @@ export const load: PageServerLoad = async ({ url, locals }) => {
 
 	if (!q) return { mode: 'search' as const, results: [], q };
 
-	const qLower = q.toLowerCase();
-	const qNoSpaces = qLower.replace(/\s+/g, '');
-
+	const { where, orderBy } = vocabularySearch(q);
 	const results = await db
 		.select(wordSelect())
 		.from(vocabulary)
@@ -50,15 +49,8 @@ export const load: PageServerLoad = async ({ url, locals }) => {
 			userWordState,
 			and(eq(userWordState.vocabId, vocabulary.id), eq(userWordState.userId, userId))
 		)
-		.where(
-			or(
-				like(vocabulary.hanzi, `%${q}%`),
-				like(vocabulary.english, `%${qLower}%`),
-				like(vocabulary.pinyin, `%${qLower}%`),
-				sql`replace(lower(${vocabulary.pinyinPlain}), ' ', '') like ${'%' + qNoSpaces + '%'}`
-			)
-		)
-		.orderBy(vocabulary.hskLevel);
+		.where(where)
+		.orderBy(...orderBy);
 
 	return { mode: 'search' as const, results, q };
 };

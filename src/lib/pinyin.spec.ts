@@ -1,5 +1,17 @@
 import { describe, expect, it } from 'vitest';
-import { isCorrectPinyin } from './pinyin';
+import { isCorrectPinyin, stripTones } from './pinyin';
+
+describe('stripTones', () => {
+	it('removes tone marks and the dots of ü', () => {
+		expect(stripTones('nǐ hǎo')).toBe('ni hao');
+		expect(stripTones('nǚ ér')).toBe('nu er');
+	});
+
+	it('handles combining marks and keeps other text', () => {
+		expect(stripTones('nǐ'.normalize('NFD'))).toBe('ni');
+		expect(stripTones('你好 hello')).toBe('你好 hello');
+	});
+});
 
 describe('isCorrectPinyin', () => {
 	it('ignores case and spaces', () => {

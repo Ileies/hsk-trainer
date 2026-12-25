@@ -1,6 +1,6 @@
 import { db } from '#lib/server/db/index.js';
 import { vocabulary } from '#lib/server/db/schema.js';
-import { like, or, sql } from 'drizzle-orm';
+import { vocabularySearch } from '#lib/server/search.js';
 
 export async function GET({ url }) {
 	const q = url.searchParams.get('q')?.trim() ?? '';
@@ -8,21 +8,12 @@ export async function GET({ url }) {
 
 	if (!q) return Response.json([]);
 
-	const qLower = q.toLowerCase();
-	const qNoSpaces = qLower.replace(/\s+/g, '');
-
+	const { where, orderBy } = vocabularySearch(q);
 	const results = await db
 		.select()
 		.from(vocabulary)
-		.where(
-			or(
-				like(vocabulary.hanzi, `%${q}%`),
-				like(vocabulary.english, `%${qLower}%`),
-				like(vocabulary.pinyin, `%${qLower}%`),
-				sql`replace(lower(${vocabulary.pinyinPlain}), ' ', '') like ${'%' + qNoSpaces + '%'}`
-			)
-		)
-		.orderBy(vocabulary.hskLevel)
+		.where(where)
+		.orderBy(...orderBy)
 		.limit(limit);
 
 	return Response.json(results);
