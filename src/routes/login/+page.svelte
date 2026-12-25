@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { BookOpen } from '@lucide/svelte';
-	import type { ActionData } from './$types';
+	import type { ActionData, PageData } from './$types';
 
-	let { form }: { form: ActionData } = $props();
+	let { data, form }: { data: PageData; form: ActionData } = $props();
 </script>
 
 <svelte:head>
@@ -74,6 +74,11 @@
 				</form>
 			{:else}
 				<form method="POST" action="?/send" class="flex flex-col gap-4">
+					{#if data.rizinosMessage && !form}
+						<div class="alert alert-warning text-sm" role="alert">
+							<span>{data.rizinosMessage.text}</span>
+						</div>
+					{/if}
 					{#if form?.error}
 						<div class="alert alert-error text-sm">
 							<span>{form.error}</span>
@@ -95,6 +100,15 @@
 
 					<button type="submit" class="btn btn-primary w-full">Send sign-in link</button>
 				</form>
+
+				{#if data.rizinos}
+					<div class="divider my-0 text-xs text-base-content/70">or</div>
+
+					<!-- Not a page of this app: the server answers with a redirect to Rizinos. -->
+					<a href="/auth/rizinos" data-sveltekit-reload class="btn btn-outline w-full">
+						Login with Rizinos
+					</a>
+				{/if}
 			{/if}
 		</div>
 	</div>

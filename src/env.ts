@@ -10,5 +10,7 @@ export const variables = defineEnvVars({
 	SMTP_USER: { schema: (input) => input ?? '' },
 	SMTP_PASS: { schema: (input) => input ?? '' },
 	SMTP_FROM: { schema: (input) => input ?? '' },
-	DATA_DIR: { schema: (input) => input ?? '' }
+	DATA_DIR: { schema: (input) => input ?? '' },
+	RIZINOS_CLIENT_ID: { schema: (input) => input ?? '' },
+	RIZINOS_CLIENT_SECRET: { schema: (input) => input ?? '' }
 });

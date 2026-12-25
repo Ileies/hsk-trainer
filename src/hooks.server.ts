@@ -7,6 +7,7 @@ import { and, eq, gt } from 'drizzle-orm';
 import { SESSION_COOKIE } from '#lib/server/auth.js';
 import { AI_MODEL } from '#lib/server/ai-config.js';
 import { getOpenAIKey } from '#lib/server/openai.js';
+import { rizinosEnabled } from '#lib/server/rizinos.js';
 import {
 	createLogger,
 	elapsedMs,
@@ -45,7 +46,8 @@ export const init: ServerInit = () => {
 		ai_key: aiKey ? `OPENAI_API_KEY (${aiKey.length} chars)` : 'MISSING',
 		smtp_host: SMTP_HOST || 'MISSING',
 		smtp_from: SMTP_FROM || 'unset',
-		admin_mail: ADMIN_MAIL ? 'set' : 'unset'
+		admin_mail: ADMIN_MAIL ? 'set' : 'unset',
+		rizinos_login: rizinosEnabled ? 'on' : 'off'
 	});
 
 	if (!aiKey) {

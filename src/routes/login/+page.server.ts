@@ -5,12 +5,18 @@ import { users, authTokens } from '#lib/server/db/schema.js';
 import { and, eq, gt } from 'drizzle-orm';
 import { createSession, generateToken, generatePin, TOKEN_DURATION_MS } from '#lib/server/auth.js';
 import { sendMagicLink } from '#lib/server/email.js';
+import { rizinosEnabled } from '#lib/server/rizinos.js';
+import { rizinosMessage } from '#lib/server/rizinos-login.js';
 import { createLogger } from '#lib/server/logger.js';
 
 const log = createLogger('auth');
 
-export const load: PageServerLoad = async ({ locals }) => {
+export const load: PageServerLoad = async ({ locals, url }) => {
 	if (locals.user) redirect(303, '/');
+	return {
+		rizinos: rizinosEnabled,
+		rizinosMessage: rizinosMessage(url.searchParams.get('rizinos'))
+	};
 };
 
 export const actions: Actions = {
