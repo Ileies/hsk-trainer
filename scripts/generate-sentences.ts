@@ -5,6 +5,11 @@ import { vocabulary } from '../src/lib/server/db/schema';
 import { isNull, eq } from 'drizzle-orm';
 import OpenAI from 'openai';
 import { AI_MODEL, resolveOpenAIKey } from '#lib/server/ai-config.js';
+import {
+	buildSentencePrompt,
+	parseSentences,
+	type SentenceWord
+} from '#lib/server/sentence-prompt.js';
 
 const CONCURRENCY = 20;
 const MAX_RETRIES = 3;
@@ -21,67 +26,10 @@ console.log(`Using model ${AI_MODEL}`);
 const openai = new OpenAI({ apiKey: key, timeout: 30_000 });
 const db = drizzle(new Database(getDatabasePath()));
 
-interface WordRow {
-	id: number;
-	hanzi: string;
-	pinyin: string;
-	hskLevel: number;
-}
-
-interface Sentence {
-	pinyin: string;
-	english: string;
-}
-
-function buildPrompt(word: WordRow): string {
-	const levelHint =
-		word.hskLevel <= 2
-			? 'very simple, beginner'
-			: word.hskLevel <= 4
-				? 'everyday, intermediate'
-				: 'natural, advanced';
-
-	return `HSK ${word.hskLevel} Chinese word: ${word.hanzi} (${word.pinyin})
-
-Reply with exactly 3 lines, nothing else. Each line is an example sentence in this exact format:
-<pinyin> - <English>
-
-IMPORTANT: the pinyin MUST use Latin letters with tone diacritics (like Wǒ, nǐ, hǎo). Do NOT write Chinese characters. Do NOT write hanzi.
-Sentences should be ${levelHint} level, use ${word.hanzi} naturally, and stay under 10 English words.
-
-Example output for 爱 (ài):
-Wǒ ài wǒ de jiārén. - I love my family.
-Tā ài chī miàntiáo. - She loves eating noodles.
-Nǐ ài shénme yùndòng? - What sport do you love?`;
-}
-
-function parse(text: string): Sentence[] | null {
-	const lines = text
-		.trim()
-		.split('\n')
-		.map((l) => l.trim())
-		.filter(Boolean);
-	if (lines.length !== 3) return null;
-
-	const sentences = lines.map((line) => {
-		const sep = line.indexOf(' - ');
-		if (sep === -1) return null;
-		return { pinyin: line.slice(0, sep).trim(), english: line.slice(sep + 3).trim() };
-	});
-
-	if (sentences.some((s) => s === null)) return null;
-
-	const valid = sentences as Sentence[];
-	if (valid.some((s) => !s.pinyin || !s.english)) return null;
-	if (valid.some((s) => !/[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]/u.test(s.pinyin))) return null;
-
-	return valid;
-}
-
 async function generateForWord(
-	word: WordRow,
+	word: SentenceWord,
 	attempt = 1
-): Promise<{ data: Sentence[]; error: null } | { data: null; error: string }> {
+): Promise<{ data: string; error: null } | { data: null; error: string }> {
 	try {
 		const response = await openai.responses.create({
 			model: AI_MODEL,
@@ -89,12 +37,12 @@ async function generateForWord(
 			service_tier: 'flex',
 			// Without this the model reasons first and can use up most of max_output_tokens.
 			reasoning: { effort: 'none' },
-			input: buildPrompt(word),
+			input: buildSentencePrompt(word),
 			max_output_tokens: 450
 		});
 
-		const text = (response.output_text ?? '').trim();
-		const parsed = parse(text);
+		const text = response.output_text ?? '';
+		const parsed = parseSentences(text, word);
 		if (!parsed) throw new Error(`Bad format: ${text.slice(0, 200)}`);
 
 		return { data: parsed, error: null };
@@ -115,6 +63,7 @@ async function main() {
 			id: vocabulary.id,
 			hanzi: vocabulary.hanzi,
 			pinyin: vocabulary.pinyin,
+			english: vocabulary.english,
 			hskLevel: vocabulary.hskLevel
 		})
 		.from(vocabulary)
@@ -162,10 +111,9 @@ async function main() {
 	async function worker() {
 		while (queue.length > 0) {
 			const word = queue.shift()!;
-			const { data: sentences, error } = await generateForWord(word);
+			const { data: exampleSentences, error } = await generateForWord(word);
 
-			if (sentences) {
-				const exampleSentences = sentences.map((s) => `${s.pinyin} - ${s.english}`).join('\n');
+			if (exampleSentences) {
 				await db.update(vocabulary).set({ exampleSentences }).where(eq(vocabulary.id, word.id));
 				done++;
 			} else {
