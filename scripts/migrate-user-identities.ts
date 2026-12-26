@@ -1,4 +1,4 @@
-// One-time: adds the table for "Login with Rizinos" (user_identities), with a backup before it.
+// One-time: adds the table for "Login with RizinOS" (user_identities), with a backup before it.
 // Creates exactly what `bun run db:push` would. Running it again changes nothing.
 import { Database } from 'bun:sqlite';
 import { chmodSync, existsSync } from 'node:fs';

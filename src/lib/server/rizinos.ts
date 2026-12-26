@@ -7,8 +7,8 @@ import { userIdentities, users } from '#lib/server/db/schema.js';
 import { createLogger } from '#lib/server/logger.js';
 import { decideLogin, provenEmail, type LoginDecision } from '#lib/server/rizinos-login.js';
 
-// "Login with Rizinos": Rizinos is an OpenID Connect provider, this app is one of its clients.
-// Guide for app developers: apps/backend/docs/oauth-provider.md in the Rizinos repository.
+// "Login with RizinOS": RizinOS is an OpenID Connect provider, this app is one of its clients.
+// Guide for app developers: apps/backend/docs/oauth-provider.md in the RizinOS repository.
 
 const log = createLogger('rizinos');
 
@@ -19,7 +19,7 @@ export const ISSUER = 'https://api.rizinos.com';
 
 export const LOGIN_COOKIE = 'rizinos_login';
 export const LOGIN_PATH = '/auth/rizinos';
-/** Rizinos keeps an open approval page for as long. */
+/** RizinOS keeps an open approval page for as long. */
 export const LOGIN_DURATION_MS = 30 * 60 * 1000;
 const MAX_LOGINS = 20_000;
 
@@ -48,7 +48,7 @@ function provider(): Promise<oidc.Configuration> {
 	return discovered;
 }
 
-/** A login on its way to Rizinos and back. The answer is checked against it. */
+/** A login on its way to RizinOS and back. The answer is checked against it. */
 type PendingLogin = {
 	state: string;
 	nonce: string;
@@ -61,7 +61,7 @@ type PendingLogin = {
 
 const pending = new Map<string, PendingLogin>();
 
-/** Returns the address at Rizinos, and the id of the login for the cookie. */
+/** Returns the address at RizinOS, and the id of the login for the cookie. */
 export async function startLogin(
 	origin: string,
 	userId: number | null
@@ -122,7 +122,7 @@ export async function readAnswer(login: PendingLogin, search: string): Promise<P
 	return { iss, sub, email: provenEmail(profile) };
 }
 
-/** The user pressed "no" at Rizinos. */
+/** The user pressed "no" at RizinOS. */
 export function isDenied(error: unknown): boolean {
 	return error instanceof oidc.AuthorizationResponseError && error.error === 'access_denied';
 }

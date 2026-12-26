@@ -42,12 +42,12 @@ All tables are defined in `src/lib/server/db/schema.ts`.
 | `user_id` | integer | FK to users |
 | `expires_at` | timestamp | 30 days from login |
 
-**`user_identities`** - Rizinos accounts that can sign in as a user
+**`user_identities`** - RizinOS accounts that can sign in as a user
 | Column | Type | Notes |
 |---|---|---|
 | `iss` | text | composite PK with `sub`; issuer, `https://api.rizinos.com` |
-| `sub` | text | the person's id at Rizinos, never changes |
-| `user_id` | integer | FK to users; one Rizinos account per user (unique with `iss`) |
+| `sub` | text | the person's id at RizinOS, never changes |
+| `user_id` | integer | FK to users; one RizinOS account per user (unique with `iss`) |
 | `created_at` | timestamp | |
 
 **`vocabulary`** - the HSK word list
@@ -126,13 +126,13 @@ The app is fully protected: `src/hooks.server.ts` checks the `session` cookie on
 
 New users are automatically created on first login - there is no separate registration step.
 
-**Login with Rizinos:** Rizinos (`~/Documents/rizinos`, guide in its `apps/backend/docs/oauth-provider.md`) is an OpenID Connect provider, this app is a confidential client. `openid-client` does the protocol.
+**Login with RizinOS:** RizinOS (`~/Documents/rizinos`, guide in its `apps/backend/docs/oauth-provider.md`) is an OpenID Connect provider, this app is a confidential client. `openid-client` does the protocol.
 
-- `src/lib/server/rizinos.ts` talks to Rizinos and the database, `rizinos-login.ts` holds the rules (`decideLogin`) and the messages, free of I/O and tested. Logins on their way to Rizinos are kept in memory, so a restart ends them.
+- `src/lib/server/rizinos.ts` talks to RizinOS and the database, `rizinos-login.ts` holds the rules (`decideLogin`) and the messages, free of I/O and tested. Logins on their way to RizinOS are kept in memory, so a restart ends them.
 - `/auth/rizinos` starts a login, `/auth/rizinos/callback` finishes it. If somebody is signed in at the start, it connects the accounts instead (button in the settings).
-- People are recognized by `(iss, sub)`. **Never match an existing user by email:** they sign in by email and connect Rizinos in the settings. A new user is only created if Rizinos has verified the address, because whoever reads that mailbox can also sign in by email.
+- People are recognized by `(iss, sub)`. **Never match an existing user by email:** they sign in by email and connect RizinOS in the settings. A new user is only created if RizinOS has verified the address, because whoever reads that mailbox can also sign in by email.
 - Results are shown on `/login` or `/settings` through `?rizinos=<key>`, a key of `RIZINOS_MESSAGES`.
-- Without `RIZINOS_CLIENT_ID` and `RIZINOS_CLIENT_SECRET` the button is hidden and the routes answer 404. The startup log says `rizinos_login=on|off`. The app is registered at `https://rizinos.com/admin`, tab Login Apps, with the callback `https://hsk-trainer.ileies.de/auth/rizinos/callback`. Rizinos compares it as text, so logins only work on that host (or on others that are registered too).
+- Without `RIZINOS_CLIENT_ID` and `RIZINOS_CLIENT_SECRET` the button is hidden and the routes answer 404. The startup log says `rizinos_login=on|off`. The app is registered at `https://rizinos.com/admin`, tab Login Apps, with the callback `https://hsk-trainer.ileies.de/auth/rizinos/callback`. RizinOS compares it as text, so logins only work on that host (or on others that are registered too).
 
 Every login ends in `createSession` (`src/lib/server/auth.ts`).
 
@@ -146,7 +146,7 @@ Every login ends in `createSession` (`src/lib/server/auth.ts`).
 | ------------------------ | ------------------------------------------------------------------------------------------ | ----------- |
 | `/login`                 | Passwordless login: enter email, then magic link or PIN                                    |
 | `/auth/verify`           | Magic link callback - validates token, creates session                                     |
-| `/auth/rizinos`          | Login with Rizinos: redirects to Rizinos, `/auth/rizinos/callback` finishes the login      |
+| `/auth/rizinos`          | Login with RizinOS: redirects to RizinOS, `/auth/rizinos/callback` finishes the login      |
 | `/auth/logout`           | Destroys session cookie and redirects to `/login`                                          |
 | `/`                      | Dashboard: per-level progress cards                                                        |
 | `/practice`              | Flashcard loop (main feature - see below)                                                  |
@@ -157,7 +157,7 @@ Every login ends in `createSession` (`src/lib/server/auth.ts`).
 | `/explains`              | History of saved AI explanations                                                           |
 | `/stories`               | Story list with recommendation, level and length filters                                   |
 | `/stories/[id]`          | Story reader (`?chapter=N`, 1-based)                                                       |
-| `/settings`              | Connect or disconnect Rizinos; progress reset (danger zone)                                |
+| `/settings`              | Connect or disconnect RizinOS; progress reset (danger zone)                                |
 | `GET /api/search`        | Typeahead search used by navbar and word map (`?q=&limit=`)                                |
 | `POST /api/check-answer` | AI typo check - returns `{valid: 0                                                         | 1, reason}` |
 | `POST /api/explain`      | AI explanation - body `{wordId, userAnswer}`, saves to DB, streams NDJSON lines            |
@@ -308,7 +308,7 @@ bun run build && bun run deploy
 
 Copies `package.json` and `bun.lock` into `build/`, runs `bun install --production --frozen-lockfile --ignore-scripts` there, then rsyncs to `home:/var/www/hsk-trainer`. Preserves the server's `.env`, `local.db` (including SQLite sidecars), and `data/`. Restarts `hsk-trainer.service` via systemd and checks that it is active. Configured in `scripts/deploy.ts`.
 
-**Required env vars for production:** `SMTP_HOST`, and at least `SMTP_FROM`. Optional: `DATA_DIR` (defaults to `./data`), `OPENAI_API_KEY`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_SECURE`, `ADMIN_MAIL`, `LOG_LEVEL`, `RIZINOS_CLIENT_ID` and `RIZINOS_CLIENT_SECRET` (both, for "Login with Rizinos"). On the prod host the environment comes from the NixOS systemd unit (`EnvironmentFile=/run/agenix/ol-openaikey` and `/run/agenix/smtp-ileies-de`), not from a `.env` file. After changing a secret, restart `hsk-trainer.service`: the environment is read at process start.
+**Required env vars for production:** `SMTP_HOST`, and at least `SMTP_FROM`. Optional: `DATA_DIR` (defaults to `./data`), `OPENAI_API_KEY`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_SECURE`, `ADMIN_MAIL`, `LOG_LEVEL`, `RIZINOS_CLIENT_ID` and `RIZINOS_CLIENT_SECRET` (both, for "Login with RizinOS"). On the prod host the environment comes from the NixOS systemd unit (`EnvironmentFile=/run/agenix/ol-openaikey` and `/run/agenix/smtp-ileies-de`), not from a `.env` file. After changing a secret, restart `hsk-trainer.service`: the environment is read at process start.
 
 **Inspect the database:**
 

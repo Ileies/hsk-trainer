@@ -104,9 +104,9 @@
 				{#if data.rizinos}
 					<div class="divider my-0 text-xs text-base-content/70">or</div>
 
-					<!-- Not a page of this app: the server answers with a redirect to Rizinos. -->
+					<!-- Not a page of this app: the server answers with a redirect to RizinOS. -->
 					<a href="/auth/rizinos" data-sveltekit-reload class="btn btn-outline w-full">
-						Login with Rizinos
+						Login with RizinOS
 					</a>
 				{/if}
 			{/if}

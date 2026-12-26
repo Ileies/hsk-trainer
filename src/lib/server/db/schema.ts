@@ -36,7 +36,7 @@ export const sessions = sqliteTable(
 	})
 );
 
-/** Accounts of another provider (Rizinos) that can sign in as a user. */
+/** Accounts of another provider (RizinOS) that can sign in as a user. */
 export const userIdentities = sqliteTable(
 	'user_identities',
 	{

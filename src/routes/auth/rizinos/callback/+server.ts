@@ -15,7 +15,7 @@ import { createLogger } from '#lib/server/logger.js';
 
 const log = createLogger('rizinos');
 
-/** Rizinos sends the browser back to this address. */
+/** RizinOS sends the browser back to this address. */
 export const GET: RequestHandler = async ({ url, locals, cookies }) => {
 	if (!rizinosEnabled) error(404, 'Not found');
 

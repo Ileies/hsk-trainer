@@ -102,8 +102,8 @@ Open [http://localhost:5173](http://localhost:5173).
 | `SMTP_PASS`             | No       | SMTP auth password                                                   |
 | `SMTP_FROM`             | No       | From address (defaults to `noreply@<hostname>`)                      |
 | `ADMIN_MAIL`            | No       | Email address that may use the flashcard repair endpoint             |
-| `RIZINOS_CLIENT_ID`     | No       | Client id for "Login with Rizinos". The button is hidden when unset. |
-| `RIZINOS_CLIENT_SECRET` | No       | Client secret for "Login with Rizinos"                               |
+| `RIZINOS_CLIENT_ID`     | No       | Client id for "Login with RizinOS". The button is hidden when unset. |
+| `RIZINOS_CLIENT_SECRET` | No       | Client secret for "Login with RizinOS"                               |
 
 Relative `DATA_DIR` paths resolve from the working directory. The directory is created automatically. The app, Drizzle commands, and database scripts use the same setting.
 
@@ -149,7 +149,7 @@ src/
     login/                  # Passwordless login (email -> magic link or PIN)
     auth/
       verify/               # Magic link callback - creates session
-      rizinos/              # Login with Rizinos (OpenID Connect) and its callback
+      rizinos/              # Login with RizinOS (OpenID Connect) and its callback
       logout/               # Destroys session cookie
     practice/               # Flashcard practice
     finished/               # Review learned words
@@ -158,7 +158,7 @@ src/
     map/                    # Interactive word map
     explains/               # Saved AI explanations
     stories/                # Story list and reader
-    settings/               # Connected Rizinos account, progress reset
+    settings/               # Connected RizinOS account, progress reset
     api/
       check-answer/         # AI typo vs. genuine mistake grading
       explain/              # AI explanation for a wrong answer

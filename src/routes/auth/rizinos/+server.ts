@@ -12,7 +12,7 @@ import { createLogger } from '#lib/server/logger.js';
 
 const log = createLogger('rizinos');
 
-/** Sends the browser to Rizinos: to sign in, or to connect the accounts if somebody is signed in. */
+/** Sends the browser to RizinOS: to sign in, or to connect the accounts if somebody is signed in. */
 export const GET: RequestHandler = async ({ url, locals, cookies }) => {
 	if (!rizinosEnabled) error(404, 'Not found');
 

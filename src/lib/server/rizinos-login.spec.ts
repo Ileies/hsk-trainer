@@ -58,7 +58,7 @@ describe('decideLogin, started while signed in', () => {
 		});
 	});
 
-	it('does not replace another Rizinos account', () => {
+	it('does not replace another RizinOS account', () => {
 		expect(decideLogin(facts({ signedInUserId: 3, hasOtherAccount: true }))).toEqual({
 			action: 'refuse',
 			reason: 'other'
