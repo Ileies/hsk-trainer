@@ -2,14 +2,18 @@ import { fail, redirect } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
 import { db } from '#lib/server/db/index.js';
 import { users, authTokens } from '#lib/server/db/schema.js';
-import { and, eq, gt } from 'drizzle-orm';
+import { desc, eq } from 'drizzle-orm';
 import { createSession, generateToken, generatePin, TOKEN_DURATION_MS } from '#lib/server/auth.js';
+import { createAttemptLimit } from '#lib/server/attempt-limit.js';
 import { sendMagicLink } from '#lib/server/email.js';
 import { rizinosEnabled } from '#lib/server/rizinos.js';
 import { rizinosMessage } from '#lib/server/rizinos-login.js';
 import { createLogger } from '#lib/server/logger.js';
 
 const log = createLogger('auth');
+
+/** Per address, not per email sent: otherwise every new email would allow new guesses. */
+const pinAttempts = createAttemptLimit(5, TOKEN_DURATION_MS);
 
 export const load: PageServerLoad = async ({ locals, url }) => {
 	if (locals.user) redirect(303, '/');
@@ -66,29 +70,40 @@ export const actions: Actions = {
 			});
 		}
 
+		if (!pinAttempts.take(email)) {
+			log.warn('PIN login rejected: too many attempts');
+			return fail(429, {
+				sent: true,
+				email,
+				pinError: 'Too many wrong PINs. Click the link in the email, or try again in 15 minutes.'
+			});
+		}
+
+		// Only the newest PIN counts. If all of them did, requesting many would make guessing easier.
 		const [row] = await db
-			.select({ tokenId: authTokens.id, userId: authTokens.userId })
+			.select({
+				tokenId: authTokens.id,
+				userId: authTokens.userId,
+				pin: authTokens.pin,
+				used: authTokens.used,
+				expiresAt: authTokens.expiresAt
+			})
 			.from(authTokens)
 			.innerJoin(users, eq(users.id, authTokens.userId))
-			.where(
-				and(
-					eq(users.email, email),
-					eq(authTokens.pin, pin),
-					eq(authTokens.used, false),
-					gt(authTokens.expiresAt, new Date())
-				)
-			)
+			.where(eq(users.email, email))
+			.orderBy(desc(authTokens.id))
 			.limit(1);
 
-		if (!row) {
+		if (!row || row.pin !== pin || row.used || row.expiresAt <= new Date()) {
 			log.warn('PIN login rejected: wrong, used or expired PIN');
 			return fail(400, {
 				sent: true,
 				email,
-				pinError: 'Invalid or expired PIN. Please try again.'
+				pinError: 'Invalid or expired PIN. Please use the one from the newest email.'
 			});
 		}
 
+		pinAttempts.clear(email);
 		await db.update(authTokens).set({ used: true }).where(eq(authTokens.id, row.tokenId));
 
 		await createSession(cookies, row.userId);

@@ -126,6 +126,8 @@ The app is fully protected: `src/hooks.server.ts` checks the `session` cookie on
 
 New users are automatically created on first login - there is no separate registration step.
 
+A PIN can be guessed, so an address gets 5 attempts in 15 minutes (`src/lib/server/attempt-limit.ts`, in memory) and only the newest PIN works. The magic link is not limited, so nobody can lock a user out by typing wrong PINs.
+
 **Login with RizinOS:** RizinOS (`~/Documents/rizinos`, guide in its `apps/backend/docs/oauth-provider.md`) is an OpenID Connect provider, this app is a confidential client. `openid-client` does the protocol.
 
 - `src/lib/server/rizinos.ts` talks to RizinOS and the database, `rizinos-login.ts` holds the rules (`decideLogin`) and the messages, free of I/O and tested. Logins on their way to RizinOS are kept in memory, so a restart ends them.
