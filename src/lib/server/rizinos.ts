@@ -140,18 +140,20 @@ export function applyLogin(
 			.from(userIdentities)
 			.where(and(eq(userIdentities.iss, iss), eq(userIdentities.sub, sub)))
 			.get();
+		const sameEmail = email
+			? tx.select({ id: users.id }).from(users).where(eq(users.email, email)).get()
+			: undefined;
+		const emailUserId = sameEmail?.id ?? null;
+		const candidate = signedInUserId ?? emailUserId;
 		const own =
-			signedInUserId !== null &&
-			tx.select().from(userIdentities).where(ofUser(iss, signedInUserId)).get();
-		const sameEmail =
-			email && tx.select({ id: users.id }).from(users).where(eq(users.email, email)).get();
+			candidate !== null && tx.select().from(userIdentities).where(ofUser(iss, candidate)).get();
 
 		const decision = decideLogin({
 			connectedUserId: connected?.userId ?? null,
 			signedInUserId,
-			hasOtherAccount: !!own && own.sub !== sub,
 			email,
-			emailTaken: !!sameEmail
+			emailUserId,
+			hasOtherAccount: !!own && own.sub !== sub
 		});
 
 		switch (decision.action) {
@@ -159,7 +161,10 @@ export function applyLogin(
 				return { decision, userId: decision.userId };
 			case 'connect':
 				tx.insert(userIdentities).values({ iss, sub, userId: decision.userId }).run();
-				log.info('account connected', { userId: decision.userId });
+				log.info('account connected', {
+					userId: decision.userId,
+					by: signedInUserId === null ? 'email' : 'settings'
+				});
 				return { decision, userId: decision.userId };
 			case 'create': {
 				const user = tx.insert(users).values({ email: decision.email }).returning().get();

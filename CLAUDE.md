@@ -132,7 +132,7 @@ A PIN can be guessed, so an address gets 5 attempts in 15 minutes (`src/lib/serv
 
 - `src/lib/server/rizinos.ts` talks to RizinOS and the database, `rizinos-login.ts` holds the rules (`decideLogin`) and the messages, free of I/O and tested. Logins on their way to RizinOS are kept in memory, so a restart ends them.
 - `/auth/rizinos` starts a login, `/auth/rizinos/callback` finishes it. If somebody is signed in at the start, it connects the accounts instead (button in the settings).
-- People are recognized by `(iss, sub)`. **Never match an existing user by email:** they sign in by email and connect RizinOS in the settings. A new user is only created if RizinOS has verified the address, because whoever reads that mailbox can also sign in by email.
+- People are recognized by `(iss, sub)`. On the first login, an existing user with the same address is connected automatically, otherwise a new one is created. **Both only if RizinOS has verified the address** (`provenEmail`): an account here belongs to whoever reads the mailbox. A user who is connected to a different RizinOS account is never switched over. This is fine because RizinOS is ours, do not copy it for other providers.
 - Results are shown on `/login` or `/settings` through `?rizinos=<key>`, a key of `RIZINOS_MESSAGES`.
 - Without `RIZINOS_CLIENT_ID` and `RIZINOS_CLIENT_SECRET` the button is hidden and the routes answer 404. The startup log says `rizinos_login=on|off`. The app is registered at `https://rizinos.com/admin`, tab Login Apps, with the callback `https://hsk-trainer.ileies.de/auth/rizinos/callback`. RizinOS compares it as text, so logins only work on that host (or on others that are registered too).
 

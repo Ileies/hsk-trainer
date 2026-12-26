@@ -4,9 +4,9 @@ import { decideLogin, provenEmail, rizinosMessage, type LoginFacts } from './riz
 const facts = (change: Partial<LoginFacts> = {}): LoginFacts => ({
 	connectedUserId: null,
 	signedInUserId: null,
-	hasOtherAccount: false,
 	email: 'ada@example.com',
-	emailTaken: false,
+	emailUserId: null,
+	hasOtherAccount: false,
 	...change
 });
 
@@ -15,21 +15,25 @@ describe('decideLogin, signed out', () => {
 		const expected = { action: 'sign-in', userId: 7 };
 		expect(decideLogin(facts({ connectedUserId: 7 }))).toEqual(expected);
 		expect(decideLogin(facts({ connectedUserId: 7, email: null }))).toEqual(expected);
-		expect(decideLogin(facts({ connectedUserId: 7, emailTaken: true }))).toEqual(expected);
+		expect(decideLogin(facts({ connectedUserId: 7, emailUserId: 8 }))).toEqual(expected);
 	});
 
 	it('creates a user for a new, proven address', () => {
 		expect(decideLogin(facts())).toEqual({ action: 'create', email: 'ada@example.com' });
 	});
 
-	it('never takes over an existing user because the address is the same', () => {
-		expect(decideLogin(facts({ emailTaken: true }))).toEqual({
+	it('connects the existing user with the same, proven address', () => {
+		expect(decideLogin(facts({ emailUserId: 8 }))).toEqual({ action: 'connect', userId: 8 });
+	});
+
+	it('does not connect a user who has another RizinOS account', () => {
+		expect(decideLogin(facts({ emailUserId: 8, hasOtherAccount: true }))).toEqual({
 			action: 'refuse',
-			reason: 'exists'
+			reason: 'occupied'
 		});
 	});
 
-	it('creates nobody without a proven address', () => {
+	it('creates and connects nobody without a proven address', () => {
 		expect(decideLogin(facts({ email: null }))).toEqual({
 			action: 'refuse',
 			reason: 'unverified'
@@ -42,7 +46,7 @@ describe('decideLogin, started while signed in', () => {
 		const expected = { action: 'connect', userId: 3 };
 		expect(decideLogin(facts({ signedInUserId: 3 }))).toEqual(expected);
 		expect(decideLogin(facts({ signedInUserId: 3, email: null }))).toEqual(expected);
-		expect(decideLogin(facts({ signedInUserId: 3, emailTaken: true }))).toEqual(expected);
+		expect(decideLogin(facts({ signedInUserId: 3, emailUserId: 8 }))).toEqual(expected);
 	});
 
 	it('changes nothing if they are connected already', () => {
