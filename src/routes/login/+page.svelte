@@ -1,115 +1,151 @@
 <script lang="ts">
-	import { BookOpen } from '@lucide/svelte';
+	import { enhance } from '$app/forms';
+	import { resolve } from '$app/paths';
+	import { ArrowLeft } from '@lucide/svelte';
+	import HanziWord from '#lib/components/HanziWord.svelte';
+	import Logo from '#lib/components/Logo.svelte';
 	import type { ActionData, PageData } from './$types';
 
 	let { data, form }: { data: PageData; form: ActionData } = $props();
+
+	/** The form that is waiting for the server */
+	let pending = $state<'send' | 'pin' | 'resend' | null>(null);
+
+	const track = (name: NonNullable<typeof pending>) => () => {
+		pending = name;
+		return async ({ update }: { update: () => Promise<void> }) => {
+			await update();
+			pending = null;
+		};
+	};
 </script>
 
 <svelte:head>
 	<title>Sign in - HSK Trainer</title>
 	<meta
 		name="description"
-		content="Learn Chinese vocabulary from the official HSK word lists, levels 1 to 6: flashcards with typed pinyin, graded stories, a word map and AI explanations."
+		content="Sign in to HSK Trainer with your email address. It is free, there is no password, and a new account needs nothing else."
 	/>
 </svelte:head>
 
-<div class="min-h-dvh flex items-center justify-center bg-base-200 px-4">
-	<div class="card bg-base-100 shadow-xl w-full max-w-sm">
-		<div class="card-body gap-6">
-			<div class="flex flex-col items-center gap-2 text-center">
-				<div class="text-primary">
-					<BookOpen size={40} />
-				</div>
-				<h1 class="text-2xl font-bold">HSK Trainer</h1>
-				{#if form?.sent}
-					<p class="text-base-content/70 text-sm">
-						Check your inbox at <strong>{form.email}</strong> and enter the PIN below, or click the link
-						in the email.
-					</p>
-				{:else}
-					<p class="text-base-content/70 text-sm">Enter your email to receive a sign-in link.</p>
-				{/if}
+{#snippet problem(text: string)}
+	<p class="mb-4 border-l-4 border-brand bg-brand/5 px-4 py-3" role="alert">{text}</p>
+{/snippet}
+
+<div class="flex min-h-dvh flex-col lg:grid lg:grid-cols-[2fr_3fr]">
+	<div
+		class="flex flex-col gap-6 bg-brand px-4 py-5 text-white sm:px-10 lg:justify-between lg:py-10"
+	>
+		<a href={resolve('/')} class="self-start"><Logo onRed /></a>
+		<div class="flex items-center gap-5 lg:flex-col lg:items-start lg:gap-8">
+			<div
+				class="shrink-0 rounded-box bg-base-100 px-4 py-3 text-base-content lg:px-10 lg:py-8 lg:shadow-2xl"
+			>
+				<HanziWord
+					hanzi="马上"
+					pinyin="mǎ shàng"
+					glosses={['horse', 'on']}
+					size="clamp(2.5rem, 9vw, 8rem)"
+				/>
 			</div>
+			<p class="max-w-sm lg:text-xl">
+				<strong class="block text-xl lg:text-4xl">means right away</strong>
+				What is already on horseback happens at once. Like signing in here.
+			</p>
+		</div>
+		<a
+			href={resolve('/')}
+			class="hidden items-center gap-1.5 self-start underline-offset-4 hover:underline lg:inline-flex"
+		>
+			<ArrowLeft size={18} /> What is HSK Trainer?
+		</a>
+	</div>
 
+	<div class="flex flex-1 flex-col bg-base-100 px-4 py-6 sm:px-10">
+		<main class="m-auto w-full max-w-md py-10">
 			{#if form?.sent}
-				<form method="POST" action="?/pin" class="flex flex-col gap-4">
+				<h1 class="page-title">Check your inbox</h1>
+				<p class="mt-3 mb-6">
+					We sent an email to <strong class="break-words">{form.email}</strong>. Click the link in
+					it, or type its PIN here.
+				</p>
+
+				{#if form.pinError}{@render problem(form.pinError)}{/if}
+
+				<form method="POST" action="?/pin" use:enhance={track('pin')}>
 					<input type="hidden" name="email" value={form.email} />
-
-					{#if form?.pinError}
-						<div class="alert alert-error text-sm">
-							<span>{form.pinError}</span>
-						</div>
-					{/if}
-
-					<fieldset class="fieldset">
-						<legend class="fieldset-legend">6-digit PIN</legend>
-						<!-- svelte-ignore a11y_autofocus -->
-						<input
-							type="text"
-							name="pin"
-							inputmode="numeric"
-							maxlength="6"
-							oninput={(e) => {
-								const el = e.currentTarget as HTMLInputElement;
-								el.value = el.value.replace(/\D/g, '');
-							}}
-							placeholder="123456"
-							autocomplete="one-time-code"
-							autofocus
-							required
-							class="input input-bordered w-full text-center text-2xl tracking-widest font-mono"
-						/>
-					</fieldset>
-
-					<button type="submit" class="btn btn-primary w-full">Sign in</button>
-				</form>
-
-				<div class="divider text-xs text-base-content/70">or</div>
-
-				<form method="POST" action="?/send">
-					<input type="hidden" name="email" value={form?.email} />
-					<button type="submit" class="btn btn-ghost btn-sm w-full text-base-content/70">
-						Send a new link
+					<label for="pin" class="mb-1.5 block font-bold">6-digit PIN</label>
+					<!-- svelte-ignore a11y_autofocus -->
+					<input
+						id="pin"
+						type="text"
+						name="pin"
+						inputmode="numeric"
+						maxlength="6"
+						oninput={(e) => {
+							e.currentTarget.value = e.currentTarget.value.replace(/\D/g, '');
+						}}
+						autocomplete="one-time-code"
+						autofocus
+						required
+						class="input input-lg w-full text-center text-3xl font-bold tracking-[0.4em]"
+					/>
+					<button class="btn mt-4 w-full btn-primary btn-lg" disabled={pending !== null}>
+						{pending === 'pin' ? 'Signing in...' : 'Sign in'}
 					</button>
 				</form>
+
+				<div class="mt-6 flex flex-wrap justify-between gap-2">
+					<form method="POST" action="?/send" use:enhance={track('resend')}>
+						<input type="hidden" name="email" value={form.email} />
+						<button class="btn px-0 btn-link" disabled={pending !== null}>
+							{pending === 'resend' ? 'Sending...' : 'Send a new email'}
+						</button>
+					</form>
+					<a href={resolve('/login')} class="btn px-0 btn-link">Use a different address</a>
+				</div>
 			{:else}
-				<form method="POST" action="?/send" class="flex flex-col gap-4">
-					{#if data.rizinosMessage && !form}
-						<div class="alert alert-warning text-sm" role="alert">
-							<span>{data.rizinosMessage.text}</span>
-						</div>
-					{/if}
-					{#if form?.error}
-						<div class="alert alert-error text-sm">
-							<span>{form.error}</span>
-						</div>
-					{/if}
+				<h1 class="page-title">Sign in with your email</h1>
+				<p class="mt-3 mb-6">
+					You get a link, you click it, you are in. If you are new here, it works the same way: no
+					password, nothing to fill in, and it is free.
+				</p>
 
-					<fieldset class="fieldset">
-						<legend class="fieldset-legend">Email</legend>
-						<input
-							type="email"
-							name="email"
-							value={form?.email ?? ''}
-							placeholder="you@example.com"
-							autocomplete="email"
-							required
-							class="input input-bordered w-full"
-						/>
-					</fieldset>
+				{#if form?.error}
+					{@render problem(form.error)}
+				{:else if data.linkInvalid && !form}
+					{@render problem(
+						'This sign-in link was already used or has expired. Enter your email to get a new one.'
+					)}
+				{:else if data.rizinosMessage && !form}
+					{@render problem(data.rizinosMessage.text)}
+				{/if}
 
-					<button type="submit" class="btn btn-primary w-full">Send sign-in link</button>
+				<form method="POST" action="?/send" use:enhance={track('send')}>
+					<label for="email" class="mb-1.5 block font-bold">Email</label>
+					<input
+						id="email"
+						type="email"
+						name="email"
+						value={form?.email ?? ''}
+						placeholder="you@example.com"
+						autocomplete="email"
+						required
+						class="input input-lg w-full"
+					/>
+					<button class="btn mt-4 w-full btn-primary btn-lg" disabled={pending !== null}>
+						{pending === 'send' ? 'Sending...' : 'Send me a link'}
+					</button>
 				</form>
 
 				{#if data.rizinos}
-					<div class="divider my-0 text-xs text-base-content/70">or</div>
-
 					<!-- Not a page of this app: the server answers with a redirect to RizinOS. -->
-					<a href="/auth/rizinos" data-sveltekit-reload class="btn btn-outline w-full">
+					<div class="divider my-5 text-sm text-base-content/75">or</div>
+					<a href="/auth/rizinos" data-sveltekit-reload class="btn w-full btn-outline btn-lg">
 						Login with RizinOS
 					</a>
 				{/if}
 			{/if}
-		</div>
+		</main>
 	</div>
 </div>

@@ -1,4 +1,4 @@
-import { redirect, error } from '@sveltejs/kit';
+import { redirect } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { db } from '#lib/server/db/index.js';
 import { authTokens } from '#lib/server/db/schema.js';
@@ -12,7 +12,7 @@ export const GET: RequestHandler = async ({ url, cookies }) => {
 	const token = url.searchParams.get('token');
 	if (!token) {
 		log.warn('magic link rejected: missing token');
-		error(400, 'Missing token');
+		redirect(303, '/login?link=invalid');
 	}
 
 	const [row] = await db
@@ -29,7 +29,7 @@ export const GET: RequestHandler = async ({ url, cookies }) => {
 
 	if (!row) {
 		log.warn('magic link rejected: unknown, used or expired token');
-		error(400, 'This sign-in link is invalid or has expired. Please request a new one.');
+		redirect(303, '/login?link=invalid');
 	}
 
 	await db.update(authTokens).set({ used: true }).where(eq(authTokens.id, row.id));

@@ -19,7 +19,9 @@ export const load: PageServerLoad = async ({ locals, url }) => {
 	if (locals.user) redirect(303, '/');
 	return {
 		rizinos: rizinosEnabled,
-		rizinosMessage: rizinosMessage(url.searchParams.get('rizinos'))
+		rizinosMessage: rizinosMessage(url.searchParams.get('rizinos')),
+		/** Set by /auth/verify */
+		linkInvalid: url.searchParams.get('link') === 'invalid'
 	};
 };
 
@@ -49,7 +51,10 @@ export const actions: Actions = {
 		} catch {
 			// sendMagicLink already logged the SMTP details
 			log.error('login email could not be sent', { userId: user.id });
-			return fail(500, { error: 'Failed to send email. Please check SMTP configuration.', email });
+			return fail(500, {
+				error: 'The email could not be sent. Please try again in a few minutes.',
+				email
+			});
 		}
 
 		log.info('login email sent', { userId: user.id });
