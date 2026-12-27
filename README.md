@@ -8,7 +8,8 @@ A self-hosted flashcard web app for learning Chinese vocabulary from the officia
 
 - Passwordless login via email magic link or 6-digit PIN
 - Each user has their own progress, starred words, and explanations
-- Sessions last 30 days; all protected pages redirect to `/login` when unauthenticated
+- Sessions last 30 days; everything except the start page and the login needs an account
+- The start page shows visitors how the app works, with a flashcard and a story to try
 
 **Practice**
 
@@ -31,7 +32,7 @@ A self-hosted flashcard web app for learning Chinese vocabulary from the officia
 
 - Smart answer grading: borderline answers are sent to GPT for a second opinion
 - Explain button: 2-3 sentence explanation of why your answer was wrong, with a memory tip
-- Repair flashcard: ask the AI to correct an English translation (admin-only)
+- Repair a translation or the example sentences with the AI (admin only)
 - All explanations are saved and accessible from the Explanations page
 
 **Word Map**
@@ -42,10 +43,10 @@ A self-hosted flashcard web app for learning Chinese vocabulary from the officia
 
 **Other**
 
-- Dashboard with per-level progress bars and overall percentage
-- Full-text search across Chinese characters, pinyin, and English
+- Dashboard with progress per level, the next story and the words you get wrong most
+- Full-text search across Chinese characters, pinyin, and English, from every page with `/`
 - Detailed word view with example sentences
-- Review and un-learn individual words from the Finished page
+- Browse a level word by word, and un-learn individual words
 - Settings page with a progress reset option
 
 ## Tech Stack
@@ -131,10 +132,12 @@ For production, use `./data` (preserved by deployment) or an absolute path outsi
 
 ```
 src/
-  hooks.server.ts           # Session validation; redirects unauthenticated requests to /login
+  hooks.server.ts           # Session validation; redirects unauthenticated requests to /login, except for /
   lib/
     MapCanvas.svelte        # Canvas-based force-directed word graph
     mapGraph.ts             # Graph construction and BFS for the word map
+    components/             # Shared components, landing/ has the demos of the start page
+    fonts/                  # Self-hosted fonts, see scripts/build-fonts.py
     app.svelte.ts           # Module-level $state for cross-navigation session data
     server/
       auth.ts               # Token / PIN / session generation helpers
@@ -145,7 +148,8 @@ src/
       practice.ts           # Practice query logic (word selection, progress counts)
       stories/              # Story files, parser and loader (see the README there)
   routes/
-    +page                   # Dashboard
+    layout.css              # Theme, colors and fonts
+    +page                   # Landing.svelte for visitors, Dashboard.svelte for users
     login/                  # Passwordless login (email -> magic link or PIN)
     auth/
       verify/               # Magic link callback - creates session
@@ -167,6 +171,7 @@ src/
       search/               # Search endpoint (used by the word map)
       star/                 # Toggle star on a word
 scripts/
+  build-fonts.py            # Builds the slices of the Chinese font
   check-stories.ts          # Validates the story files against the vocabulary
   generate-sentences.ts     # AI-generates example sentences and writes them to the DB
   deploy.ts                 # Rsync deploy to production with systemd restart

@@ -107,7 +107,7 @@ All tables are defined in `src/lib/server/db/schema.ts`.
 
 ## Authentication
 
-The app is fully protected: `src/hooks.server.ts` checks the `session` cookie on every request and redirects to `/login` if the session is missing or expired.
+`src/hooks.server.ts` checks the `session` cookie on every request and redirects to `/login` if the session is missing or expired. Only `/` (exactly this path) and the login routes are public. `/` shows the start page to visitors and the dashboard to users, so an action on `/` would be reachable without a login: do not add one there.
 
 **Login flow:**
 
@@ -124,33 +124,33 @@ New users are automatically created on first login - there is no separate regist
 
 ## Route map
 
-| Route                    | Purpose                                                                                    |
-| ------------------------ | ------------------------------------------------------------------------------------------ | ----------- |
-| `/login`                 | Passwordless login: enter email, then magic link or PIN                                    |
-| `/auth/verify`           | Magic link callback - validates token, creates session                                     |
-| `/auth/logout`           | Destroys session cookie and redirects to `/login`                                          |
-| `/`                      | Dashboard: per-level progress cards                                                        |
-| `/practice`              | Flashcard loop (main feature - see below)                                                  |
-| `/finished`              | Grid of learned words; allows un-learning                                                  |
-| `/search`                | Full-text search (hanzi / pinyin / english); word detail view                              |
-| `/starred`               | Starred words                                                                              |
-| `/map`                   | Force-directed word graph (canvas)                                                         |
-| `/explains`              | History of saved AI explanations                                                           |
-| `/stories`               | Story list with recommendation, level and length filters                                   |
-| `/stories/[id]`          | Story reader (`?chapter=N`, 1-based)                                                       |
-| `/settings`              | Progress reset (danger zone)                                                               |
-| `GET /api/search`        | Typeahead search used by navbar and word map (`?q=&limit=`)                                |
-| `POST /api/check-answer` | AI typo check - returns `{valid: 0                                                         | 1, reason}` |
-| `POST /api/explain`      | AI explanation - body `{wordId, userAnswer}`, saves to DB, streams NDJSON lines            |
-| `POST /api/repair`       | AI flashcard repair (admin only) - updates `vocabulary.english` in DB, returns `{english}` |
-| `POST /api/star`         | Toggle star - body `{wordId, starred}`                                                     |
-| `GET /api/practice-next` | Next word for client-side session navigation                                               |
+| Route                    | Purpose                                                                                           |
+| ------------------------ | ------------------------------------------------------------------------------------------------- | ----------- |
+| `/login`                 | Passwordless login: enter email, then magic link or PIN                                           |
+| `/auth/verify`           | Magic link callback - validates token, creates session; a bad link leads to `/login?link=invalid` |
+| `/auth/logout`           | Destroys session cookie and redirects to `/`                                                      |
+| `/`                      | Start page for visitors (`Landing.svelte`), dashboard for users (`Dashboard.svelte`)              |
+| `/practice`              | Flashcard loop (main feature - see below)                                                         |
+| `/finished`              | Learned words, or with `?all=1` every word of a level; allows un-learning                         |
+| `/search`                | Full-text search (hanzi / pinyin / english); word detail view                                     |
+| `/starred`               | Starred words                                                                                     |
+| `/map`                   | Force-directed word graph (canvas)                                                                |
+| `/explains`              | History of saved AI explanations                                                                  |
+| `/stories`               | Story list with recommendation, level and length filters                                          |
+| `/stories/[id]`          | Story reader (`?chapter=N`, 1-based)                                                              |
+| `/settings`              | Progress reset (danger zone)                                                                      |
+| `GET /api/search`        | Typeahead search used by navbar and word map (`?q=&limit=`)                                       |
+| `POST /api/check-answer` | AI typo check - returns `{valid: 0                                                                | 1, reason}` |
+| `POST /api/explain`      | AI explanation - body `{wordId, userAnswer}`, saves to DB, streams NDJSON lines                   |
+| `POST /api/repair`       | AI flashcard repair (admin only) - updates `vocabulary.english` in DB, returns `{english}`        |
+| `POST /api/star`         | Toggle star - body `{wordId, starred}`                                                            |
+| `GET /api/practice-next` | Next word for client-side session navigation                                                      |
 
 ## Practice page - key mechanics
 
 **URL params act as session state:**
 
-- `?hsk=N` - filter to HSK level N
+- `?hsk=N` - filter to HSK level N; `?hsk=all` leaves a level session. Without the parameter, the running session goes on
 - `?exclude=1,2,3` - comma-separated IDs already seen this session (excluded from random pick)
 - `?last=N` - ID of the last shown word (also soft-excluded to avoid repeats)
 
@@ -176,9 +176,26 @@ New users are automatically created on first login - there is no separate regist
 
 ## Root layout - important gotcha
 
-`src/routes/+layout.server.ts` loads **the entire vocabulary** (id, hanzi, pinyin, english, hskLevel only) on every page load and passes it as `data.words`. It also passes `data.user` (the current user object). This feeds the `MapCanvas` component, which is always mounted in the layout (hidden via CSS when not on `/map`) to preserve simulation state across navigation. Avoid querying the full vocabulary elsewhere if you can reuse this data.
+`src/routes/+layout.server.ts` loads **the entire vocabulary** (id, hanzi, pinyin, english, hskLevel only) on every page load and passes it as `data.words`. It also passes `data.user` (the current user object). This feeds the `MapCanvas` component, which is always mounted in the layout for signed-in users (hidden via CSS when not on `/map`) to preserve simulation state across navigation. Avoid querying the full vocabulary elsewhere if you can reuse this data.
 
-On auth pages (`/login`, `/auth/*`) the layout skips the vocabulary query and returns `{ words: [], user: locals.user }`.
+The load function must not read `url`: SvelteKit would run it again, and send the vocabulary again, on every navigation. It also returns `isAdmin`, which decides whether the admin tools are shown (the API routes check on their own).
+
+The document scrolls, not an inner container, so SvelteKit restores the scroll position. The header is 64 px high from `md` on, sticky elements inside a page need `md:top-16`.
+
+Without a user, the layout skips the vocabulary query and returns no words.
+
+## Design
+
+An exercise book: red cover, white paper, ink. The theme `exercise-book` and all tokens are in `src/routes/layout.css`. There is only a light theme, so no `dark:` classes.
+
+- **Colors have one meaning in the whole app:** `new` (grey) is English or unknown, `pinyin` (blue) is the sound, `hanzi` (green) is the characters. `brand` (red) is for the cover and for corrections, never for a plain button. Buttons are ink (`btn-primary`).
+- **The app does not teach handwriting.** Do not use ruled squares, stroke orders or texts that suggest it. It teaches what words mean and how they sound, and in the stories how to recognize them.
+- **`HanziWord`** prints a large word like a textbook does: each syllable above its character, optionally with the meaning of each character below. Use it wherever a word is the center of attention.
+- **Classes:** `hanzi` for every Chinese text (font and line height, together with `lang="zh-CN"`), `sheet` for a white surface with a border, `page-title` for the `h1`.
+- **Shared components** are in `src/lib/components`: `practice/` (`FlashCard`, `AnswerInput`, `SessionBar`, used by the practice page and the start page), `StoryProgress`, `WordRow` (word lists), `WordSearch` (typeahead), `LevelPicker`, `StarButton`, `ListenButton`, `EmptyState`. Use them instead of new variants.
+- **Fonts** are self-hosted (the CSP allows no other source). Alegreya Sans has all pinyin letters, most fonts lack ǎ or ǚ. LXGW WenKai is cut into slices by `scripts/build-fonts.py`: run it again when words, stories or the start page bring in new characters, or they appear in a fallback font. The characters of the start page have their own slice.
+
+**Start page:** `src/routes/Landing.svelte` with the demos in `src/lib/components/landing`. The previews are the real components of the app inside of `AppWindow`, never imitations: `FlashCard`, `MixedSentence`, `StoryProgress`, and `MapCanvas` with its `preview` prop. The words and the story come from the database through `src/lib/server/landing.ts`, computed once per server start. Two things must be clear at once: the app is free, and an email address is enough to start. So the email field is at the top (`SignupForm`), and no button only scrolls to another one. It states what is stored and what is sent to OpenAI: keep that true when you change either.
 
 ## Word map
 
@@ -188,6 +205,8 @@ On auth pages (`/login`, `/auth/*`) the layout skips the vocabulary query and re
 - Edges connect words that share CJK characters; max 15 edges per node
 - BFS from focused node used for depth-based opacity/size rendering
 - Camera: pan (drag), zoom (wheel), animated lerp each frame
+- Level colors are one red hue from dark (HSK 1) to light (HSK 6), because levels have an order
+- The labels use the web font, so the canvas is drawn again when a slice of it has loaded
 - Hit-testing via d3-quadtree
 
 `src/lib/mapGraph.ts` - pure graph logic: `buildGraph(words)` returns edges + adjacency map; `bfsDistances(adjacency, startId, maxDepth)` returns a `Map<id, depth>`.
@@ -196,10 +215,10 @@ On auth pages (`/login`, `/auth/*`) the layout skips the vocabulary query and re
 
 Graded reader. The content is version-controlled JSON in `src/lib/server/stories/content/`, never in the database. Read `src/lib/server/stories/README.md` before writing or changing a story, and run `bun scripts/check-stories.ts` afterwards.
 
-The default view is mixed (`MixedSentence.svelte`): the English translation, in which every known word is replaced by its Chinese counterpart (blue pinyin, then green characters). When all linked words are known in characters, the sentence turns into the original Chinese (`unreadWords`). The other views show the Chinese sentence from the start.
+The default view is mixed (`src/lib/components/MixedSentence.svelte`, also used by the start page): the English translation, in which every known word is replaced by its Chinese counterpart (blue pinyin, then green characters). When all linked words are known in characters, the sentence turns into the original Chinese (`unreadWords`). The other views show the Chinese sentence from the start.
 
 - `src/lib/server/stories/markup.ts` parses the Chinese text into words linked to `vocabulary` (`parseSentence`) and the links in the translation (`parseTranslation`); `index.ts` loads the files and adds per-user state
-- `src/routes/stories/mastery.ts` - one color per mastery, used by all story components. The site has no dark theme in use, so no `dark:` classes
+- `src/lib/mastery.ts` - one color per mastery, used in the whole app
 - `src/lib/stories.ts` - types and pure helpers shared with the client. `masteryOf` decides how a word appears: `new` (English, or pinyin plus meaning), `pinyin` (pinyin only), `hanzi` (characters). Every word can be marked: vocabulary words in `user_word_state`, all others (`isVocab: false`) in `user_story_word`
 - `src/lib/reader.svelte.ts` - display settings (script, meanings, speed) in localStorage; `src/lib/speech.svelte.ts` - browser text-to-speech, hidden when no Chinese voice is installed
 - `src/routes/stories/[id]/Chapter.svelte` - the reader; after the text come questions about the plot and a review of the chapter's words
@@ -241,6 +260,8 @@ All server logging goes through `src/lib/server/logger.ts`: `const log = createL
 **`scripts/deploy.ts`** - installs production dependencies in `build/`, rsyncs to `home:/var/www/hsk-trainer`, and restarts `hsk-trainer.service` via systemd. Preserves the server's `.env`, `local.db` (including SQLite sidecars), and `data/`. Run via `bun run deploy`.
 
 **`scripts/check-stories.ts`** - validates all stories against the local vocabulary (read-only), exits 1 on problems. Run with `bun scripts/check-stories.ts [story-id] [--glosses] [--links]`.
+
+**`scripts/build-fonts.py`** - builds the slices of the Chinese font and `src/lib/fonts/wenkai.css`. Needs Python with fonttools and the font, the `nix-shell` command is at the top of the file.
 
 **Migration scripts** (one-time, keep for reference):
 
