@@ -1,6 +1,5 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import { Link2, Settings, RotateCcw, TriangleAlert } from '@lucide/svelte';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
@@ -11,93 +10,98 @@
 </script>
 
 <svelte:head>
-	<title>HSK Trainer - Settings</title>
+	<title>Account - HSK Trainer</title>
 </svelte:head>
 
-<div class="max-w-2xl mx-auto">
-	<div class="flex items-center gap-3 mb-8">
-		<Settings size={28} class="text-base-content/60" />
-		<h1 class="text-3xl font-bold">Settings</h1>
-	</div>
+<div class="mx-auto max-w-2xl">
+	<h1 class="page-title mb-6">Account</h1>
 
 	{#if data.rizinosMessage}
-		<div
-			class={['alert mb-6 text-sm', data.rizinosMessage.ok ? 'alert-success' : 'alert-warning']}
+		<p
+			class={[
+				'mb-6 border-l-4 px-4 py-3',
+				data.rizinosMessage.ok ? 'border-hanzi bg-hanzi/5' : 'border-warning bg-warning/10'
+			]}
 			role="alert"
 		>
-			<span>{data.rizinosMessage.text}</span>
-		</div>
+			{data.rizinosMessage.text}
+		</p>
 	{/if}
 
-	{#if data.rizinos}
-		<div class="card bg-base-100 shadow-sm mb-6">
-			<div class="card-body">
-				<div class="flex items-center gap-2 mb-1">
-					<Link2 size={18} class="text-base-content/60" />
-					<h2 class="card-title">RizinOS account</h2>
+	<div class="sheet divide-y divide-base-300">
+		<section class="flex flex-wrap items-center justify-between gap-4 p-6">
+			<div class="min-w-0">
+				<h2 class="text-xl font-bold">Signed in</h2>
+				<p class="break-words text-base-content/80">{data.user?.email}</p>
+			</div>
+			<form method="POST" action="/auth/logout">
+				<button class="btn">Sign out</button>
+			</form>
+		</section>
+
+		{#if data.rizinos}
+			<section class="flex flex-wrap items-center justify-between gap-4 p-6">
+				<div class="min-w-0 flex-1 basis-64">
+					<h2 class="text-xl font-bold">RizinOS account</h2>
+					<p class="text-base-content/80">
+						{data.rizinos.connected
+							? 'Connected. You can sign in with RizinOS or with your email.'
+							: 'Connect it to sign in without an email. Your progress stays as it is.'}
+					</p>
 				</div>
 				{#if data.rizinos.connected}
-					<p class="text-sm text-base-content/60 mb-4">
-						Connected. You can sign in with RizinOS or with your email.
-					</p>
 					<form method="POST" action="?/disconnectRizinos" use:enhance>
-						<button type="submit" class="btn btn-outline btn-sm">Disconnect</button>
+						<button class="btn">Disconnect</button>
 					</form>
 				{:else}
-					<p class="text-sm text-base-content/60 mb-4">
-						Connect your RizinOS account to sign in without an email. Your progress stays as it is.
-					</p>
-					<div>
-						<a href="/auth/rizinos" data-sveltekit-reload class="btn btn-outline btn-sm">
-							Connect RizinOS
-						</a>
-					</div>
+					<!-- Not a page of this app: the server answers with a redirect to RizinOS. -->
+					<a href="/auth/rizinos" data-sveltekit-reload class="btn">Connect</a>
 				{/if}
-			</div>
-		</div>
-	{/if}
+			</section>
+		{/if}
 
-	<div class="card bg-base-100 shadow-sm border border-error/30">
-		<div class="card-body">
-			<div class="flex items-center gap-2 mb-1">
-				<TriangleAlert size={18} class="text-error" />
-				<h2 class="card-title text-error">Danger Zone</h2>
+		<section class="flex flex-wrap items-center justify-between gap-4 p-6">
+			<div class="min-w-0 flex-1 basis-64">
+				<h2 class="text-xl font-bold">About the app</h2>
+				<p class="text-base-content/80">HSK Trainer is a private project. The source is public.</p>
 			</div>
-			<p class="text-sm text-base-content/60 mb-6">
-				These actions are irreversible. All study progress will be permanently deleted.
-			</p>
+			<a
+				href="https://github.com/Ileies/hsk-trainer"
+				target="_blank"
+				rel="noopener noreferrer"
+				class="btn">GitHub</a
+			>
+		</section>
+	</div>
 
-			<div class="bg-base-200 rounded-box p-4">
-				<p class="font-semibold mb-1">Reset all progress</p>
-				<p class="text-sm text-base-content/60 mb-4">
-					Marks every word across all HSK levels as unlearned and every story as unread. This cannot
-					be undone.
-				</p>
-				<label for="reset-confirm" class="text-sm text-base-content/70 mb-1 block">
-					Type <span class="font-mono font-bold text-error">{CONFIRM_WORD}</span> to confirm
+	<section class="sheet mt-8 border-brand/50 p-6">
+		<h2 class="text-xl font-bold text-brand">Start over</h2>
+		<p class="mt-1 text-base-content/80">
+			Marks all words as unlearned and all stories as unread, and removes your stars. This cannot be
+			undone.
+		</p>
+		<form
+			method="POST"
+			action="?/reset"
+			class="mt-4 flex flex-wrap items-end gap-2"
+			use:enhance={() => {
+				confirmText = '';
+				return async ({ update }) => update({ reset: true });
+			}}
+		>
+			<div>
+				<label for="reset-confirm" class="mb-1 block text-sm">
+					Type <strong>{CONFIRM_WORD}</strong> to confirm
 				</label>
 				<input
 					id="reset-confirm"
 					type="text"
-					class="input input-bordered input-sm w-full max-w-xs mb-3"
-					placeholder={CONFIRM_WORD}
+					class="input w-44"
 					bind:value={confirmText}
 					autocomplete="off"
 				/>
-				<form
-					method="POST"
-					action="?/reset"
-					use:enhance={() => {
-						confirmText = '';
-						return async ({ update }) => update({ reset: true });
-					}}
-				>
-					<button type="submit" class="btn btn-error btn-sm gap-2" disabled={!confirmed}>
-						<RotateCcw size={14} />
-						Reset All Progress
-					</button>
-				</form>
 			</div>
-		</div>
-	</div>
+			<button class="btn btn-error" disabled={!confirmed}>Reset all progress</button>
+		</form>
+	</section>
 </div>
