@@ -5,34 +5,32 @@ import { eq, and, sql } from 'drizzle-orm';
 
 export const load: PageServerLoad = async ({ url, locals }) => {
 	const userId = locals.user!.id;
-	const hskParam = url.searchParams.get('hsk');
-	const hskLevel = hskParam ? parseInt(hskParam) : null;
+	const level = Number(url.searchParams.get('hsk'));
 	const showAll = url.searchParams.get('all') === '1';
-
-	const conditions = [eq(userWordState.userId, userId)];
-	if (!showAll) conditions.push(eq(userWordState.learned, true));
-	if (hskLevel !== null && !isNaN(hskLevel)) {
-		conditions.push(eq(vocabulary.hskLevel, hskLevel));
-	}
+	// Every word of the vocabulary only one level at a time
+	const hskLevel = level >= 1 && level <= 6 ? level : showAll ? 1 : null;
 
 	const words = await db
 		.select({
 			id: vocabulary.id,
 			hanzi: vocabulary.hanzi,
 			pinyin: vocabulary.pinyin,
-			pinyinPlain: vocabulary.pinyinPlain,
 			english: vocabulary.english,
 			hskLevel: vocabulary.hskLevel,
-			exampleSentences: vocabulary.exampleSentences,
-			learned: sql<number>`coalesce(${userWordState.learned}, 0)`,
-			learnedAt: userWordState.learnedAt,
-			starred: sql<number>`coalesce(${userWordState.starred}, 0)`,
-			mistakeCount: sql<number>`coalesce(${userWordState.mistakeCount}, 0)`,
-			seenAt: userWordState.seenAt
+			learned: sql<number>`coalesce(${userWordState.learned}, 0)`
 		})
 		.from(vocabulary)
-		.innerJoin(userWordState, and(eq(userWordState.vocabId, vocabulary.id), ...conditions))
-		.orderBy(vocabulary.hskLevel);
+		.leftJoin(
+			userWordState,
+			and(eq(userWordState.vocabId, vocabulary.id), eq(userWordState.userId, userId))
+		)
+		.where(
+			and(
+				showAll ? undefined : eq(userWordState.learned, true),
+				hskLevel ? eq(vocabulary.hskLevel, hskLevel) : undefined
+			)
+		)
+		.orderBy(vocabulary.hskLevel, vocabulary.id);
 
 	return { words, hskLevel, showAll };
 };

@@ -2,27 +2,19 @@
 	import type { PageData } from './$types';
 	import { enhance } from '$app/forms';
 	import { resolve } from '$app/paths';
-	import { SvelteURLSearchParams } from 'svelte/reactivity';
-	import { ArrowLeft, RotateCcw, CheckCircle } from '@lucide/svelte';
+	import { Check, RotateCcw } from '@lucide/svelte';
+	import EmptyState from '#lib/components/EmptyState.svelte';
+	import LevelPicker from '#lib/components/LevelPicker.svelte';
+	import WordRow from '#lib/components/WordRow.svelte';
 
 	let { data }: { data: PageData } = $props();
 
-	const LEVEL_COLORS = [
-		'badge-primary',
-		'badge-secondary',
-		'badge-accent',
-		'badge-warning',
-		'badge-error',
-		'badge-neutral'
-	];
+	const level = $derived(data.hskLevel ? `HSK ${data.hskLevel}` : null);
+	const title = $derived(`${data.showAll ? 'All' : 'Learned'} words${level ? ` of ${level}` : ''}`);
 
-	const title = $derived(data.hskLevel ? `HSK ${data.hskLevel} - Review` : 'Review vocabulary');
-
-	function toggleUrl(all: boolean) {
-		const params = new SvelteURLSearchParams();
-		if (data.hskLevel) params.set('hsk', String(data.hskLevel));
-		if (all) params.set('all', '1');
-		return `${resolve('/finished')}?${params.toString()}`;
+	function url(hsk: number | null, all: boolean) {
+		const params = [hsk && `hsk=${hsk}`, all && 'all=1'].filter(Boolean).join('&');
+		return `${resolve('/finished')}${params ? `?${params}` : ''}`;
 	}
 </script>
 
@@ -30,89 +22,68 @@
 	<title>{title} - HSK Trainer</title>
 </svelte:head>
 
-<div class="flex items-center gap-3 mb-6">
-	<a href={resolve('/')} class="btn btn-ghost btn-sm gap-1">
-		<ArrowLeft size={16} />
-		Dashboard
-	</a>
-	<div class="flex items-center gap-2">
-		<CheckCircle size={18} class="text-success" />
-		<h1 class="text-xl font-bold">{title}</h1>
+<div class="mb-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
+	<div>
+		<h1 class="page-title">{title}</h1>
+		<p class="mt-1 text-base-content/75">
+			{data.words.length.toLocaleString('en')}
+			{data.words.length === 1 ? 'word' : 'words'}
+		</p>
 	</div>
-</div>
-
-<div class="tabs tabs-box mb-5 w-fit">
-	<a href={toggleUrl(false)} class="tab {!data.showAll ? 'tab-active' : ''}"> Learned </a>
-	<a href={toggleUrl(true)} class="tab {data.showAll ? 'tab-active' : ''}"> All vocabulary </a>
+	<div class="flex flex-wrap items-center gap-x-6 gap-y-3">
+		<!-- All words of all levels would be too many for one page -->
+		<LevelPicker value={data.hskLevel} all={!data.showAll} href={(hsk) => url(hsk, data.showAll)} />
+		<div class="sheet flex gap-0.5 rounded-lg p-0.5 text-sm font-bold">
+			{#each [false, true] as all (all)}
+				<!-- eslint-disable svelte/no-navigation-without-resolve -- resolved in url() -->
+				<a
+					href={url(data.hskLevel, all)}
+					class={[
+						'grid h-9 place-items-center rounded-md px-3 transition-colors',
+						data.showAll === all
+							? 'bg-primary text-primary-content'
+							: 'text-base-content/75 hover:bg-base-200'
+					]}
+					aria-current={data.showAll === all ? 'true' : undefined}>{all ? 'All' : 'Learned'}</a
+				>
+				<!-- eslint-enable svelte/no-navigation-without-resolve -->
+			{/each}
+		</div>
+	</div>
 </div>
 
 {#if data.words.length === 0}
-	<div class="hero min-h-[40vh]">
-		<div class="hero-content text-center">
-			<div class="max-w-sm">
-				<CheckCircle size={48} class="mx-auto mb-4 text-base-content/20" />
-				{#if data.showAll}
-					<p class="text-base-content/50">No words found.</p>
-				{:else}
-					<p class="text-base-content/50">No learned words yet.</p>
-					<p class="text-base-content/40 text-sm mt-1">
-						Words you learn while practicing will appear here.
-					</p>
-					{#if data.hskLevel}
-						<a
-							href={`${resolve('/practice')}?hsk=${data.hskLevel}`}
-							class="btn btn-primary btn-sm mt-6">Start practicing HSK {data.hskLevel}</a
-						>
-					{:else}
-						<a href={resolve('practice')} class="btn btn-primary btn-sm mt-6">Start practicing</a>
-					{/if}
-				{/if}
-			</div>
-		</div>
-	</div>
+	<EmptyState
+		title="No learned words yet"
+		text="Every word you answer correctly in practice or in a story appears here."
+	>
+		<a href="{resolve('/practice')}?hsk={data.hskLevel ?? 'all'}" class="btn btn-primary"
+			>Practice {level ?? 'now'}</a
+		>
+	</EmptyState>
 {:else}
-	<p class="text-base-content/50 text-sm mb-4">
-		{data.words.length} word{data.words.length === 1 ? '' : 's'}
-	</p>
-	<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+	<ul class="sheet divide-y divide-base-300 overflow-hidden">
 		{#each data.words as word (word.id)}
-			<a
-				href={`${resolve('/search')}?id=${word.id}`}
-				class="card bg-base-100 shadow-sm border border-base-200 hover:shadow-md transition-shadow {data.showAll &&
-				!word.learned
-					? 'opacity-50'
-					: ''}"
-			>
-				<div class="card-body py-4 px-5 gap-2">
-					<div class="flex items-start justify-between gap-2">
-						<div class="flex gap-1.5 flex-wrap">
-							<span class="badge {LEVEL_COLORS[word.hskLevel - 1]} badge-sm">
-								HSK {word.hskLevel}
-							</span>
-							{#if data.showAll && word.learned}
-								<span class="badge badge-success badge-sm">learned</span>
-							{/if}
-						</div>
-						{#if word.learned}
-							<form method="POST" action="?/unlearn" use:enhance>
-								<input type="hidden" name="wordId" value={word.id} />
-								<button
-									type="submit"
-									class="btn btn-ghost btn-xs gap-1"
-									title="Remove from finished"
-									onclick={(e) => e.stopPropagation()}
-								>
-									<RotateCcw size={12} />
-									<span class="text-xs">Relearn</span>
-								</button>
-							</form>
-						{/if}
-					</div>
-					<div class="hanzi text-4xl font-bold leading-none mt-1">{word.hanzi}</div>
-					<div class="text-primary font-medium tracking-wide">{word.pinyin}</div>
-					<div class="text-base-content/60 text-sm">{word.english}</div>
-				</div>
-			</a>
+			<WordRow {word}>
+				{#if word.learned}
+					{#if data.showAll}
+						<Check size={20} class="ml-2 text-hanzi" aria-label="Learned" />
+					{/if}
+					<form method="POST" action="?/unlearn" use:enhance>
+						<input type="hidden" name="wordId" value={word.id} />
+						<button
+							class="btn btn-square btn-ghost btn-sm"
+							aria-label="Learn {word.hanzi} again"
+							title="Learn again"
+						>
+							<RotateCcw size={18} />
+						</button>
+					</form>
+				{:else}
+					<!-- Keeps the levels aligned -->
+					<span class="w-15 shrink-0"></span>
+				{/if}
+			</WordRow>
 		{/each}
-	</div>
+	</ul>
 {/if}

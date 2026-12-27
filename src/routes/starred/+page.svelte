@@ -2,78 +2,46 @@
 	import type { PageData } from './$types';
 	import { enhance } from '$app/forms';
 	import { resolve } from '$app/paths';
-	import { ArrowLeft, Star, StarOff } from '@lucide/svelte';
+	import { Star } from '@lucide/svelte';
+	import EmptyState from '#lib/components/EmptyState.svelte';
+	import WordRow from '#lib/components/WordRow.svelte';
 
 	let { data }: { data: PageData } = $props();
-
-	const LEVEL_COLORS = [
-		'badge-primary',
-		'badge-secondary',
-		'badge-accent',
-		'badge-warning',
-		'badge-error',
-		'badge-neutral'
-	];
 </script>
 
 <svelte:head>
-	<title>Starred Words - HSK Trainer</title>
+	<title>Starred words - HSK Trainer</title>
 </svelte:head>
 
-<div class="flex items-center gap-3 mb-6">
-	<a href={resolve('/')} class="btn btn-ghost btn-sm gap-1">
-		<ArrowLeft size={16} />
-		Dashboard
-	</a>
-	<div class="flex items-center gap-2">
-		<Star size={18} class="fill-warning text-warning" />
-		<h1 class="text-xl font-bold">Starred Words</h1>
-	</div>
-</div>
+<h1 class="page-title">Starred words</h1>
+<p class="mt-1 mb-6 text-base-content/75">
+	{data.words.length}
+	{data.words.length === 1 ? 'word' : 'words'}
+</p>
 
 {#if data.words.length === 0}
-	<div class="hero min-h-[40vh]">
-		<div class="hero-content text-center">
-			<div class="max-w-sm">
-				<Star size={48} class="mx-auto mb-4 text-base-content/20" />
-				<p class="text-base-content/50">No starred words yet.</p>
-				<p class="text-base-content/40 text-sm mt-1">
-					Click the star on any word card while studying to save it here.
-				</p>
-
-				<a href={resolve('practice')} class="btn btn-primary btn-sm mt-6">Start practicing</a>
-			</div>
-		</div>
-	</div>
+	<EmptyState
+		title="No starred words yet"
+		text="Click the star on a card in practice, or on the page of a word, to collect it here."
+	>
+		<a href={resolve('/practice')} class="btn btn-primary">Practice</a>
+		<a href={resolve('/search')} class="btn">Find a word</a>
+	</EmptyState>
 {:else}
-	<p class="text-base-content/50 text-sm mb-4">
-		{data.words.length} word{data.words.length === 1 ? '' : 's'}
-	</p>
-	<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+	<ul class="sheet divide-y divide-base-300 overflow-hidden">
 		{#each data.words as word (word.id)}
-			<div class="card bg-base-100 shadow-sm border border-base-200">
-				<div class="card-body py-4 px-5 gap-2">
-					<div class="flex items-start justify-between gap-2">
-						<div class="flex gap-1.5 flex-wrap">
-							<span class="badge {LEVEL_COLORS[word.hskLevel - 1]} badge-sm">
-								HSK {word.hskLevel}
-							</span>
-						</div>
-						<form method="POST" action="?/unstar" use:enhance>
-							<input type="hidden" name="wordId" value={word.id} />
-							<button type="submit" class="btn btn-ghost btn-xs btn-circle" title="Remove star">
-								<StarOff size={14} class="text-warning" />
-							</button>
-						</form>
-					</div>
-					<div class="hanzi text-4xl font-bold leading-none mt-1">{word.hanzi}</div>
-					<div class="text-primary font-medium tracking-wide">{word.pinyin}</div>
-					<div class="text-base-content/60 text-sm">{word.english}</div>
-					{#if word.learned}
-						<div class="text-xs text-success mt-1">Learned</div>
-					{/if}
-				</div>
-			</div>
+			<WordRow {word} note={word.learned ? 'learned' : undefined}>
+				<form method="POST" action="?/unstar" use:enhance>
+					<input type="hidden" name="wordId" value={word.id} />
+					<button
+						class="btn btn-square btn-ghost btn-sm"
+						aria-label="Remove the star from {word.hanzi}"
+						title="Remove star"
+					>
+						<Star size={20} class="fill-warning text-warning" />
+					</button>
+				</form>
+			</WordRow>
 		{/each}
-	</div>
+	</ul>
 {/if}
