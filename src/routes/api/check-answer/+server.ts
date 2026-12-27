@@ -4,24 +4,9 @@ import { db } from '#lib/server/db/index.js';
 import { userWordState } from '#lib/server/db/schema.js';
 import { generateText } from '#lib/server/openai.js';
 import { createLogger } from '#lib/server/logger.js';
+import { editDistance, isObviousTypo } from '#lib/pinyin.js';
 
 const log = createLogger('api.check-answer');
-
-function levenshtein(a: string, b: string): number {
-	const m = a.length,
-		n = b.length;
-	const dp = Array.from({ length: m + 1 }, (_, i) =>
-		Array.from({ length: n + 1 }, (_, j) => (i === 0 ? j : j === 0 ? i : 0))
-	);
-
-	for (let i = 1; i <= m; i++)
-		for (let j = 1; j <= n; j++)
-			dp[i][j] =
-				a[i - 1] === b[j - 1]
-					? dp[i - 1][j - 1]
-					: 1 + Math.min(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1]);
-	return dp[m][n];
-}
 
 export const POST: RequestHandler = async ({ request, locals }) => {
 	if (!locals.user) error(401, 'Unauthorized');
@@ -34,7 +19,7 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 
 	if (!typed) return Response.json({ valid: 1, reason: null });
 
-	const dist = levenshtein(correct, typed);
+	const dist = editDistance(correct, typed);
 	const maxLen = Math.max(correct.length, typed.length);
 	const ratio = dist / maxLen;
 
@@ -52,8 +37,7 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 		return Response.json({ valid: 0, reason: null });
 	}
 
-	if (dist === 1 && maxLen >= 5) return accept('heuristic');
-	if (dist <= 2 && maxLen >= 8) return accept('heuristic');
+	if (isObviousTypo(typed, correct)) return accept('heuristic');
 
 	if (ratio >= 0.5) {
 		log.info('answer rejected without AI (too different)', { wordId, dist, ratio });

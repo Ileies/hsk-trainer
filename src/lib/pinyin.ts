@@ -8,3 +8,30 @@ export function isCorrectPinyin(typed: string, pinyinPlain: string): boolean {
 export function stripTones(pinyin: string): string {
 	return pinyin.normalize('NFD').replace(/\p{M}/gu, '').normalize('NFC');
 }
+
+/** Levenshtein distance: how many letters have to change to get from one text to the other. */
+export function editDistance(a: string, b: string): number {
+	const m = a.length,
+		n = b.length;
+	const dp = Array.from({ length: m + 1 }, (_, i) =>
+		Array.from({ length: n + 1 }, (_, j) => (i === 0 ? j : j === 0 ? i : 0))
+	);
+
+	for (let i = 1; i <= m; i++)
+		for (let j = 1; j <= n; j++)
+			dp[i][j] =
+				a[i - 1] === b[j - 1]
+					? dp[i - 1][j - 1]
+					: 1 + Math.min(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1]);
+	return dp[m][n];
+}
+
+/** A slip that needs no AI to be recognized: very few wrong letters in a long enough word. */
+export function isObviousTypo(typed: string, pinyinPlain: string): boolean {
+	const normalize = (s: string) => s.replace(/\s/g, '').toLowerCase();
+	const [a, b] = [normalize(typed), normalize(pinyinPlain)];
+	if (!a) return false;
+	const distance = editDistance(a, b);
+	const length = Math.max(a.length, b.length);
+	return (distance === 1 && length >= 5) || (distance <= 2 && length >= 8);
+}
