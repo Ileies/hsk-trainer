@@ -2,12 +2,9 @@ import { db } from '#lib/server/db/index.js';
 import { vocabulary } from '#lib/server/db/schema.js';
 import type { LayoutServerLoad } from './$types';
 
-export const load: LayoutServerLoad = async ({ locals, url }) => {
-	const isAuthPage = url.pathname === '/login' || url.pathname.startsWith('/auth/');
-
-	if (isAuthPage || !locals.user) {
-		return { words: [], user: locals.user };
-	}
+// Do not read `url` here: the whole vocabulary would be sent again on every navigation.
+export const load: LayoutServerLoad = async ({ locals }) => {
+	if (!locals.user) return { words: [], user: null };
 
 	const words = await db
 		.select({
