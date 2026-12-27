@@ -7,9 +7,19 @@
 	import { SvelteMap, SvelteSet } from 'svelte/reactivity';
 	import { buildGraph, bfsDistances } from '#lib/mapGraph.js';
 	import type { Word, Edge } from '#lib/mapGraph.js';
-	import { Search, Crosshair } from '@lucide/svelte';
+	import { Crosshair } from '@lucide/svelte';
+	import WordSearch from '#lib/components/WordSearch.svelte';
 
-	let { words }: { words: Word[] } = $props();
+	interface Props {
+		words: Word[];
+		/**
+		 * For the start page: a few words only, without the parts that need an account. The page keeps
+		 * scrolling over it, and the saved layout of the real map stays as it is.
+		 */
+		preview?: { totalWords: number; focus: string };
+	}
+
+	let { words, preview }: Props = $props();
 
 	type SimNode = Word & SimulationNodeDatum & { degree: number };
 	type SimLink = SimulationLinkDatum<SimNode> & { source: SimNode; target: SimNode; score: number };
@@ -81,15 +91,6 @@
 	let activePointers = new SvelteMap<number, { x: number; y: number }>();
 	let lastPinchDist = 0;
 
-	// Map-local search
-	let mapSearch = $state('');
-	let mapDropdown = $state<
-		{ id: number; hanzi: string; pinyin: string; english: string; hskLevel: number }[]
-	>([]);
-	let showMapDropdown = $state(false);
-	let mapSearchDebounce: ReturnType<typeof setTimeout> | null = null;
-	let mapSearchInput: HTMLInputElement | undefined = $state();
-
 	let rafId = 0;
 	let simulated = false;
 	let needsRedraw = true;
@@ -97,6 +98,7 @@
 	const LAYOUT_CACHE_KEY = 'hsk-map-layout-v2';
 
 	function loadCachedLayout(): { id: number; x: number; y: number }[] | null {
+		if (preview) return null;
 		try {
 			const raw = localStorage.getItem(LAYOUT_CACHE_KEY);
 			if (!raw) return null;
@@ -109,6 +111,7 @@
 	}
 
 	function saveCachedLayout(ns: SimNode[]) {
+		if (preview) return;
 		try {
 			localStorage.setItem(
 				LAYOUT_CACHE_KEY,
@@ -119,8 +122,10 @@
 		}
 	}
 
-	const HSK_COLORS = ['#4ade80', '#60a5fa', '#facc15', '#fb923c', '#f87171', '#c084fc'];
-	const HSK_LABELS = ['HSK 1', 'HSK 2', 'HSK 3', 'HSK 4', 'HSK 5', 'HSK 6'];
+	/** One hue from dark to light: the levels have an order, and the basic words stand out */
+	const HSK_COLORS = ['#4a0a10', '#7f1019', '#b51a24', '#d9474a', '#e47875', '#e8a19b'];
+	/** Text on top of these colors */
+	const HSK_TEXT = ['#fff', '#fff', '#fff', '#fff', '#1b2030', '#1b2030'];
 
 	function hskColor(level: number) {
 		return HSK_COLORS[(level - 1) % 6];
@@ -212,7 +217,11 @@
 			}
 			loading = false;
 			needsRedraw = true;
-			const autoFocus = byDegree[0];
+			// Start where the learner starts: with the best connected word of the first level
+			const autoFocus =
+				(preview && byDegree.find((w) => w.hanzi === preview.focus)) ??
+				byDegree.find((w) => w.hskLevel === 1) ??
+				byDegree[0];
 			if (autoFocus) focusNode(autoFocus.id);
 		}
 
@@ -345,7 +354,7 @@
 		});
 		needsRedraw = true;
 		if (panCamera && canvas) {
-			camTarget.scale = 1.8;
+			camTarget.scale = (preview ? 1.4 : 1.8) * devicePixelRatio;
 			camTarget.x = canvas.width / 2 - (node.x ?? 0) * camTarget.scale;
 			camTarget.y = canvas.height / 2 - (node.y ?? 0) * camTarget.scale;
 		}
@@ -359,7 +368,7 @@
 	}
 
 	function hitTest(wx: number, wy: number): SimNode | null {
-		const r = Math.max(12, 12 / cam.scale);
+		const r = Math.max(12, (12 * devicePixelRatio) / cam.scale);
 		const found = qt.find(wx, wy, r);
 		return found && activeHsk.has(found.hskLevel) ? found : null;
 	}
@@ -370,7 +379,7 @@
 		const cx = (e.clientX - rect.left) * devicePixelRatio;
 		const cy = (e.clientY - rect.top) * devicePixelRatio;
 		const factor = e.deltaY < 0 ? 1.06 : 1 / 1.06;
-		const newScale = Math.max(minScale, Math.min(6, cam.scale * factor));
+		const newScale = Math.max(minScale, Math.min(6 * devicePixelRatio, cam.scale * factor));
 		const ratio = newScale / cam.scale;
 		const rawX = cx - (cx - cam.x) * ratio;
 		const rawY = cy - (cy - cam.y) * ratio;
@@ -413,7 +422,7 @@
 				const rect = canvas!.getBoundingClientRect();
 				const cx = (midClientX - rect.left) * devicePixelRatio;
 				const cy = (midClientY - rect.top) * devicePixelRatio;
-				const newScale = Math.max(minScale, Math.min(6, cam.scale * factor));
+				const newScale = Math.max(minScale, Math.min(6 * devicePixelRatio, cam.scale * factor));
 				const ratio = newScale / cam.scale;
 				const rawX = cx - (cx - cam.x) * ratio;
 				const rawY = cy - (cy - cam.y) * ratio;
@@ -523,7 +532,9 @@
 		const H = canvas.height;
 
 		// World-space viewport bounds for culling (pad covers max node radius ~11/scale)
-		const vpPad = 20 / cam.scale;
+		// Sizes are in CSS pixels, the camera counts the pixels of the screen
+		const zoom = cam.scale / devicePixelRatio;
+		const vpPad = 20 / zoom;
 		const vpX0 = -cam.x / cam.scale - vpPad;
 		const vpY0 = -cam.y / cam.scale - vpPad;
 		const vpX1 = (W - cam.x) / cam.scale + vpPad;
@@ -541,10 +552,10 @@
 		const focused = focusedId !== null;
 
 		// Pass 0: edge skeleton - skip at overview zoom where it's invisible
-		if (cam.scale > 0.12) {
+		if (zoom > 0.12) {
 			ctx.globalAlpha = focused ? 0.04 : 0.08;
-			ctx.strokeStyle = '#aaaaaa';
-			ctx.lineWidth = 1 / cam.scale;
+			ctx.strokeStyle = '#98a1b3';
+			ctx.lineWidth = 1 / zoom;
 			ctx.beginPath();
 			for (const edge of keptEdges) {
 				const s = nodeById.get(edge.sourceId);
@@ -577,7 +588,7 @@
 			const nx = node.x ?? 0,
 				ny = node.y ?? 0;
 			if (!inView(nx, ny)) return;
-			const r = focused ? nodeRadius(d) / cam.scale : (3 + 2 * Math.sqrt(node.degree)) / cam.scale;
+			const r = focused ? nodeRadius(d) / zoom : (3 + 2 * Math.sqrt(node.degree)) / zoom;
 			const color = hskColor(node.hskLevel);
 			const key = node.hskLevel * 10 + Math.round(alpha * 10);
 			let b = batchMap.get(key);
@@ -603,8 +614,8 @@
 				}
 				ctx.fill();
 				if (outlined.length > 0) {
-					ctx.strokeStyle = '#000000';
-					ctx.lineWidth = 1.5 / cam.scale;
+					ctx.strokeStyle = '#1b2030';
+					ctx.lineWidth = 1.5 / zoom;
 					ctx.beginPath();
 					for (const [x, y, r] of outlined) {
 						ctx.moveTo(x + r, y);
@@ -645,7 +656,7 @@
 					ty = t.y ?? 0;
 				if (!inView(sx, sy) && !inView(tx, ty)) continue;
 				const alpha = nearDepth === 0 ? 0.85 : edgeAlpha(farDepth) * 0.5;
-				const lw = (nearDepth === 0 ? 1.8 : 1) / cam.scale;
+				const lw = (nearDepth === 0 ? 1.8 : 1) / zoom;
 				const key = Math.round(alpha * 100);
 				let b = eBatches.get(key);
 				if (!b) {
@@ -654,7 +665,7 @@
 				}
 				b.lines.push([sx, sy, tx, ty]);
 			}
-			ctx.strokeStyle = '#777777';
+			ctx.strokeStyle = '#6b7488';
 			for (const { alpha, lw, lines } of eBatches.values()) {
 				ctx.globalAlpha = alpha;
 				ctx.lineWidth = lw;
@@ -673,7 +684,7 @@
 			if (fn && inView(fn.x ?? 0, fn.y ?? 0)) {
 				const nx = fn.x ?? 0,
 					ny = fn.y ?? 0;
-				const r = nodeRadius(0) / cam.scale;
+				const r = nodeRadius(0) / zoom;
 				ctx.globalAlpha = 0.2;
 				ctx.fillStyle = hskColor(fn.hskLevel);
 				ctx.beginPath();
@@ -689,8 +700,8 @@
 
 		// Pass 4: labels - use nearNodes when focused to avoid scanning all 5k
 		{
-			const fs = Math.max(7, Math.round(12 / cam.scale));
-			ctx.fillStyle = '#111111';
+			const fs = Math.max(7, Math.round(12 / zoom));
+			ctx.fillStyle = '#1b2030';
 			ctx.textAlign = 'center';
 			ctx.textBaseline = 'top';
 			const labelNodes = focused ? nearNodes : nodes;
@@ -700,21 +711,19 @@
 				if (focused && (d === undefined || d > 2)) continue;
 				const showLabel = focused
 					? d !== undefined && d <= 1
-						? cam.scale > 0.5
-						: cam.scale > 1.2
-					: cam.scale > 1.3;
+						? zoom > 0.5
+						: zoom > 1.2
+					: zoom > 1.3;
 				if (!showLabel) continue;
 				const alpha = nodeAlpha(d);
 				if (alpha < 0.01) continue;
 				const nx = node.x ?? 0,
 					ny = node.y ?? 0;
 				if (!inView(nx, ny)) continue;
-				const r = focused
-					? nodeRadius(d) / cam.scale
-					: (3 + 2 * Math.sqrt(node.degree)) / cam.scale;
+				const r = focused ? nodeRadius(d) / zoom : (3 + 2 * Math.sqrt(node.degree)) / zoom;
 				ctx.globalAlpha = alpha * 0.95;
-				ctx.font = `${node.id === focusedId ? '900 ' : ''}${fs}px "Noto Serif CJK SC", serif`;
-				ctx.fillText(node.hanzi, nx, ny + r + 2 / cam.scale);
+				ctx.font = `${node.id === focusedId ? fs * 1.5 : fs}px "HSK Kai", "Noto Serif CJK SC", serif`;
+				ctx.fillText(node.hanzi, nx, ny + r + 2 / zoom);
 			}
 		}
 
@@ -744,36 +753,7 @@
 		}
 	}
 
-	async function onMapSearchInput() {
-		const q = mapSearch.trim();
-		if (mapSearchDebounce) clearTimeout(mapSearchDebounce);
-		if (!q) {
-			mapDropdown = [];
-			showMapDropdown = false;
-			return;
-		}
-		mapSearchDebounce = setTimeout(async () => {
-			try {
-				const res = await fetch(`/api/search?q=${encodeURIComponent(q)}&limit=8`);
-				mapDropdown = await res.json();
-				showMapDropdown = mapDropdown.length > 0;
-			} catch {
-				mapDropdown = [];
-				showMapDropdown = false;
-			}
-		}, 200);
-	}
-
-	function onMapSearchKeydown(e: KeyboardEvent) {
-		if (e.key === 'Escape') {
-			showMapDropdown = false;
-			mapSearchInput?.blur();
-		}
-	}
-
 	function selectMapWord(id: number) {
-		showMapDropdown = false;
-		mapSearch = '';
 		const node = nodeById.get(id);
 		if (node) {
 			focusNode(id);
@@ -786,12 +766,20 @@
 		}
 	}
 
-	function onMapSearchFocusOut(e: FocusEvent) {
-		const related = e.relatedTarget as HTMLElement | null;
-		if (related && (e.currentTarget as HTMLElement).contains(related)) return;
-		setTimeout(() => {
-			showMapDropdown = false;
-		}, 150);
+	function toggleLevel(level: number) {
+		if (activeHsk.has(level)) {
+			if (activeHsk.size === 1) return;
+			activeHsk.delete(level);
+		} else {
+			activeHsk.add(level);
+		}
+		needsRedraw = true;
+		if (focusedId === null) return;
+		const focused = nodeById.get(focusedId);
+		if (focused && !activeHsk.has(focused.hskLevel)) {
+			const fallback = nodes.find((n) => activeHsk.has(n.hskLevel));
+			if (fallback) focusNode(fallback.id, false);
+		}
 	}
 
 	onMount(() => {
@@ -801,130 +789,70 @@
 
 		rafId = requestAnimationFrame(renderLoop);
 
+		// Drawing a character loads its part of the font, the label has to be drawn again then
+		const onFontsLoaded = () => (needsRedraw = true);
+		document.fonts.addEventListener('loadingdone', onFontsLoaded);
+
 		return () => {
 			cancelAnimationFrame(rafId);
+			document.fonts.removeEventListener('loadingdone', onFontsLoaded);
 			ro.disconnect();
 		};
 	});
 </script>
 
-<div class="flex flex-col h-full">
-	<!-- Top strip: search + HSK filters -->
-	<div class="flex items-center gap-3 px-4 h-12 bg-base-100 border-b border-base-200 shrink-0 z-10">
-		<!-- Map-local search -->
-		<div class="relative flex items-center" onfocusout={onMapSearchFocusOut}>
-			<label class="input input-sm flex items-center gap-2 w-56">
-				<Search size={13} class="text-base-content/40 shrink-0" />
-				<input
-					bind:this={mapSearchInput}
-					bind:value={mapSearch}
-					oninput={onMapSearchInput}
-					onkeydown={onMapSearchKeydown}
-					onfocus={() => {
-						if (mapDropdown.length > 0) showMapDropdown = true;
-					}}
-					type="text"
-					placeholder="Locate word..."
-					class="grow min-w-0 text-sm"
-					autocomplete="off"
-					autocorrect="off"
-					autocapitalize="off"
-					spellcheck="false"
-				/>
-			</label>
+<div class="flex h-full flex-col">
+	<div
+		class="z-10 flex shrink-0 flex-wrap items-center gap-x-6 gap-y-2 border-b border-base-300 bg-base-100 px-4 py-2 md:px-6"
+	>
+		{#if !preview}
+			<WordSearch
+				placeholder="Find on the map"
+				class="w-full sm:w-64 [&_[role=listbox]]:right-auto [&_[role=listbox]]:left-0"
+				onselect={(word) => selectMapWord(word.id)}
+			/>
+		{/if}
 
-			{#if showMapDropdown}
-				<div
-					class="absolute top-full mt-1 left-0 bg-base-100 shadow-2xl rounded-xl z-50 w-72 border border-base-200 overflow-hidden"
-				>
-					{#each mapDropdown as word (word.id)}
-						<button
-							class="w-full flex items-center gap-3 px-3 py-2 hover:bg-base-200 transition-colors text-left"
-							onpointerdown={(e) => {
-								e.preventDefault();
-								selectMapWord(word.id);
-							}}
-						>
-							<span class="hanzi text-xl font-bold text-primary shrink-0">{word.hanzi}</span>
-							<div class="flex-1 min-w-0">
-								<div class="flex items-center gap-1">
-									<span class="text-xs font-medium text-base-content/80 truncate"
-										>{word.pinyin}</span
-									>
-									<span class="badge badge-xs badge-ghost shrink-0">HSK {word.hskLevel}</span>
-								</div>
-								<div class="text-xs text-base-content/50 truncate">{word.english}</div>
-							</div>
-						</button>
-					{/each}
-				</div>
-			{/if}
-		</div>
-
-		<div class="divider divider-horizontal mx-0 h-6"></div>
-
-		<!-- HSK level toggles -->
-		<div class="flex items-center gap-1.5">
+		<div class="flex items-center gap-1.5" role="group" aria-label="Levels on the map">
+			<span class="text-sm font-bold text-base-content/75" aria-hidden="true">HSK</span>
 			{#each [1, 2, 3, 4, 5, 6] as level, i (level)}
+				{@const active = activeHsk.has(level)}
 				<button
-					class="badge badge-sm font-semibold cursor-pointer select-none transition-opacity border"
-					style="background-color: {activeHsk.has(level)
-						? HSK_COLORS[i]
-						: 'transparent'}; color: {activeHsk.has(level)
-						? '#111'
-						: HSK_COLORS[i]}; border-color: {HSK_COLORS[i]};"
-					onclick={() => {
-						if (activeHsk.has(level)) {
-							if (activeHsk.size === 1) return;
-							activeHsk.delete(level);
-						} else {
-							activeHsk.add(level);
-						}
-						needsRedraw = true;
-						if (focusedId !== null) {
-							const fn = nodeById.get(focusedId);
-							if (fn && !activeHsk.has(fn.hskLevel)) {
-								const fallback = nodes.find((n) => activeHsk.has(n.hskLevel));
-								if (fallback) focusNode(fallback.id, false);
-							}
-						}
-					}}
+					type="button"
+					class="size-8 rounded-md border-2 text-sm font-bold"
+					style:background-color={active ? HSK_COLORS[i] : 'transparent'}
+					style:color={active ? HSK_TEXT[i] : '#1b2030'}
+					style:border-color={HSK_COLORS[i]}
+					aria-label="HSK {level}"
+					aria-pressed={active}
+					onclick={() => toggleLevel(level)}>{level}</button
 				>
-					{HSK_LABELS[i]}
-				</button>
 			{/each}
 		</div>
 
-		<div class="ml-auto flex items-center gap-2">
-			{#if focusedId !== null}
-				<div class="tooltip tooltip-bottom" data-tip="Zoom to active node">
-					<button class="btn btn-ghost btn-xs btn-square" onclick={() => focusNode(focusedId!)}>
-						<Crosshair size={15} />
-					</button>
-				</div>
-			{/if}
-			<span class="text-xs text-base-content/40">
-				{visibleCount.toLocaleString()} words
-			</span>
-		</div>
+		<p class="ml-auto hidden text-sm text-base-content/75 sm:block">
+			{visibleCount.toLocaleString('en')}
+			{preview ? `of ${preview.totalWords.toLocaleString('en')} words` : 'words'}, connected by
+			shared characters
+		</p>
 	</div>
 
-	<!-- Canvas container -->
 	<div class="relative flex-1 overflow-hidden">
 		{#if loading}
 			<div
-				class="absolute inset-0 flex flex-col items-center justify-center gap-3 z-20 bg-base-200"
+				class="absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 bg-base-200"
+				role="status"
 			>
-				<span class="loading loading-spinner loading-lg text-primary"></span>
-				<p class="text-sm text-base-content/60">Computing layout...</p>
+				<span class="loading loading-lg loading-spinner"></span>
+				<p class="text-base-content/80">Arranging the words...</p>
 			</div>
 		{/if}
 
 		<canvas
 			bind:this={canvas}
-			class="absolute inset-0 w-full h-full touch-none"
+			class={['absolute inset-0 h-full w-full', preview ? 'touch-pan-y' : 'touch-none']}
 			style="cursor: {isDragging ? 'grabbing' : hoverNode ? 'pointer' : 'grab'}"
-			onwheel={onWheel}
+			onwheel={preview ? undefined : onWheel}
 			onpointerdown={onPointerDown}
 			onpointermove={onPointerMove}
 			onpointerup={onPointerUp}
@@ -932,58 +860,54 @@
 			onpointerleave={onPointerLeave}
 		></canvas>
 
-		<!-- Hover tooltip -->
 		{#if hoverNode && !loading}
 			<div
-				class="pointer-events-none absolute z-30 bg-base-100 border border-base-300 rounded-xl px-3 py-2 shadow-xl text-sm min-w-max"
+				class="sheet pointer-events-none fixed z-30 min-w-max px-3 py-2 shadow-xl"
 				style="left: {hoverClientX + 14}px; top: {hoverClientY - 10}px; transform: translateY(-50%)"
 			>
-				<div class="flex items-center gap-2 mb-0.5">
-					<span class="hanzi text-2xl font-bold text-primary">{hoverNode.hanzi}</span>
-					<span
-						class="badge badge-sm font-semibold"
-						style="background-color: {hskColor(hoverNode.hskLevel)}; color: #111"
-					>
-						HSK {hoverNode.hskLevel}
-					</span>
-				</div>
-				<div class="text-base-content/70 text-xs">{hoverNode.pinyin}</div>
-				<div class="text-base-content/50 text-xs truncate max-w-48">{hoverNode.english}</div>
+				<p class="flex items-baseline gap-2">
+					<span lang="zh-CN" class="hanzi text-2xl">{hoverNode.hanzi}</span>
+					<span class="font-medium text-pinyin">{hoverNode.pinyin}</span>
+				</p>
+				<p class="max-w-56 truncate text-sm text-base-content/80">{hoverNode.english}</p>
 			</div>
 		{/if}
 
-		<!-- Focused word panel -->
 		{#if focusedId !== null && !loading}
-			{@const fw = nodeById.get(focusedId)}
-			{#if fw}
+			{@const word = nodeById.get(focusedId)}
+			{#if word}
 				<div
-					class="absolute bottom-4 left-4 z-20 bg-base-100/90 backdrop-blur-sm rounded-xl px-3 py-2.5 shadow-lg border border-base-200 flex items-center gap-3 max-w-xs"
+					class="sheet absolute bottom-4 left-4 z-20 flex max-w-[calc(100%-2rem)] items-center gap-4 px-4 py-3 shadow-lg sm:max-w-lg"
 				>
-					<span class="hanzi text-3xl font-bold text-primary leading-none">{fw.hanzi}</span>
-					<div class="flex-1 min-w-0">
-						<div class="font-medium text-sm leading-snug">{fw.pinyin}</div>
-						<div class="text-xs text-base-content/60 truncate leading-snug">{fw.english}</div>
-						<div class="flex items-center gap-2 mt-1">
-							<span
-								class="badge badge-xs font-semibold"
-								style="background-color: {hskColor(fw.hskLevel)}; color: #111"
-								>HSK {fw.hskLevel}</span
-							>
-							<a
-								href={`${resolve('/search')}?q=${encodeURIComponent(fw.hanzi)}`}
-								class="text-xs text-primary/70 hover:text-primary transition-colors">details</a
-							>
-						</div>
+					<span lang="zh-CN" class="hanzi shrink-0 text-3xl leading-none sm:text-4xl"
+						>{word.hanzi}</span
+					>
+					<div class="min-w-0 flex-1">
+						<p class="truncate font-medium text-pinyin">{word.pinyin}</p>
+						<p class="line-clamp-2 text-sm text-base-content/80">
+							{word.english}, HSK {word.hskLevel}
+						</p>
 					</div>
+					<button
+						type="button"
+						class="btn hidden btn-square btn-ghost btn-sm sm:inline-flex"
+						aria-label="Center this word"
+						title="Center this word"
+						onclick={() => focusNode(word.id)}
+					>
+						<Crosshair size={18} />
+					</button>
+					{#if !preview}
+						<a href="{resolve('/search')}?id={word.id}" class="btn btn-sm">Open</a>
+					{/if}
 				</div>
 			{/if}
 		{/if}
 
-		<!-- Legend -->
-		<div
-			class="absolute bottom-4 right-4 bg-base-100/80 backdrop-blur-sm rounded-xl p-2 text-xs text-base-content/40 pointer-events-none"
+		<p
+			class="pointer-events-none absolute right-4 bottom-4 hidden text-sm text-base-content/75 lg:block"
 		>
-			Tap: focus &nbsp; Scroll: zoom &nbsp; Drag: pan
-		</div>
+			Click a word to see what it is connected to. {preview ? '' : 'Scroll to zoom, drag to move.'}
+		</p>
 	</div>
 </div>
