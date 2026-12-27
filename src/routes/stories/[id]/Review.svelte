@@ -14,7 +14,7 @@
 <script lang="ts">
 	import { tick } from 'svelte';
 	import { reportApiFailure, reportClientError } from '#lib/api.js';
-	import Sentence from './Sentence.svelte';
+	import Sentence from '#lib/components/Sentence.svelte';
 
 	interface Props {
 		cards: ReviewCard[];
@@ -84,15 +84,15 @@
 
 {#if card}
 	<div class="space-y-4">
-		<div class="flex items-center justify-between text-sm text-base-content/60">
+		<div class="flex items-center justify-between text-sm text-base-content/75">
 			<span>{index + 1} of {queue.length}{isRepeat ? ', once more' : ''}</span>
 			<button type="button" class="btn btn-ghost btn-xs" onclick={onclose}>Stop</button>
 		</div>
 
 		{#if kind === 'word'}
 			<div>
-				<p class="text-xl font-semibold">{card.gloss}</p>
-				<p class="text-sm text-base-content/60">{card.sentence.english}</p>
+				<p class="text-2xl font-extrabold tracking-tight">{card.gloss}</p>
+				<p class="text-sm text-base-content/75">{card.sentence.english}</p>
 			</div>
 			<Sentence
 				tokens={card.sentence.tokens}
@@ -101,17 +101,26 @@
 				highlight={result ? card.tokenIndex : undefined}
 			/>
 		{:else}
-			<p class="text-sm text-base-content/60">How do you read the marked word?</p>
+			<p class="text-sm text-base-content/75">How do you read the marked word?</p>
 			<Sentence tokens={card.sentence.tokens} {states} script="hanzi" highlight={card.tokenIndex} />
 		{/if}
 
 		{#if result}
-			<div role="status" class="alert {result === 'correct' ? 'alert-success' : 'alert-error'}">
-				<div>
-					<span class="hanzi text-xl">{card.word.hanzi}</span>
-					{card.word.pinyin}: {card.word.english}
-					{#if result === 'wrong'}<div class="text-sm">You typed: {answer}</div>{/if}
-				</div>
+			<div
+				role="status"
+				class={['border-l-4 py-1 pl-4', result === 'correct' ? 'border-hanzi' : 'border-brand']}
+			>
+				<p class={['font-bold', result === 'correct' ? 'text-hanzi' : 'text-brand']}>
+					{result === 'correct' ? 'Correct' : 'Not quite'}
+				</p>
+				<p class="flex flex-wrap items-baseline gap-x-3">
+					<span class="hanzi text-3xl leading-tight">{card.word.hanzi}</span>
+					<span class="text-xl font-medium text-pinyin">{card.word.pinyin}</span>
+					<span>{card.word.english}</span>
+				</p>
+				{#if result === 'wrong'}
+					<p class="text-sm text-base-content/80">You typed {answer}</p>
+				{/if}
 			</div>
 			<button type="button" class="btn btn-primary" bind:this={nextButton} onclick={next}>
 				{index + 1 < queue.length ? 'Next word' : 'See result'}
@@ -142,7 +151,7 @@
 	</div>
 {:else}
 	<div class="space-y-3">
-		<p class="font-medium">
+		<p class="font-bold">
 			{correctCount} of {cards.length}
 			{kind === 'word' ? 'words are now marked as learned.' : 'words now appear in characters.'}
 		</p>

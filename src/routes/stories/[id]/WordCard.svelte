@@ -9,7 +9,7 @@
 	} from '#lib/stories.js';
 	import { speech } from '#lib/speech.svelte.js';
 	import { reader } from '#lib/reader.svelte.js';
-	import { MASTERY_STYLE } from '../mastery.js';
+	import { MASTERY_STYLE } from '#lib/mastery.js';
 
 	interface Props {
 		token: StoryToken;
@@ -63,15 +63,15 @@
 	role="dialog"
 	aria-label="Word details"
 	bind:clientHeight={height}
-	class="fixed z-50 space-y-3 rounded-box border border-base-300 bg-base-100 p-4 shadow-2xl"
+	class="fixed z-50 sheet space-y-3 p-4 shadow-2xl"
 	style={position}
 >
 	<div class="flex items-start justify-between gap-2">
 		<div class="min-w-0">
-			<div class="hanzi text-4xl leading-tight font-bold {MASTERY_STYLE[mastery].text}">
+			<div class="hanzi text-5xl leading-tight {MASTERY_STYLE[mastery].text}">
 				{token.text}
 			</div>
-			<div class="text-base-content/70">{token.pinyin}</div>
+			<div class="text-xl font-medium text-pinyin">{token.pinyin}</div>
 		</div>
 		<div class="flex shrink-0">
 			{#if speech.available}
@@ -96,19 +96,19 @@
 	</div>
 
 	<div>
-		<div class="font-medium">{token.gloss || 'Name'}</div>
+		<div class="text-xl font-bold">{token.gloss || 'Name'}</div>
 		{#each words as word (word.id)}
-			<div class="mt-1 text-sm text-base-content/60">
+			<div class="mt-1 text-sm text-base-content/80">
 				{#if isCompound}<span class="hanzi">{word.hanzi}</span> {word.pinyin}:{/if}
 				{word.english}
-				<span class="badge badge-ghost badge-xs">HSK {word.hskLevel}</span>
+				<span class="ml-2 whitespace-nowrap text-base-content/70">HSK {word.hskLevel}</span>
 			</div>
 		{/each}
 	</div>
 
 	<div class="flex flex-col gap-1.5">
 		{#if turns > 0}
-			<p class="text-sm text-green-700">
+			<p class="text-sm text-hanzi">
 				{turns === 1
 					? 'The last word before a sentence'
 					: `The last word before ${turns} sentences`}

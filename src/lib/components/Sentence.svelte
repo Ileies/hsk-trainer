@@ -8,7 +8,7 @@
 		type StoryToken,
 		type WordStates
 	} from '#lib/stories.js';
-	import { MASTERY_STYLE } from '../mastery.js';
+	import { MASTERY_STYLE } from '#lib/mastery.js';
 
 	interface Props {
 		tokens: StoryToken[];
@@ -75,13 +75,13 @@
 						: undefined}
 				>
 					{#if script === 'both'}
-						<span class="text-xs text-base-content/60"
+						<span class="text-xs text-base-content/70"
 							>{mastery === 'hanzi' ? '\u00a0' : pinyin}</span
 						>
 					{/if}
 					<span class={asHanzi ? 'hanzi' : ''}>{asHanzi ? token.text : pinyin}</span>
 					{#if glossed[i]}
-						<span lang="en" class="max-w-28 text-center text-xs leading-tight text-base-content/60"
+						<span lang="en" class="max-w-28 text-center text-xs leading-tight text-base-content/75"
 							>{token.gloss}</span
 						>
 					{/if}
@@ -93,8 +93,8 @@
 </p>
 
 {#snippet punctuation(text: string)}
-	<span class="inline-flex flex-col leading-snug text-base-content/60">
+	<span class="inline-flex flex-col leading-snug text-base-content/70">
 		{#if script === 'both'}<span class="text-xs">&nbsp;</span>{/if}
-		<span>{text}</span>
+		<span class={script === 'pinyin' ? '' : 'hanzi'}>{text}</span>
 	</span>
 {/snippet}

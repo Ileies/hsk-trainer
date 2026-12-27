@@ -10,8 +10,8 @@
 		type StorySentence,
 		type WordStates
 	} from '#lib/stories.js';
-	import { MASTERY_STYLE } from '../mastery.js';
-	import { pop } from './transitions.js';
+	import { MASTERY_STYLE } from '#lib/mastery.js';
+	import { pop } from '#lib/transitions.js';
 
 	interface Props {
 		sentence: StorySentence;
@@ -35,7 +35,7 @@
 	const LOOK: Record<Mastery, string> = {
 		new: 'underline decoration-base-content/50 decoration-dotted underline-offset-4',
 		pinyin: 'inline-block font-medium',
-		hanzi: 'hanzi inline-block text-xl font-semibold'
+		hanzi: 'hanzi inline-block text-2xl leading-none'
 	};
 
 	type Word = { text: string; index: number; mastery: Mastery };

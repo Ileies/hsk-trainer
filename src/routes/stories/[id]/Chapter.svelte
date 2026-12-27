@@ -20,7 +20,6 @@
 	import { HELPS, RATES, SCRIPTS, reader } from '#lib/reader.svelte.js';
 	import { speech } from '#lib/speech.svelte.js';
 	import {
-		MASTERY,
 		chineseText,
 		linkedWords,
 		masteryOf,
@@ -32,15 +31,14 @@
 		type WordStates
 	} from '#lib/stories.js';
 	import type { PageData } from './$types';
-	import MasteryBar from '../MasteryBar.svelte';
-	import { MASTERY_STYLE } from '../mastery.js';
+	import StoryProgress from '#lib/components/StoryProgress.svelte';
 	import AskPanel from './AskPanel.svelte';
-	import MixedSentence from './MixedSentence.svelte';
+	import MixedSentence from '#lib/components/MixedSentence.svelte';
 	import Questions from './Questions.svelte';
 	import Review, { type ReviewCard, type ReviewKind } from './Review.svelte';
-	import Sentence from './Sentence.svelte';
+	import Sentence from '#lib/components/Sentence.svelte';
 	import WordCard from './WordCard.svelte';
-	import { turnOver } from './transitions.js';
+	import { turnOver } from '#lib/transitions.js';
 
 	let { data }: { data: PageData } = $props();
 
@@ -259,14 +257,20 @@
 
 <div class="mx-auto max-w-2xl space-y-6 pb-8">
 	<header class="space-y-3">
-		<a href={resolve('/stories')} class="btn gap-1 px-0 btn-link btn-sm">
-			<ArrowLeft size={14} /> All stories
+		<a
+			href={resolve('/stories')}
+			class="inline-flex items-center gap-1.5 text-base-content/80 underline-offset-4 hover:underline"
+		>
+			<ArrowLeft size={18} /> All stories
 		</a>
 		<div>
-			<h1 class="text-3xl font-bold">
+			<h1 class={reader.script === 'pinyin' ? 'page-title' : 'hanzi text-5xl leading-tight'}>
 				{reader.script === 'pinyin' ? data.story.title.pinyin : data.story.title.hanzi}
 			</h1>
-			<p class="text-base-content/70">{data.story.title.english} (HSK {data.story.hskLevel})</p>
+			<p class="mt-1 text-xl">
+				<strong>{data.story.title.english}</strong>
+				<span class="text-base-content/75">HSK {data.story.hskLevel}</span>
+			</p>
 		</div>
 		{#if data.chapters.length > 1}
 			<nav class="flex flex-wrap gap-2" aria-label="Chapters">
@@ -305,7 +309,7 @@
 		</button>
 		<details class="open:w-full sm:flex-1 sm:open:w-auto">
 			<summary class="btn list-none btn-sm"><SlidersHorizontal size={14} /> Display</summary>
-			<div class="mt-2 space-y-3 rounded-box bg-base-100 p-4 text-sm shadow-sm">
+			<div class="mt-2 space-y-3 sheet p-4 text-sm">
 				{@render choice('Script', SCRIPTS, reader.script, (script) => reader.set({ script }))}
 				{#if reader.script !== 'mixed'}
 					{@render choice('Meanings', HELPS, reader.help, (help) => reader.set({ help }))}
@@ -323,38 +327,26 @@
 	</div>
 
 	{#if data.chapter.title}
-		<h2 class="text-xl font-semibold">
+		<h2 class={['text-2xl', reader.script === 'pinyin' ? 'font-bold' : 'hanzi']}>
 			{reader.script === 'pinyin' ? data.chapter.title.pinyin : data.chapter.title.hanzi}
-			<span class="block text-sm font-normal text-base-content/60">
+			<span class="block font-sans text-base font-normal text-base-content/75">
 				{data.chapter.title.english}
 			</span>
 		</h2>
 	{/if}
 
-	<div class="sticky top-0 z-10 -mx-2 space-y-2 rounded-b-box bg-base-200 px-2 py-2">
-		<MasteryBar counts={wordCounts} />
-		<p class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-base-content/70">
-			{#each MASTERY as mastery (mastery)}
-				<span class="flex items-center gap-1.5">
-					<span class="size-2 rounded-full {MASTERY_STYLE[mastery].fill}"></span>
-					{wordCounts[mastery]}
-					{MASTERY_STYLE[mastery].label}
-				</span>
-			{/each}
-			<span class="ml-auto font-medium text-green-700">
-				{readableCount} of {sentences.length} sentences in Chinese
-			</span>
-		</p>
+	<div class="sticky top-0 z-10 -mx-2 space-y-2 bg-base-100 px-2 py-3 md:top-16">
+		<StoryProgress counts={wordCounts} readable={readableCount} sentences={sentences.length} />
 	</div>
 
 	{#if reader.script === 'mixed' && readableCount === 0}
-		<p class="text-sm text-base-content/70">
+		<p class="text-base-content/80">
 			Tap a word to learn it. When you can read the characters of all words in a sentence, it turns
 			into Chinese. A golden word is the last one missing.
 		</p>
 	{/if}
 
-	<article class="space-y-6 rounded-box bg-base-100 px-4 py-5 shadow-sm sm:px-6">
+	<article class="sheet space-y-6 px-4 py-5 sm:px-10 sm:py-8">
 		{#each paragraphs as paragraph, p (p)}
 			<div class="space-y-1.5">
 				{#each paragraph as { sentence, index } (index)}
@@ -362,7 +354,7 @@
 					<div
 						bind:this={rows[index]}
 						class="-mx-2 rounded-box px-2 transition-colors {playing === index
-							? 'bg-primary/10'
+							? 'bg-pinyin/10'
 							: ''}"
 					>
 						<div class="flex items-start gap-1">
@@ -395,7 +387,7 @@
 							</div>
 							<button
 								type="button"
-								class="btn mt-1.5 btn-square text-base-content/50 btn-ghost btn-xs"
+								class="btn mt-1.5 btn-square text-base-content/70 btn-ghost btn-xs"
 								aria-label="More for this sentence"
 								aria-expanded={openMenu === index}
 								onclick={() => (openMenu = openMenu === index ? null : index)}
@@ -444,7 +436,7 @@
 							</div>
 						{/if}
 						{#if translateAll || translated.has(index)}
-							<p class="mt-1 text-sm text-base-content/70">{sentence.english}</p>
+							<p class="mt-1 text-base-content/80">{sentence.english}</p>
 						{/if}
 						{#if asking?.sentence === index}
 							{#key asking}
@@ -465,13 +457,10 @@
 	</article>
 
 	{#if readableCount === sentences.length}
-		<div
-			class="flex items-center gap-3 rounded-box bg-green-500/15 p-4 text-green-800"
-			role="status"
-		>
+		<div class="flex items-center gap-3 rounded-box bg-hanzi/10 p-4 text-hanzi" role="status">
 			<PartyPopper size={24} class="shrink-0" />
 			<p>
-				<span class="hanzi text-lg font-semibold">太棒了！</span>
+				<span class="hanzi text-2xl">太棒了！</span>
 				You can read this whole {data.chapters.length > 1 ? 'chapter' : 'story'} in Chinese.
 			</p>
 		</div>
@@ -479,14 +468,14 @@
 
 	{#if data.chapter.questions.length > 0}
 		<section class="space-y-4 border-t border-base-300 pt-6">
-			<h2 class="text-xl font-semibold">Did you get it?</h2>
+			<h2 class="text-2xl font-extrabold tracking-tight">Did you get it?</h2>
 			<Questions questions={data.chapter.questions} />
 		</section>
 	{/if}
 
 	{#if review || wordCards.length > 0 || hanziCards.length > 0}
 		<section class="space-y-4 border-t border-base-300 pt-6">
-			<h2 class="text-xl font-semibold">Review the words</h2>
+			<h2 class="text-2xl font-extrabold tracking-tight">Review the words</h2>
 			{#if review}
 				<Review
 					cards={review.cards}
@@ -502,7 +491,7 @@
 					onclose={() => (review = null)}
 				/>
 			{:else}
-				<p class="text-sm text-base-content/70">
+				<p class="text-base-content/80">
 					Type the pinyin from memory. Correct answers count for your progress.
 				</p>
 				<div class="flex flex-wrap gap-2">
@@ -534,7 +523,7 @@
 			<p class="flex items-center gap-2 font-medium"><Check size={18} /> Finished</p>
 			<a href={resolve('/stories')} class="btn btn-primary">Choose the next story</a>
 		{:else}
-			<button type="button" class="btn btn-primary" disabled={finishing} onclick={finish}>
+			<button type="button" class="btn btn-primary btn-lg" disabled={finishing} onclick={finish}>
 				{isLast ? 'Finish story' : done ? 'Next chapter' : 'Finish and go to the next chapter'}
 			</button>
 		{/if}
@@ -577,7 +566,7 @@
 	onselect: (id: T) => void
 )}
 	<fieldset>
-		<legend class="mb-1 font-medium">{label}</legend>
+		<legend class="mb-1 font-bold">{label}</legend>
 		<div class="join">
 			{#each options as option (option.id)}
 				<button
@@ -589,7 +578,7 @@
 			{/each}
 		</div>
 		{#if options.find((o) => o.id === current)?.hint}
-			<p class="mt-1 text-xs text-base-content/60">
+			<p class="mt-1 text-sm text-base-content/75">
 				{options.find((o) => o.id === current)?.hint}
 			</p>
 		{/if}

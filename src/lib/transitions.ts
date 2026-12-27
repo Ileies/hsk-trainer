@@ -2,13 +2,17 @@ import { backOut, cubicOut } from 'svelte/easing';
 import { prefersReducedMotion } from 'svelte/motion';
 import type { TransitionConfig } from 'svelte/transition';
 
-type Transition = (node: Element) => TransitionConfig;
+type Transition<Params = void> = (node: Element, params?: Params) => TransitionConfig;
 
 const duration = (ms: number) => (prefersReducedMotion.current ? 0 : ms);
 
-/** A word moves up a step. */
-export const pop: Transition = () => ({
-	duration: duration(350),
+/** A word moves up a step, or the characters of an answer appear. */
+export const pop: Transition<{ delay?: number; ms?: number }> = (
+	_node,
+	{ delay = 0, ms = 350 } = {}
+) => ({
+	delay: duration(delay),
+	duration: duration(ms),
 	easing: backOut,
 	css: (t) => `transform: scale(${0.6 + 0.4 * t}); opacity: ${Math.min(1, t)}`
 });
@@ -19,5 +23,5 @@ export const turnOver: Transition = () => ({
 	easing: cubicOut,
 	css: (t, u) =>
 		`transform: perspective(600px) rotateX(${-90 * u}deg); opacity: ${Math.min(1, t * 2)};` +
-		`background-color: rgb(34 197 94 / ${0.45 * u})`
+		`background-color: rgb(28 122 67 / ${0.4 * u})`
 });

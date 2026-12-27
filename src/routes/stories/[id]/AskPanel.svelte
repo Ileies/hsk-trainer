@@ -50,9 +50,9 @@
 	}
 </script>
 
-<div class="mt-2 space-y-3 rounded-box bg-base-100 p-3 text-sm shadow-sm">
+<div class="mt-2 sheet space-y-3 bg-base-200 p-4 text-sm">
 	<div class="flex items-center justify-between gap-2">
-		<span class="font-medium">
+		<span class="font-bold">
 			{#if token}Ask about <span class="hanzi">{token.text}</span>{:else}Ask about this sentence{/if}
 		</span>
 		<button
