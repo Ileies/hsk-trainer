@@ -10,6 +10,7 @@ import {
 import { createLogger } from '#lib/server/logger.js';
 import {
 	isName,
+	masteryOf,
 	titleOf,
 	wordKey,
 	type StoryQuestion,
@@ -200,3 +201,47 @@ export async function getFinishedChapters(userId: number): Promise<Map<string, n
 	}
 	return finished;
 }
+
+/** Below this share of known words, reading turns into looking things up. */
+const COMFORTABLE = 0.85;
+
+/** All stories with the progress of the user, and the one to read next */
+export async function listStoriesFor(userId: number) {
+	const [all, states, finished] = await Promise.all([
+		listStories(),
+		getWordStates(userId),
+		getFinishedChapters(userId)
+	]);
+
+	const stories = all.map(({ words, ...story }) => {
+		// Running words at each step
+		const counts = { new: 0, pinyin: 0, hanzi: 0 };
+		for (const { word, count } of words) counts[masteryOf(word, states)] += count;
+		const known = counts.pinyin + counts.hanzi;
+		const chaptersDone = (finished.get(story.id) ?? []).filter(
+			(chapter) => chapter < story.chapterCount
+		).length;
+		return {
+			...story,
+			counts,
+			known: known / (known + counts.new || 1),
+			newWords: words.filter((w) => masteryOf(w.word, states) === 'new').length,
+			chaptersDone,
+			done: chaptersDone === story.chapterCount
+		};
+	});
+
+	// Next up: a started story, else the one that teaches most while still being comfortable to read,
+	// else the easiest one.
+	const open = stories.filter((s) => !s.done);
+	// Of equally known stories, the easiest one stays first
+	const byKnown = open.toSorted((a, b) => b.known - a.known);
+	const recommended =
+		open.find((s) => s.chaptersDone > 0) ??
+		byKnown.findLast((s) => s.known >= COMFORTABLE) ??
+		byKnown[0];
+
+	return { stories, recommendedId: recommended?.id ?? null };
+}
+
+export type StoryListItem = Awaited<ReturnType<typeof listStoriesFor>>['stories'][number];
