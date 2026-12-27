@@ -22,7 +22,8 @@ export const load: PageServerLoad = async ({ url, locals }) => {
 	const lastId = parseNullableInt(url.searchParams.get('last'));
 	const practiceData = await getPracticeData(userId, hsk, excludeIds, lastId);
 
-	return { ...practiceData, hsk };
+	// `?hsk=all` leaves a level that is being practiced, no parameter goes on with it
+	return { ...practiceData, hsk, allLevels: url.searchParams.get('hsk') === 'all' };
 };
 
 export const actions: Actions = {

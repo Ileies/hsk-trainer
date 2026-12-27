@@ -1,22 +1,17 @@
 <script lang="ts">
-	import type { PageData } from './$types';
+	import type { PageData, SubmitFunction } from './$types';
 	import { enhance } from '$app/forms';
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
-	import {
-		CheckCircle,
-		XCircle,
-		ChevronRight,
-		Eye,
-		ArrowLeft,
-		Loader,
-		Sparkles,
-		Star,
-		Wrench
-	} from '@lucide/svelte';
+	import { LoaderCircle, Sparkles, Wrench } from '@lucide/svelte';
 	import { tick, untrack } from 'svelte';
 	import { SvelteURLSearchParams } from 'svelte/reactivity';
+	import HanziWord from '#lib/components/HanziWord.svelte';
+	import AnswerInput from '#lib/components/practice/AnswerInput.svelte';
+	import FlashCard from '#lib/components/practice/FlashCard.svelte';
+	import SessionBar from '#lib/components/practice/SessionBar.svelte';
+	import StarButton from '#lib/components/StarButton.svelte';
 	import { practiceSession, type WordResult, type PracticeWord } from '#lib/app.svelte.js';
 	import { renderMarkdown } from '#lib/markdown.js';
 	import { maskSentences } from '#lib/example-sentences.js';
@@ -33,15 +28,34 @@
 	};
 
 	// Transient loading/UI state that doesn't need to survive navigation
+	/** False on the server and until the session has taken over the data */
+	let ready = $state(false);
 	let loading = $state(false);
 	let submitting = $state(false);
-	let inputEl: HTMLInputElement | undefined = $state();
+	let inputEl: AnswerInput | undefined = $state();
+	let nextButton: HTMLButtonElement | undefined = $state();
 
 	// Read-only derived aliases so the template doesn't need to change much
 	const currentWord = $derived(practiceSession.word);
 	const remaining = $derived(practiceSession.remaining);
 	const total = $derived(practiceSession.total);
 	const explaining = $derived(practiceSession.explainRun !== null);
+
+	/** How the card was answered, null while it is still a question */
+	const outcome = $derived.by(() => {
+		if (practiceSession.phase === 'feedback' && practiceSession.result) {
+			if (!practiceSession.result.correct) return 'wrong';
+			return practiceSession.aiCorrected ? 'typo' : 'correct';
+		}
+		return practiceSession.showVocab ? 'shown' : null;
+	});
+	/** A repaired translation replaces the one of the card */
+	const english = $derived(
+		practiceSession.result?.word.english ?? practiceSession.shownEnglish ?? currentWord?.english
+	);
+	const exampleSentences = $derived(
+		practiceSession.result?.word.exampleSentences ?? currentWord?.exampleSentences
+	);
 
 	function parseExplanation(text: string, word: { pinyin: string; hanzi: string }) {
 		const pinyinPattern = word.pinyin
@@ -83,7 +97,8 @@
 
 		const needsInit =
 			untrack(() => practiceSession.wordId) === null ||
-			(serverHsk !== null && untrack(() => practiceSession.hsk) !== serverHsk);
+			(serverHsk !== null && untrack(() => practiceSession.hsk) !== serverHsk) ||
+			(data.allLevels && untrack(() => practiceSession.hsk) !== null);
 
 		if (needsInit) {
 			practiceSession.hsk = serverHsk;
@@ -108,12 +123,18 @@
 			practiceSession.seenIds = [];
 			practiceSession.sessionStartTotal = serverRemaining > 0 ? serverRemaining : 0;
 		}
+		ready = true;
 	});
 
 	$effect(() => {
 		if (practiceSession.phase === 'input' && inputEl) {
 			inputEl.focus();
 		}
+	});
+
+	// Enter goes on to the next word
+	$effect(() => {
+		if (outcome) nextButton?.focus({ preventScroll: true });
 	});
 
 	function toggleAiCheck() {
@@ -228,7 +249,9 @@
 	}
 
 	function handleKeydown(e: KeyboardEvent) {
-		if (e.key === 'Enter' && practiceSession.phase === 'feedback' && !loading) {
+		// A focused button or link handles the key itself
+		if ((e.target as HTMLElement).closest('a, button, input, summary')) return;
+		if (e.key === 'Enter' && !e.repeat && outcome && !loading) {
 			e.preventDefault();
 			next();
 		}
@@ -328,517 +351,271 @@
 		await loadSessionWord(currentId, newSeenIds);
 	}
 
-	const LEVEL_COLORS = [
-		'badge-primary',
-		'badge-secondary',
-		'badge-accent',
-		'badge-warning',
-		'badge-error',
-		'badge-neutral'
-	];
+	function restart() {
+		practiceSession.wordId = null;
+		const params = new SvelteURLSearchParams(new URL(page.url.href).searchParams);
+		params.delete('exclude');
+		params.delete('last');
+		goto(`${resolve('/practice')}${buildPracticeSearch(params)}`, {
+			replaceState: true,
+			refreshAll: true
+		});
+	}
+
+	const submitAnswer: SubmitFunction = () => {
+		submitting = true;
+		practiceSession.loadError = null;
+		return async ({ result: actionResult }) => {
+			submitting = false;
+			if (actionResult.type === 'success' && actionResult.data) {
+				const wordResult = actionResult.data as WordResult;
+
+				if (!wordResult.correct && practiceSession.aiCheck && wordResult.userAnswer.trim()) {
+					practiceSession.phase = 'checking';
+					try {
+						const res = await fetch('/api/check-answer', {
+							method: 'POST',
+							headers: { 'Content-Type': 'application/json' },
+							body: JSON.stringify({
+								wordId: wordResult.word.id,
+								hanzi: wordResult.word.hanzi,
+								pinyinPlain: wordResult.word.pinyinPlain,
+								english: wordResult.word.english,
+								userAnswer: wordResult.userAnswer
+							})
+						});
+						if (!res.ok) {
+							// AI unavailable: fall back to the plain string comparison result
+							await reportApiFailure('check-answer', res);
+							throw new Error(`check-answer HTTP ${res.status}`);
+						}
+						const { valid, reason } = await res.json();
+						if (valid === 0) {
+							practiceSession.result = { ...wordResult, correct: true };
+							practiceSession.aiCorrected = true;
+							practiceSession.aiReason = null;
+						} else {
+							practiceSession.result = wordResult;
+							practiceSession.aiCorrected = false;
+							practiceSession.aiReason = reason ?? null;
+						}
+					} catch (err) {
+						reportClientError('check-answer', err);
+						practiceSession.result = wordResult;
+						practiceSession.aiCorrected = false;
+					}
+				} else {
+					practiceSession.result = wordResult;
+				}
+
+				practiceSession.starred = practiceSession.result?.word.starred ?? practiceSession.starred;
+				practiceSession.phase = 'feedback';
+			} else {
+				practiceSession.loadError = 'Your answer could not be checked. Please try again.';
+			}
+		};
+	};
 </script>
 
 <svelte:window onkeydown={handleKeydown} />
 <svelte:head
-	><title>Practice{practiceSession.hsk ? ` - HSK ${practiceSession.hsk}` : ''} - HSK Trainer</title
+	><title>Practice{practiceSession.hsk ? ` HSK ${practiceSession.hsk}` : ''} - HSK Trainer</title
 	></svelte:head
 >
 
-{#snippet hint(sentences: string)}
-	<div class="border-t border-base-content/10 pt-4">
-		{#if practiceSession.showHint}
-			<div class="text-sm leading-relaxed whitespace-pre-line text-base-content/70">
-				{sentences}
-			</div>
-			<div class="mt-2 flex gap-1">
-				<button
-					class="btn text-base-content/40 btn-ghost btn-xs"
-					onclick={() => (practiceSession.showHint = false)}>Hide hint</button
-				>
-				<button
-					class="btn gap-1 text-base-content/40 btn-ghost btn-xs"
-					title="Replace these sentences with new ones"
-					onclick={fixHint}
-					disabled={fixingHint}
-				>
-					{#if fixingHint}
-						<Loader size={12} class="animate-spin" />
-						Fixing...
-					{:else}
-						<Wrench size={12} />
-						Fix hint
-					{/if}
-				</button>
-			</div>
-			{#if practiceSession.hintError}
-				<p class="mt-1 text-sm text-error">{practiceSession.hintError}</p>
+<div class="mx-auto max-w-2xl">
+	<h1 class="sr-only">Practice</h1>
+
+	<SessionBar
+		level={ready ? practiceSession.hsk : data.hsk}
+		onlevel={setFilter}
+		forgiveTypos={practiceSession.aiCheck}
+		onforgive={toggleAiCheck}
+		total={practiceSession.sessionStartTotal}
+		done={practiceSession.seenIds.length}
+	/>
+
+	{#if !ready}
+		<div class="sheet min-h-96" aria-busy="true"></div>
+	{:else if currentWord === null}
+		{@const finished = remaining === 0}
+		<div class="sheet flex flex-col items-center px-6 py-12 text-center">
+			<!-- "Excellent" and "done" -->
+			{#if finished}
+				<HanziWord hanzi="太棒了" pinyin="tài bàng le" size="5rem" animate />
+			{:else}
+				<HanziWord hanzi="完成" pinyin="wán chéng" size="5rem" animate />
 			{/if}
-		{:else}
-			<button
-				class="btn gap-1 text-base-content/50 btn-ghost btn-sm"
-				onclick={() => (practiceSession.showHint = true)}>Show hint</button
-			>
-		{/if}
-	</div>
-{/snippet}
-
-<!-- Top bar -->
-
-<div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center">
-	<a href={resolve('/')} class="btn gap-1 self-start btn-ghost btn-sm"
-		><ArrowLeft size={16} />Dashboard</a
-	>
-
-	<div class="flex flex-1 justify-start sm:justify-center">
-		<span class="text-sm font-semibold text-base-content/70"
-			>{practiceSession.hsk ? `HSK ${practiceSession.hsk}` : 'All levels'}</span
-		>
-	</div>
-
-	<div class="flex flex-col items-end gap-1 self-start sm:self-center">
-		<label
-			class="flex cursor-pointer items-center gap-1.5"
-			title="AI checks whether mistakes are really wrong"
-		>
-			<span class="text-xs text-base-content/40">AI Check</span>
-			<input
-				type="checkbox"
-				class="toggle toggle-primary toggle-xs"
-				checked={practiceSession.aiCheck}
-				onchange={toggleAiCheck}
-			/>
-		</label>
-	</div>
-</div>
-
-<!-- Progress bar -->
-{#if practiceSession.sessionStartTotal > 0}
-	<div class="mb-6">
-		<div class="mb-1 flex justify-between text-xs text-base-content/50">
-			<span>{practiceSession.seenIds.length} done this session</span>
-			<span>{practiceSession.sessionStartTotal - practiceSession.seenIds.length} remaining</span>
-		</div>
-		<progress
-			class="progress h-2 w-full progress-primary"
-			value={practiceSession.seenIds.length}
-			max={practiceSession.sessionStartTotal}
-		></progress>
-	</div>
-{/if}
-
-<!-- Main card -->
-{#if currentWord === null && remaining === 0}
-	<!-- All done! -->
-	<div class="hero min-h-[50vh]">
-		<div class="hero-content text-center">
-			<div class="max-w-sm">
-				<div class="mb-4 text-6xl">🎉</div>
-				<h2 class="mb-2 text-2xl font-bold">
-					{practiceSession.hsk ? `HSK ${practiceSession.hsk} complete!` : 'All words learned!'}
-				</h2>
-				<p class="mb-6 text-base-content/60">
-					You've learned all {total} words in this set.
-				</p>
-				<div class="flex flex-wrap justify-center gap-2">
-					<a href={resolve('/')} class="btn btn-primary">Back to Dashboard</a>
-					{#if practiceSession.hsk && practiceSession.hsk < 6}
-						<button class="btn btn-outline" onclick={() => setFilter(practiceSession.hsk! + 1)}>
-							Try HSK {practiceSession.hsk + 1}
-						</button>
-					{/if}
-				</div>
-			</div>
-		</div>
-	</div>
-{:else if currentWord === null}
-	<!-- Session complete -->
-	<div class="hero min-h-[50vh]">
-		<div class="hero-content text-center">
-			<div class="max-w-sm">
-				<div class="mb-4 text-5xl">✓</div>
-				<h2 class="mb-2 text-2xl font-bold">Session complete!</h2>
-				<p class="mb-6 text-base-content/60">
-					You went through all {practiceSession.seenIds.length} words. {remaining} still to learn - restart
-					to practice them again.
-				</p>
-				<div class="flex flex-wrap justify-center gap-2">
-					<button
-						class="btn btn-primary"
-						onclick={() => {
-							practiceSession.wordId = null;
-							const params = new SvelteURLSearchParams(new URL(page.url.href).searchParams);
-							params.delete('exclude');
-							params.delete('last');
-							goto(`${resolve('/practice')}${buildPracticeSearch(params)}`, {
-								replaceState: true,
-								refreshAll: true
-							});
-						}}
-					>
-						Restart session
-					</button>
-					<a href={resolve('/')} class="btn btn-outline">Dashboard</a>
-				</div>
-			</div>
-		</div>
-	</div>
-{:else if practiceSession.phase === 'input'}
-	<!-- Practice card -->
-	<div class="card relative mx-auto max-w-xl bg-base-100 shadow-lg">
-		<button
-			class="btn absolute top-3 right-3 btn-circle btn-ghost btn-sm"
-			title={practiceSession.starred ? 'Unstar' : 'Star this word'}
-			onclick={() => toggleStar(currentWord!.id)}
-		>
-			<Star
-				size={18}
-				class={practiceSession.starred ? 'fill-warning text-warning' : 'text-base-content/30'}
-			/>
-		</button>
-		<div class="card-body gap-6 px-8 py-10">
-			<!-- Word info badges -->
-			<div class="flex gap-2">
-				{#if currentWord.isNew}
-					<span class="badge badge-info badge-sm">New</span>
-				{:else if !practiceSession.hsk && currentWord.mistakeCount >= 3}
-					<span class="badge badge-error badge-sm">Hard</span>
+			<h2 class="page-title mt-6">
+				{#if !finished}
+					Session complete
+				{:else if practiceSession.hsk}
+					HSK {practiceSession.hsk} complete
 				{:else}
-					<span class="badge {LEVEL_COLORS[currentWord.hskLevel - 1]} badge-sm">
-						HSK {currentWord.hskLevel}
-					</span>
+					You know every word
 				{/if}
+			</h2>
+			<p class="mt-2 text-base-content/80">
+				{#if finished}
+					You learned all {total.toLocaleString('en')} words in this set.
+				{:else}
+					You went through {practiceSession.seenIds.length}
+					{practiceSession.seenIds.length === 1 ? 'word' : 'words'}, and {remaining} are still to learn.
+				{/if}
+			</p>
+			<div class="mt-6 flex flex-wrap justify-center gap-2">
+				{#if !finished}
+					<button type="button" class="btn btn-primary" onclick={restart}
+						>Practice them again</button
+					>
+				{:else if practiceSession.hsk && practiceSession.hsk < 6}
+					{@const nextLevel = practiceSession.hsk + 1}
+					<button type="button" class="btn btn-primary" onclick={() => setFilter(nextLevel)}>
+						Go on with HSK {nextLevel}
+					</button>
+				{/if}
+				<a href={resolve('/')} class="btn">Home</a>
 			</div>
+		</div>
+	{:else}
+		<FlashCard
+			word={currentWord}
+			english={english ?? currentWord.english}
+			note={currentWord.isNew
+				? 'new word'
+				: currentWord.mistakeCount >= 3
+					? `${currentWord.mistakeCount} mistakes so far`
+					: undefined}
+			{outcome}
+			typed={practiceSession.result?.userAnswer}
+			reason={practiceSession.aiReason}
+			promptId="prompt"
+		>
+			{#snippet corner()}
+				<StarButton starred={practiceSession.starred} onclick={() => toggleStar(currentWord.id)} />
+			{/snippet}
 
-			<!-- English prompt -->
-			<div class="text-center">
-				<p class="mb-2 text-xs tracking-widest text-base-content/40 uppercase">
-					Translate to pinyin
-				</p>
-				<p class="text-3xl leading-snug font-semibold">
-					{practiceSession.shownEnglish ?? currentWord.english}
-				</p>
-			</div>
+			{#snippet question()}
+				<form method="POST" action="?/answer" use:enhance={submitAnswer}>
+					<input type="hidden" name="wordId" value={currentWord.id} />
+					<AnswerInput
+						bind:this={inputEl}
+						bind:value={practiceSession.answer}
+						busy={submitting || practiceSession.phase === 'checking'}
+						promptId="prompt"
+					/>
+				</form>
 
-			<!-- Input form -->
-			<form
-				method="POST"
-				action="?/answer"
-				use:enhance={() => {
-					submitting = true;
-					return async ({ result: actionResult }) => {
-						submitting = false;
-						if (actionResult.type === 'success' && actionResult.data) {
-							const wordResult = actionResult.data as WordResult;
-
-							if (!wordResult.correct && practiceSession.aiCheck && wordResult.userAnswer.trim()) {
-								practiceSession.phase = 'checking';
-								try {
-									const res = await fetch('/api/check-answer', {
-										method: 'POST',
-										headers: { 'Content-Type': 'application/json' },
-										body: JSON.stringify({
-											wordId: wordResult.word.id,
-											hanzi: wordResult.word.hanzi,
-											pinyinPlain: wordResult.word.pinyinPlain,
-											english: wordResult.word.english,
-											userAnswer: wordResult.userAnswer
-										})
-									});
-									if (!res.ok) {
-										// AI unavailable: fall back to the plain string comparison result
-										await reportApiFailure('check-answer', res);
-										throw new Error(`check-answer HTTP ${res.status}`);
-									}
-									const { valid, reason } = await res.json();
-									if (valid === 0) {
-										practiceSession.result = { ...wordResult, correct: true };
-										practiceSession.aiCorrected = true;
-										practiceSession.aiReason = null;
-									} else {
-										practiceSession.result = wordResult;
-										practiceSession.aiCorrected = false;
-										practiceSession.aiReason = reason ?? null;
-									}
-								} catch (err) {
-									reportClientError('check-answer', err);
-									practiceSession.result = wordResult;
-									practiceSession.aiCorrected = false;
-								}
-							} else {
-								practiceSession.result = wordResult;
-							}
-
-							practiceSession.starred =
-								practiceSession.result?.word.starred ?? practiceSession.starred;
-							practiceSession.phase = 'feedback';
-						}
-					};
-				}}
-			>
-				<input type="hidden" name="wordId" value={currentWord.id} />
-
-				<div class="flex flex-col gap-3">
-					{#if !practiceSession.showVocab}
-						<input
-							bind:this={inputEl}
-							bind:value={practiceSession.answer}
-							name="answer"
-							type="text"
-							placeholder="Type pinyin without tones..."
-							class="input-bordered input input-lg w-full text-center text-xl tracking-wide"
-							autocomplete="off"
-							autocorrect="off"
-							autocapitalize="off"
-							spellcheck="false"
-							disabled={submitting}
-						/>
-					{/if}
-
-					{#if !practiceSession.showVocab}
-						<div class="flex gap-2">
+				<div class="mt-2 flex min-h-9 flex-wrap items-center gap-1">
+					{#if practiceSession.phase === 'checking'}
+						<p class="px-3 text-sm text-base-content/75" role="status">
+							Looking whether that is only a typo...
+						</p>
+					{:else}
+						<button
+							type="button"
+							class="btn btn-ghost btn-sm"
+							onclick={() => (practiceSession.showVocab = true)}>I don't know</button
+						>
+						{#if maskedExampleSentences}
 							<button
 								type="button"
-								class="btn flex-1 gap-1 btn-ghost bg-base-200"
-								onclick={() => (practiceSession.showVocab = true)}><Eye size={16} />Show</button
+								class="btn btn-ghost btn-sm"
+								aria-expanded={practiceSession.showHint}
+								onclick={() => (practiceSession.showHint = !practiceSession.showHint)}
 							>
-
-							<button
-								type="submit"
-								class="btn flex-1 gap-1 btn-primary"
-								disabled={!practiceSession.answer.trim() || submitting}
-							>
-								{#if submitting}
-									<Loader size={16} class="animate-spin" />
-								{:else}
-									Check
-									<ChevronRight size={16} />
-								{/if}
+								{practiceSession.showHint ? 'Hide the hint' : 'Give me a hint'}
 							</button>
-						</div>
-					{/if}
-					{#if practiceSession.loadError}
-						<p class="text-center text-sm text-error">{practiceSession.loadError}</p>
-					{/if}
-				</div>
-			</form>
-
-			{#if practiceSession.showVocab}
-				<div class="border-t border-base-200 pt-4">
-					<div class="py-2 text-center">
-						<div class="hanzi mb-3 text-6xl leading-none font-bold">{currentWord.hanzi}</div>
-						<div class="text-lg font-medium tracking-widest text-primary">{currentWord.pinyin}</div>
-						<div class="mt-1 text-sm text-base-content/60">
-							{practiceSession.shownEnglish ?? currentWord.english}
-						</div>
-					</div>
-
-					{#if practiceSession.explanation}
-						<div
-							class="explanation-md mt-3 rounded-xl bg-base-200 px-4 py-3 text-sm leading-relaxed text-base-content/80"
-						>
-							<!-- eslint-disable-next-line svelte/no-at-html-tags -->
-							{@html parseExplanation(practiceSession.explanation, currentWord)}
-						</div>
-					{/if}
-
-					<div class="mt-3 flex justify-center gap-2">
-						<button class="btn gap-2 btn-outline btn-sm" onclick={explain} disabled={explaining}>
-							{#if explaining}
-								<Loader size={14} class="animate-spin" />
-								Explaining...
-							{:else}
-								<Sparkles size={14} />
-								Explain
-							{/if}
-						</button>
-						<button
-							class="btn gap-2 btn-outline btn-sm {practiceSession.repaired ? 'btn-success' : ''}"
-							onclick={repair}
-							disabled={practiceSession.repairing}
-						>
-							{#if practiceSession.repairing}
-								<Loader size={14} class="animate-spin" />
-								Repairing...
-							{:else if practiceSession.repaired}
-								<Wrench size={14} />
-								Repaired!
-							{:else}
-								<Wrench size={14} />
-								Repair flashcard
-							{/if}
-						</button>
-					</div>
-					{#if practiceSession.repairError}
-						<p class="mt-2 text-center text-sm text-error">{practiceSession.repairError}</p>
-					{/if}
-
-					<button class="btn mt-3 w-full gap-2 btn-primary" onclick={next} disabled={loading}>
-						{#if loading}
-							<Loader size={16} class="animate-spin" />
-							Loading...
-						{:else}
-							Next word
-							<ChevronRight size={16} />
 						{/if}
-					</button>
-					{#if practiceSession.loadError}
-						<p class="mt-2 text-center text-sm text-error">{practiceSession.loadError}</p>
-					{/if}
-				</div>
-			{/if}
-
-			{#if maskedExampleSentences}
-				{@render hint(maskedExampleSentences)}
-			{/if}
-		</div>
-	</div>
-{:else if practiceSession.phase === 'checking'}
-	<!-- AI checking phase -->
-	<div class="card mx-auto max-w-xl bg-base-100 shadow-lg">
-		<div class="card-body items-center gap-3 py-16">
-			<Loader size={28} class="animate-spin text-primary" />
-			<p class="text-sm text-base-content/50">AI is checking your answer...</p>
-		</div>
-	</div>
-{:else if practiceSession.phase === 'feedback' && practiceSession.result}
-	<!-- Feedback card -->
-	<div
-		class="card relative mx-auto max-w-xl border-2 shadow-lg {practiceSession.result.correct
-			? 'border-success/30 bg-success/10'
-			: 'border-error/30 bg-error/10'}"
-	>
-		<button
-			class="btn absolute top-3 right-3 btn-circle btn-ghost btn-sm"
-			title={practiceSession.starred ? 'Unstar' : 'Star this word'}
-			onclick={() => toggleStar(practiceSession.result!.word.id)}
-		>
-			<Star
-				size={18}
-				class={practiceSession.starred ? 'fill-warning text-warning' : 'text-base-content/30'}
-			/>
-		</button>
-		<div class="card-body gap-5 px-8 py-10">
-			<!-- Result banner -->
-			<div
-				class="flex items-center gap-2 text-lg font-bold {practiceSession.result.correct
-					? 'text-success'
-					: 'text-error'}"
-			>
-				{#if practiceSession.result.correct}
-					<CheckCircle size={24} />
-					Correct!
-				{:else}
-					<XCircle size={24} />
-					Incorrect
-				{/if}
-			</div>
-
-			{#if practiceSession.result.correct && practiceSession.aiCorrected}
-				<div class="rounded-xl bg-base-100 px-4 py-3 text-center text-sm text-base-content/60">
-					You typed:
-					<span class="ml-1 font-mono text-base-content/80"
-						>{practiceSession.result.userAnswer}</span
-					>
-				</div>
-			{/if}
-
-			<!-- Hanzi (big reveal) -->
-			<div class="py-2 text-center">
-				<div class="hanzi mb-3 text-7xl leading-none font-bold">
-					{practiceSession.result.word.hanzi}
-				</div>
-				<div class="text-xl font-medium tracking-widest text-primary">
-					{practiceSession.result.word.pinyin}
-				</div>
-				<div class="mt-1 text-base-content/60">{practiceSession.result.word.english}</div>
-			</div>
-
-			<!-- If wrong: show what they typed + Explain button -->
-			{#if !practiceSession.result.correct}
-				<div class="rounded-xl bg-base-100 px-4 py-3 text-center text-sm">
-					<span class="text-base-content/50">You typed:</span>
-					<span class="ml-2 font-mono text-error"
-						>{practiceSession.result.userAnswer || '(empty)'}</span
-					>
-					<span class="mx-2 text-base-content/50">·</span>
-					<span class="text-base-content/50">Correct:</span>
-					<span class="ml-2 font-mono text-success">{practiceSession.result.word.pinyinPlain}</span>
-					{#if practiceSession.aiReason}
-						<div class="mt-2 text-base-content/50 italic">{practiceSession.aiReason}</div>
 					{/if}
 				</div>
 
-				{#if practiceSession.explanation}
-					<div
-						class="explanation-md rounded-xl bg-base-100 px-4 py-3 text-sm leading-relaxed text-base-content/80"
-					>
-						<!-- eslint-disable-next-line svelte/no-at-html-tags -->
-						{@html parseExplanation(practiceSession.explanation, practiceSession.result.word)}
-					</div>
+				{#if practiceSession.showHint && maskedExampleSentences}
+					{@render sentences(maskedExampleSentences)}
 				{/if}
+			{/snippet}
 
-				<div class="flex justify-center gap-2">
-					<button class="btn gap-2 btn-outline btn-sm" onclick={explain} disabled={explaining}>
-						{#if explaining}
-							<Loader size={14} class="animate-spin" />
-							Explaining...
-						{:else}
-							<Sparkles size={14} />
-							Explain
-						{/if}
-					</button>
+			{#if practiceSession.explanation}
+				<div class="explanation-md mt-4 border-l-4 border-base-300 pl-4">
+					<!-- eslint-disable-next-line svelte/no-at-html-tags -->
+					{@html parseExplanation(practiceSession.explanation, currentWord)}
+				</div>
+			{/if}
+
+			<div class="mt-5 flex flex-wrap items-center gap-2">
+				<button
+					type="button"
+					bind:this={nextButton}
+					class="btn min-w-36 btn-primary btn-lg"
+					onclick={next}
+					disabled={loading}
+				>
+					{loading ? 'Loading...' : 'Next word'}
+				</button>
+				{#if outcome === 'wrong' || outcome === 'shown'}
 					<button
-						class="btn gap-2 btn-outline btn-sm {practiceSession.repaired ? 'btn-success' : ''}"
+						type="button"
+						class="btn btn-ghost btn-lg"
+						onclick={explain}
+						disabled={explaining}
+					>
+						{#if explaining}
+							<LoaderCircle size={18} class="animate-spin" /> Explaining...
+						{:else}
+							<Sparkles size={18} />
+							{practiceSession.explanation ? 'Explain again' : 'Explain it'}
+						{/if}
+					</button>
+				{/if}
+				{#if data.isAdmin}
+					<button
+						type="button"
+						class="btn btn-ghost btn-sm"
 						onclick={repair}
 						disabled={practiceSession.repairing}
 					>
-						{#if practiceSession.repairing}
-							<Loader size={14} class="animate-spin" />
-							Repairing...
-						{:else if practiceSession.repaired}
-							<Wrench size={14} />
-							Repaired!
-						{:else}
-							<Wrench size={14} />
-							Repair flashcard
-						{/if}
+						<Wrench size={16} />
+						{practiceSession.repairing
+							? 'Repairing...'
+							: practiceSession.repaired
+								? 'Repaired'
+								: 'Repair translation'}
 					</button>
-				</div>
-				{#if practiceSession.repairError}
-					<p class="text-center text-sm text-error">{practiceSession.repairError}</p>
-				{/if}
-			{/if}
-
-			<!-- Badges -->
-			<div class="flex justify-center gap-2">
-				{#if practiceSession.result.word.isNew}
-					<span class="badge badge-info badge-sm">New</span>
-				{:else if !practiceSession.hsk && practiceSession.result.word.mistakeCount >= 3}
-					<span class="badge badge-error badge-sm">Hard</span>
-				{:else}
-					<span class="badge {LEVEL_COLORS[practiceSession.result.word.hskLevel - 1]} badge-sm">
-						HSK {practiceSession.result.word.hskLevel}
-					</span>
 				{/if}
 			</div>
+			{#if practiceSession.repairError}
+				<p class="mt-2 text-sm text-brand" role="alert">{practiceSession.repairError}</p>
+			{/if}
 
-			<button class="btn gap-2 btn-primary" onclick={next} disabled={loading}>
-				{#if loading}
-					<Loader size={16} class="animate-spin" />
-					Loading...
-				{:else}
-					Next word
-					<ChevronRight size={16} />
-				{/if}
+			<!-- The answer is known now, so nothing is hidden in them -->
+			{#if exampleSentences && (outcome === 'wrong' || outcome === 'shown')}
+				{@render sentences(exampleSentences)}
+			{/if}
+		</FlashCard>
+
+		{#if practiceSession.loadError}
+			<p class="mt-3 text-brand" role="alert">{practiceSession.loadError}</p>
+		{/if}
+	{/if}
+</div>
+
+{#snippet sentences(text: string)}
+	<div class="mt-5 border-t border-base-300 pt-4">
+		<p class="leading-relaxed whitespace-pre-line text-base-content/80">{text}</p>
+		{#if data.isAdmin}
+			<button
+				type="button"
+				class="btn mt-2 btn-ghost btn-sm"
+				title="Replace these sentences with new ones"
+				onclick={fixHint}
+				disabled={fixingHint}
+			>
+				<Wrench size={16} />
+				{fixingHint ? 'Writing new sentences...' : 'Replace sentences'}
 			</button>
-			{#if practiceSession.loadError}
-				<p class="text-center text-sm text-error">{practiceSession.loadError}</p>
+			{#if practiceSession.hintError}
+				<p class="mt-1 text-sm text-brand" role="alert">{practiceSession.hintError}</p>
 			{/if}
-
-			<!-- The answer is already revealed here, so the sentences are shown unmasked -->
-			{#if !practiceSession.result.correct && practiceSession.result.word.exampleSentences}
-				{@render hint(practiceSession.result.word.exampleSentences)}
-			{/if}
-		</div>
+		{/if}
 	</div>
-{/if}
+{/snippet}
