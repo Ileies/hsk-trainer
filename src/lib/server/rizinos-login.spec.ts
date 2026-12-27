@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { decideLogin, provenEmail, rizinosMessage, type LoginFacts } from './rizinos-login';
+import { decideLogin, normalizeEmail, rizinosMessage, type LoginFacts } from './rizinos-login';
 
 const facts = (change: Partial<LoginFacts> = {}): LoginFacts => ({
 	connectedUserId: null,
@@ -14,15 +14,14 @@ describe('decideLogin, signed out', () => {
 	it('signs in the connected user, whatever the address says', () => {
 		const expected = { action: 'sign-in', userId: 7 };
 		expect(decideLogin(facts({ connectedUserId: 7 }))).toEqual(expected);
-		expect(decideLogin(facts({ connectedUserId: 7, email: null }))).toEqual(expected);
 		expect(decideLogin(facts({ connectedUserId: 7, emailUserId: 8 }))).toEqual(expected);
 	});
 
-	it('creates a user for a new, proven address', () => {
+	it('creates a user for a new address', () => {
 		expect(decideLogin(facts())).toEqual({ action: 'create', email: 'ada@example.com' });
 	});
 
-	it('connects the existing user with the same, proven address', () => {
+	it('connects the existing user with the same address', () => {
 		expect(decideLogin(facts({ emailUserId: 8 }))).toEqual({ action: 'connect', userId: 8 });
 	});
 
@@ -32,20 +31,12 @@ describe('decideLogin, signed out', () => {
 			reason: 'occupied'
 		});
 	});
-
-	it('creates and connects nobody without a proven address', () => {
-		expect(decideLogin(facts({ email: null }))).toEqual({
-			action: 'refuse',
-			reason: 'unverified'
-		});
-	});
 });
 
 describe('decideLogin, started while signed in', () => {
-	it('connects the accounts, also without a proven address', () => {
+	it('connects the accounts, whatever the address says', () => {
 		const expected = { action: 'connect', userId: 3 };
 		expect(decideLogin(facts({ signedInUserId: 3 }))).toEqual(expected);
-		expect(decideLogin(facts({ signedInUserId: 3, email: null }))).toEqual(expected);
 		expect(decideLogin(facts({ signedInUserId: 3, emailUserId: 8 }))).toEqual(expected);
 	});
 
@@ -70,17 +61,9 @@ describe('decideLogin, started while signed in', () => {
 	});
 });
 
-describe('provenEmail', () => {
+describe('normalizeEmail', () => {
 	it('uses the spelling of the users table', () => {
-		expect(provenEmail({ email: ' Ada@Example.com ', email_verified: true })).toBe(
-			'ada@example.com'
-		);
-	});
-
-	it('ignores an address that is unproven or missing', () => {
-		expect(provenEmail({ email: 'ada@example.com', email_verified: false })).toBeNull();
-		expect(provenEmail({ email: 'ada@example.com' })).toBeNull();
-		expect(provenEmail({ email_verified: true })).toBeNull();
+		expect(normalizeEmail(' Ada@Example.com ')).toBe('ada@example.com');
 	});
 });
 

@@ -5,7 +5,7 @@ import { RIZINOS_CLIENT_ID, RIZINOS_CLIENT_SECRET } from '$app/env/private';
 import { db } from '#lib/server/db/index.js';
 import { userIdentities, users } from '#lib/server/db/schema.js';
 import { createLogger } from '#lib/server/logger.js';
-import { decideLogin, provenEmail, type LoginDecision } from '#lib/server/rizinos-login.js';
+import { decideLogin, normalizeEmail, type LoginDecision } from '#lib/server/rizinos-login.js';
 
 // "Login with RizinOS": RizinOS is an OpenID Connect provider, this app is one of its clients.
 // Guide for app developers: apps/backend/docs/oauth-provider.md in the RizinOS repository.
@@ -103,11 +103,12 @@ export function takeLogin(id: string | undefined): PendingLogin | null {
 	return login.expires > Date.now() ? login : null;
 }
 
-type Person = { iss: string; sub: string; email: string | null };
+type Person = { iss: string; sub: string; email: string };
 
 /**
  * Who has signed in. The library checks state and issuer of the answer, exchanges the code, and
- * checks the ID token: signature, issuer, audience, expiry and nonce.
+ * checks the ID token: signature, issuer, audience, expiry and nonce. RizinOS vouches for the
+ * address, so `email_verified` is not checked. An answer without an address is broken.
  */
 export async function readAnswer(login: PendingLogin, search: string): Promise<Person> {
 	const config = await provider();
@@ -119,7 +120,9 @@ export async function readAnswer(login: PendingLogin, search: string): Promise<P
 	});
 	const { iss, sub } = tokens.claims()!;
 	const profile = await oidc.fetchUserInfo(config, tokens.access_token, sub);
-	return { iss, sub, email: provenEmail(profile) };
+	const email = normalizeEmail(profile.email ?? '');
+	if (!email) throw new Error('UserInfo has no email');
+	return { iss, sub, email };
 }
 
 /** The user pressed "no" at RizinOS. */
@@ -140,9 +143,7 @@ export function applyLogin(
 			.from(userIdentities)
 			.where(and(eq(userIdentities.iss, iss), eq(userIdentities.sub, sub)))
 			.get();
-		const sameEmail = email
-			? tx.select({ id: users.id }).from(users).where(eq(users.email, email)).get()
-			: undefined;
+		const sameEmail = tx.select({ id: users.id }).from(users).where(eq(users.email, email)).get();
 		const emailUserId = sameEmail?.id ?? null;
 		const candidate = signedInUserId ?? emailUserId;
 		const own =

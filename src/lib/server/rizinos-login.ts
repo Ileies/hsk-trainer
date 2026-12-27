@@ -4,8 +4,8 @@ export type LoginFacts = {
 	connectedUserId: number | null;
 	/** Who was signed in when the login was started: they want to connect the accounts. */
 	signedInUserId: number | null;
-	/** The address RizinOS has proven, see `provenEmail`. */
-	email: string | null;
+	/** The address at RizinOS, see `normalizeEmail`. */
+	email: string;
 	/** The user with this address. */
 	emailUserId: number | null;
 	/** The signed-in user, or else the one with this address, has a different RizinOS account. */
@@ -21,8 +21,8 @@ export type LoginDecision =
 
 /**
  * An existing user with the same address is connected without asking. An account here belongs to
- * whoever reads the mailbox, and that is what RizinOS has proven. Do not copy this for a provider
- * that is not ours.
+ * whoever reads the mailbox, and RizinOS only signs in people whose address is confirmed, so it is
+ * not checked here. Do not copy this for a provider that is not ours.
  */
 export function decideLogin(facts: LoginFacts): LoginDecision {
 	const { connectedUserId, signedInUserId, email, emailUserId } = facts;
@@ -35,17 +35,14 @@ export function decideLogin(facts: LoginFacts): LoginDecision {
 	}
 
 	if (connectedUserId !== null) return { action: 'sign-in', userId: connectedUserId };
-	// Whoever reads the mailbox can sign in to the account by email, so the address must be theirs.
-	if (!email) return { action: 'refuse', reason: 'unverified' };
 	if (emailUserId === null) return { action: 'create', email };
 	if (facts.hasOtherAccount) return { action: 'refuse', reason: 'occupied' };
 	return { action: 'connect', userId: emailUserId };
 }
 
-/** The address in the spelling of `users.email`, or null if RizinOS does not vouch for it. */
-export function provenEmail(profile: { email?: string; email_verified?: boolean }): string | null {
-	if (profile.email_verified !== true) return null;
-	return profile.email?.trim().toLowerCase() || null;
+/** The address in the spelling of `users.email`. */
+export function normalizeEmail(email: string): string {
+	return email.trim().toLowerCase();
 }
 
 /** Shown on the login page or in the settings, which get the key as `?rizinos=`. */
@@ -55,8 +52,6 @@ export const RIZINOS_MESSAGES = {
 	expired: 'The login with RizinOS has expired. Please try again.',
 	failed: 'The login with RizinOS did not work. Please try again.',
 	unavailable: 'RizinOS cannot be reached at the moment. Please try again later.',
-	unverified:
-		'RizinOS has not confirmed your email address yet. Sign in with your email here, then connect RizinOS in the settings.',
 	occupied:
 		'The account with your email address is connected to a different RizinOS account. Sign in with your email, then disconnect it in the settings.',
 	taken: 'This RizinOS account is already connected to another HSK Trainer account.',
