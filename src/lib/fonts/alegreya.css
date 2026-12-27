@@ -1,0 +1,65 @@
+/* Alegreya Sans: one of the few text fonts that contain all pinyin vowels (ǎ ǐ ǒ ǔ ǚ). */
+@font-face {
+	font-family: 'Alegreya Sans';
+	font-weight: 400;
+	font-display: swap;
+	src: url('./alegreya-sans-latin-400-normal.woff2') format('woff2');
+	unicode-range:
+		U+0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+		U+2212, U+2215;
+}
+@font-face {
+	font-family: 'Alegreya Sans';
+	font-weight: 400;
+	font-display: swap;
+	src: url('./alegreya-sans-latin-ext-400-normal.woff2') format('woff2');
+	unicode-range: U+100-130, U+132-151, U+154-233, U+259, U+300-323, U+1E00-1EFF;
+}
+@font-face {
+	font-family: 'Alegreya Sans';
+	font-weight: 500;
+	font-display: swap;
+	src: url('./alegreya-sans-latin-500-normal.woff2') format('woff2');
+	unicode-range:
+		U+0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+		U+2212, U+2215;
+}
+@font-face {
+	font-family: 'Alegreya Sans';
+	font-weight: 500;
+	font-display: swap;
+	src: url('./alegreya-sans-latin-ext-500-normal.woff2') format('woff2');
+	unicode-range: U+100-130, U+132-151, U+154-233, U+259, U+300-323, U+1E00-1EFF;
+}
+@font-face {
+	font-family: 'Alegreya Sans';
+	font-weight: 700;
+	font-display: swap;
+	src: url('./alegreya-sans-latin-700-normal.woff2') format('woff2');
+	unicode-range:
+		U+0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+		U+2212, U+2215;
+}
+@font-face {
+	font-family: 'Alegreya Sans';
+	font-weight: 700;
+	font-display: swap;
+	src: url('./alegreya-sans-latin-ext-700-normal.woff2') format('woff2');
+	unicode-range: U+100-130, U+132-151, U+154-233, U+259, U+300-323, U+1E00-1EFF;
+}
+@font-face {
+	font-family: 'Alegreya Sans';
+	font-weight: 800;
+	font-display: swap;
+	src: url('./alegreya-sans-latin-800-normal.woff2') format('woff2');
+	unicode-range:
+		U+0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+		U+2212, U+2215;
+}
+@font-face {
+	font-family: 'Alegreya Sans';
+	font-weight: 800;
+	font-display: swap;
+	src: url('./alegreya-sans-latin-ext-800-normal.woff2') format('woff2');
+	unicode-range: U+100-130, U+132-151, U+154-233, U+259, U+300-323, U+1E00-1EFF;
+}
