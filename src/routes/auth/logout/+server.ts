@@ -15,5 +15,5 @@ export const POST: RequestHandler = async ({ cookies }) => {
 		cookies.delete(SESSION_COOKIE, { path: '/' });
 		log.info('logout');
 	}
-	redirect(303, '/login');
+	redirect(303, '/');
 };

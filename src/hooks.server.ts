@@ -17,6 +17,7 @@ import {
 
 const log = createLogger('app');
 
+/** The start page is public too, but only the page itself: every path starts with it. */
 const PUBLIC_PATHS = ['/login', '/auth/'];
 
 // The Content-Security-Policy is configured in vite.config.ts, because it needs a nonce per page.
@@ -100,7 +101,8 @@ export const handle: Handle = async ({ event, resolve }) => {
 			}
 			ctx.userId = event.locals.user?.id;
 
-			const isPublic = PUBLIC_PATHS.some((p) => event.url.pathname.startsWith(p));
+			const { pathname } = event.url;
+			const isPublic = pathname === '/' || PUBLIC_PATHS.some((p) => pathname.startsWith(p));
 			if (!event.locals.user && !isPublic) {
 				// Crawlers probe paths like /.well-known/*: a redirect would answer them with the login page.
 				if (event.route.id === null) {

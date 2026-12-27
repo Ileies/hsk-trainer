@@ -1,7 +1,12 @@
 <script lang="ts">
 	import Dashboard from './Dashboard.svelte';
+	import Landing from './Landing.svelte';
 
 	let { data } = $props();
 </script>
 
-<Dashboard data={data.dashboard} />
+{#if data.dashboard}
+	<Dashboard data={data.dashboard} />
+{:else if data.landing}
+	<Landing data={data.landing} />
+{/if}
