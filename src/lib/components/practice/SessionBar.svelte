@@ -3,7 +3,8 @@
 
 	interface Props {
 		level: number | null;
-		onlevel: (level: number | null) => void;
+		/** Without it the level is fixed and only shown */
+		onlevel?: (level: number | null) => void;
 		forgiveTypos: boolean;
 		onforgive: () => void;
 		/** Words of this session, 0 hides the progress */
@@ -15,7 +16,14 @@
 </script>
 
 <div class="mb-5 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-	<LevelPicker value={level} onselect={onlevel} />
+	{#if onlevel}
+		<LevelPicker value={level} onselect={onlevel} />
+	{:else}
+		<!-- As high as the picker, so the card below stays where it is -->
+		<p class="flex min-h-10.5 items-center font-bold">
+			{level === null ? 'All levels mixed' : `HSK ${level}`}
+		</p>
+	{/if}
 	<label
 		class="flex cursor-pointer items-center gap-2 text-sm"
 		title="AI decides whether a wrong answer is only a typo"

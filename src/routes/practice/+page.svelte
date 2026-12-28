@@ -49,6 +49,14 @@
 		}
 		return practiceSession.showVocab ? 'shown' : null;
 	});
+	/** From the first answer to the last word. The level cannot be changed in between. */
+	const running = $derived(
+		currentWord !== null &&
+			(practiceSession.seenIds.length > 0 ||
+				submitting ||
+				practiceSession.phase === 'checking' ||
+				outcome !== null)
+	);
 	/** A repaired translation replaces the one of the card */
 	const english = $derived(
 		practiceSession.result?.word.english ?? practiceSession.shownEnglish ?? currentWord?.english
@@ -428,7 +436,7 @@
 
 	<SessionBar
 		level={ready ? practiceSession.hsk : data.hsk}
-		onlevel={setFilter}
+		onlevel={running ? undefined : setFilter}
 		forgiveTypos={practiceSession.aiCheck}
 		onforgive={toggleAiCheck}
 		total={practiceSession.sessionStartTotal}
