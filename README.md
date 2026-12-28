@@ -1,6 +1,6 @@
 # HSK Trainer
 
-A self-hosted flashcard web app for learning Chinese vocabulary from the official HSK (Hanyu Shuiping Kaoshi) word lists. Covers all six HSK levels (~5,000 words) with AI-assisted grading, interactive word maps, and per-level progress tracking.
+A self-hosted flashcard web app for learning Chinese vocabulary from the official HSK (Hanyu Shuiping Kaoshi) word lists. Covers all six HSK levels (5,000 words) with AI-assisted grading, interactive word maps, and per-level progress tracking.
 
 ## Features
 
@@ -8,7 +8,7 @@ A self-hosted flashcard web app for learning Chinese vocabulary from the officia
 
 - Passwordless login via email magic link or 6-digit PIN
 - Each user has their own progress, starred words, and explanations
-- Sessions last 30 days; everything except the start page and the login needs an account
+- Sessions last 30 days; everything except the start page, the privacy page and the login needs an account
 - The start page shows visitors how the app works, with a flashcard and a story to try
 
 **Practice**
@@ -132,7 +132,7 @@ For production, use `./data` (preserved by deployment) or an absolute path outsi
 
 ```
 src/
-  hooks.server.ts           # Session validation; redirects unauthenticated requests to /login, except for /
+  hooks.server.ts           # Session validation; redirects unauthenticated requests to /login, except for / and /privacy
   lib/
     MapCanvas.svelte        # Canvas-based force-directed word graph
     mapGraph.ts             # Graph construction and BFS for the word map
@@ -162,6 +162,7 @@ src/
     map/                    # Interactive word map
     explains/               # Saved AI explanations
     stories/                # Story list and reader
+    privacy/                # Privacy policy
     settings/               # Connected RizinOS account, progress reset
     api/
       check-answer/         # AI typo vs. genuine mistake grading

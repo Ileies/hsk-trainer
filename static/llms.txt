@@ -1,6 +1,6 @@
 # HSK Trainer
 
-> A self-hosted flashcard web app for learning Chinese vocabulary from the official HSK word lists, levels 1 to 6 (about 5,000 words).
+> A self-hosted flashcard web app for learning Chinese vocabulary from the official HSK word lists, levels 1 to 6 (5,000 words).
 
 You see an English meaning and type the pinyin without tone marks. The app also has graded stories, a map of words that share characters, full-text search and AI explanations for wrong answers.
 
@@ -10,4 +10,5 @@ The start page explains the app and has a flashcard and a story to try without a
 
 - [Start page](https://hsk-trainer.ileies.de/): what the app does, with examples
 - [Sign in](https://hsk-trainer.ileies.de/login): also creates an account
+- [Privacy](https://hsk-trainer.ileies.de/privacy): what is stored and who else gets it
 - [Source code and documentation](https://github.com/Ileies/hsk-trainer): features, setup and self-hosting

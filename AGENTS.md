@@ -107,7 +107,7 @@ All tables are defined in `src/lib/server/db/schema.ts`.
 
 ## Authentication
 
-`src/hooks.server.ts` checks the `session` cookie on every request and redirects to `/login` if the session is missing or expired. Only `/` (exactly this path) and the login routes are public. `/` shows the start page to visitors and the dashboard to users, so an action on `/` would be reachable without a login: do not add one there.
+`src/hooks.server.ts` checks the `session` cookie on every request and redirects to `/login` if the session is missing or expired. Only `/` and `/privacy` (exactly these paths) and the login routes are public. `/` shows the start page to visitors and the dashboard to users, so an action on `/` would be reachable without a login: do not add one there.
 
 **Login flow:**
 
@@ -130,6 +130,7 @@ New users are automatically created on first login - there is no separate regist
 | `/auth/verify`           | Magic link callback - validates token, creates session; a bad link leads to `/login?link=invalid` |
 | `/auth/logout`           | Destroys session cookie and redirects to `/`                                                      |
 | `/`                      | Start page for visitors (`Landing.svelte`), dashboard for users (`Dashboard.svelte`)              |
+| `/privacy`               | Privacy policy, public. Update it with every change to what is stored, sent or logged             |
 | `/practice`              | Flashcard loop (main feature - see below)                                                         |
 | `/finished`              | Learned words, or with `?all=1` every word of a level; allows un-learning                         |
 | `/search`                | Full-text search (hanzi / pinyin / english); word detail view                                     |
@@ -195,7 +196,7 @@ An exercise book: red cover, white paper, ink. The theme `exercise-book` and all
 - **Shared components** are in `src/lib/components`: `practice/` (`FlashCard`, `AnswerInput`, `SessionBar`, used by the practice page and the start page), `StoryProgress`, `WordRow` (word lists), `WordSearch` (typeahead), `LevelPicker`, `StarButton`, `ListenButton`, `EmptyState`. Use them instead of new variants.
 - **Fonts** are self-hosted (the CSP allows no other source). Alegreya Sans has all pinyin letters, most fonts lack ǎ or ǚ. LXGW WenKai is cut into slices by `scripts/build-fonts.py`: run it again when words, stories or the start page bring in new characters, or they appear in a fallback font. The characters of the start page have their own slice.
 
-**Start page:** `src/routes/Landing.svelte` with the demos in `src/lib/components/landing`. The previews are the real components of the app inside of `AppWindow`, never imitations: `FlashCard`, `MixedSentence`, `StoryProgress`, and `MapCanvas` with its `preview` prop. The words and the story come from the database through `src/lib/server/landing.ts`, computed once per server start. Two things must be clear at once: the app is free, and an email address is enough to start. So the email field is at the top (`SignupForm`), and no button only scrolls to another one. It states what is stored and what is sent to OpenAI: keep that true when you change either.
+**Start page:** `src/routes/Landing.svelte` with the demos in `src/lib/components/landing`. The previews are the real components of the app inside of `AppWindow`, never imitations: `FlashCard`, `MixedSentence`, `StoryProgress`, and `MapCanvas` with its `preview` prop. The words and the story come from the database through `src/lib/server/landing.ts`, computed once per server start. Word counts for visitors are the official ones of each level. The database has 3 words less, because they were duplicates, and progress inside the app counts those. Do not advertise the total of 5,000: it scares beginners away, the 150 words of HSK 1 do not. HSK is several exams, not one. The words here are those of HSK 2.0. Since December 13, 2026 the exams follow HSK 3.0, which needs 300 words for HSK 1, so say what a level of the app has, not what an exam needs. The month for level 1 is an estimate: about 5 new words with repetition in 10 minutes a day. Two things must be clear at once: the app is free, and an email address is enough to start. So the email field is at the top (`SignupForm`), and no button only scrolls to another one. Texts are one or two short, plain sentences and say nothing that the demo below them already shows. No slogans, no repetition. It states what is stored and what is sent to OpenAI: keep that true when you change either.
 
 ## Word map
 
