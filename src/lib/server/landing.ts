@@ -1,8 +1,11 @@
 /** What the public start page shows about the app: real words and a real story from this database. */
-import { inArray, like, lte, or, sql } from 'drizzle-orm';
+import { inArray, like, lte, or } from 'drizzle-orm';
 import { db } from '#lib/server/db/index.js';
 import { vocabulary } from '#lib/server/db/schema.js';
-import { getStory, listStories } from '#lib/server/stories/index.js';
+import { getStory } from '#lib/server/stories/index.js';
+
+/** Words per level in the lists of HSK 2.0, 5,000 in total. The database has 3 less: they were duplicates. */
+const OFFICIAL_COUNTS = [150, 150, 300, 600, 1300, 2500];
 
 /** The cards a visitor can try, by level. The first three also stand next to their level. */
 const SAMPLES = [
@@ -24,12 +27,7 @@ const STORY_ID = 'where-is-rice';
 const STORY_SENTENCES = 9;
 
 async function load() {
-	const [totals, rows, mapWords, story, stories] = await Promise.all([
-		db
-			.select({ level: vocabulary.hskLevel, total: sql<number>`count(*)` })
-			.from(vocabulary)
-			.groupBy(vocabulary.hskLevel)
-			.orderBy(vocabulary.hskLevel),
+	const [rows, mapWords, story] = await Promise.all([
 		db
 			.select({
 				hanzi: vocabulary.hanzi,
@@ -56,26 +54,23 @@ async function load() {
 					...[...MAP_CHARACTERS].map((c) => like(vocabulary.hanzi, `%${c}%`))
 				)
 			),
-		getStory(STORY_ID),
-		listStories()
+		getStory(STORY_ID)
 	]);
 
 	const words = new Map(rows.map((row) => [row.hanzi, row]));
 
 	return {
-		totalWords: totals.reduce((sum, { total }) => sum + total, 0),
-		levels: totals.map(({ level, total }) => ({
-			level,
+		levels: OFFICIAL_COUNTS.map((total, i) => ({
+			level: i + 1,
 			total,
-			samples: (SAMPLES[level - 1] ?? []).flatMap((hanzi) => words.get(hanzi) ?? [])
+			samples: SAMPLES[i].flatMap((hanzi) => words.get(hanzi) ?? [])
 		})),
 		mapWords,
 		story: story && {
 			title: story.title,
 			hskLevel: story.hskLevel,
 			sentences: story.chapters[0].paragraphs.flat().slice(0, STORY_SENTENCES)
-		},
-		storyCount: stories.length
+		}
 	};
 }
 

@@ -131,14 +131,11 @@
 			{/key}
 		{:else}
 			<div class="sheet px-6 py-10 text-center">
-				<p class="page-title">That is how it works</p>
-				<p class="mt-2 text-base-content/80">
-					{(total - words.length).toLocaleString('en')} more words are waiting. With an account, the app
-					remembers which ones you know.
-				</p>
+				<p class="page-title">Keep going</p>
+				<p class="mt-2 text-base-content/80">An account saves your progress.</p>
 				<div class="mt-6 flex flex-wrap justify-center gap-2">
 					<a href={resolve('/login')} class="btn btn-primary">Start for free</a>
-					<button type="button" class="btn" onclick={() => show(0)}>Practice them again</button>
+					<button type="button" class="btn" onclick={() => show(0)}>Again</button>
 				</div>
 			</div>
 		{/if}

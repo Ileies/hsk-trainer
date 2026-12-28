@@ -97,11 +97,11 @@
 				<span class="w-20 underline decoration-base-content/50 decoration-dotted underline-offset-4"
 					>cat</span
 				>
-				<span class="text-sm text-base-content/80">a word you still have to learn</span>
+				<span class="text-sm text-base-content/80">new</span>
 			</li>
 			<li class="flex items-baseline gap-3">
 				<span class="w-20 font-medium {MASTERY_STYLE.pinyin.text}">māo</span>
-				<span class="text-sm text-base-content/80">you know how it sounds</span>
+				<span class="text-sm text-base-content/80">you know the sound</span>
 			</li>
 			<li class="flex items-baseline gap-3">
 				<span lang="zh-CN" class="hanzi w-20 text-2xl leading-none {MASTERY_STYLE.hanzi.text}"

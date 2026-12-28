@@ -17,7 +17,7 @@
 	class="max-w-xl"
 	onsubmit={() => (sending = true)}
 >
-	<label for={id} class="mb-2 block text-lg font-bold">Your email is all it takes</label>
+	<label for={id} class="mb-2 block text-lg font-bold">Email</label>
 	<div class="flex flex-wrap gap-2">
 		<input
 			{id}
@@ -32,7 +32,6 @@
 			{sending ? 'Sending...' : 'Start for free'}
 		</button>
 	</div>
-	<p class="mt-3">You get a link, you click it, you are in. No password, nothing to fill in.</p>
 </form>
 {#if rizinos}
 	<p class="mt-5 flex flex-wrap items-center gap-3">

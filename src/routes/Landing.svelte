@@ -13,18 +13,15 @@
 
 	const REPOSITORY = 'https://github.com/Ileies/hsk-trainer';
 
-	let total = $derived(data.totalWords.toLocaleString('en'));
-	let largest = $derived(Math.max(...data.levels.map((level) => level.total)));
-	let description = $derived(
-		`Learn the ${total} words of the HSK exam for free: see a word in English and type how it sounds in Chinese. With stories that turn from English into Chinese. Try it without an account.`
-	);
+	const DESCRIPTION =
+		'Learn Chinese words by typing them. You see the English, you type the pinyin. Level 1 has only 150 words. Free.';
 </script>
 
 <svelte:head>
-	<title>HSK Trainer: learn Chinese by typing it, for free</title>
-	<meta name="description" content={description} />
+	<title>HSK Trainer: learn Chinese by typing it</title>
+	<meta name="description" content={DESCRIPTION} />
 	<meta property="og:title" content="HSK Trainer" />
-	<meta property="og:description" content={description} />
+	<meta property="og:description" content={DESCRIPTION} />
 	<meta property="og:type" content="website" />
 	<meta property="og:url" content="https://hsk-trainer.ileies.de/" />
 	<meta property="og:image" content="https://hsk-trainer.ileies.de/logo.png" />
@@ -57,8 +54,8 @@
 				Learn Chinese by typing it
 			</h1>
 			<p class="mt-6 mb-8 max-w-lg text-xl leading-relaxed">
-				You see <em>tea</em>, you type <em>cha</em>. That is how HSK Trainer takes you through the {total}
-				words of the HSK, the Chinese proficiency exam. It is free, and there are no ads.
+				You see <em>tea</em>, you type <em>cha</em>. Level 1 has only 150 words. That takes about a
+				month at 10 minutes a day.
 			</p>
 			<SignupForm rizinos={data.rizinos} />
 		</div>
@@ -70,16 +67,8 @@
 	{#if data.story}
 		<section id="stories" class="bg-base-200 py-16 md:py-24">
 			<div class="mx-auto max-w-6xl px-4 md:px-6">
-				<h2 class="section-title">Stories start in English and end in Chinese</h2>
-				<p class="section-text">
-					Every word you know replaces its English counterpart: first by its sound, later by its
-					characters. So you always understand the story. Move the slider, or tap a word.
-				</p>
+				<h2 class="section-title mb-10">Stories start in English and end in Chinese</h2>
 				<StoryDemo {...data.story} />
-				<p class="mt-8 max-w-2xl text-base-content/80">
-					There are {data.storyCount} stories, from three-minute jokes for beginners to a mystery in six
-					chapters. Each one ends with questions about the plot and a review of its words.
-				</p>
 			</div>
 		</section>
 	{/if}
@@ -87,24 +76,17 @@
 	<section id="map" class="bg-base-100 py-16 md:py-24">
 		<div class="mx-auto max-w-6xl px-4 md:px-6">
 			<h2 class="section-title">A computer is an electric brain</h2>
-			<p class="section-text">
-				And a movie is electric shadows. Chinese builds its words from parts that come back, here
-				<span lang="zh-CN" class="hanzi">电</span>, electricity. The word map shows which words
-				share a part, so a new one often looks familiar. Click a word to follow the lines.
-			</p>
+			<p class="section-text">The word map connects words that share a character.</p>
 			<AppWindow page="/map" class="h-[36rem]">
-				<MapCanvas words={data.mapWords} preview={{ totalWords: data.totalWords, focus: '电脑' }} />
+				<MapCanvas words={data.mapWords} preview={{ focus: '电脑' }} />
 			</AppWindow>
 		</div>
 	</section>
 
 	<section class="bg-base-200 py-16 md:py-24">
 		<div class="mx-auto max-w-6xl px-4 md:px-6">
-			<h2 class="section-title">Typos are forgiven, mistakes explained</h2>
-			<p class="section-text">
-				A slip of the finger still counts as correct. When you really did not know a word, ask for
-				an explanation: an AI writes it for exactly what you typed.
-			</p>
+			<h2 class="section-title">Typos count as correct</h2>
+			<p class="section-text">If the word is wrong, an AI can explain why.</p>
 			<div class="grid items-start gap-4 lg:grid-cols-2">
 				<FlashCard
 					word={{ hanzi: '朋友', pinyin: 'péng you', hskLevel: 1 }}
@@ -120,9 +102,8 @@
 				>
 					<div class="explanation-md mt-4 border-l-4 border-base-300 pl-4">
 						<p>
-							<strong>Jī</strong> on its own means machine, so you had the second half. An airplane
-							is a flying machine: <strong>fēi</strong> (to fly) + <strong>jī</strong> (machine). The
-							same jī is in shǒu jī, the hand machine: a mobile phone.
+							<strong>Jī</strong> only means machine. An airplane is a flying machine:
+							<strong>fēi</strong> (to fly) + <strong>jī</strong>.
 						</p>
 					</div>
 				</FlashCard>
@@ -132,29 +113,21 @@
 
 	<section id="levels" class="bg-base-100 py-16 md:py-24">
 		<div class="mx-auto max-w-6xl px-4 md:px-6">
-			<h2 class="section-title">Six levels, {total} words</h2>
-			<p class="section-text">
-				Each level has about as many words as all the levels before it together. Start with the one
-				that fits you and change it whenever you like.
-			</p>
-			<ol class="space-y-5">
-				{#each data.levels as { level, total: words, samples } (level)}
+			<h2 class="section-title mb-10">Six levels</h2>
+			<ol class="divide-y divide-base-300 border-y border-base-300">
+				{#each data.levels as { level, total, samples } (level)}
 					<li
-						class="grid grid-cols-[4rem_1fr] items-center gap-x-4 gap-y-1 lg:grid-cols-[4rem_1fr_22rem]"
+						class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-4 md:flex-nowrap"
 					>
-						<span class="text-xl font-bold">HSK {level}</span>
-						<span class="flex items-center gap-3">
-							<span
-								class="h-5 min-w-1 rounded-r bg-brand"
-								style:width="calc((100% - 4rem) * {words / largest})"
-							></span>
-							<span>{words.toLocaleString('en')}</span>
+						<span class="w-20 shrink-0 text-xl font-bold">HSK {level}</span>
+						<span class="text-sm text-base-content/75 md:order-last">
+							{total.toLocaleString('en')} new words
 						</span>
-						<span class="col-start-2 flex flex-wrap gap-x-5 lg:col-start-3">
+						<span class="flex w-full flex-wrap gap-x-6 gap-y-1 md:w-auto md:flex-1">
 							{#each samples.slice(0, 3) as { hanzi, english } (hanzi)}
-								<span class="whitespace-nowrap">
-									<span lang="zh-CN" class="hanzi text-xl">{hanzi}</span>
-									<span class="text-sm text-base-content/80">{english.split(', ')[0]}</span>
+								<span class="whitespace-nowrap md:w-44">
+									<span lang="zh-CN" class="hanzi text-2xl">{hanzi}</span>
+									{english.split(', ')[0]}
 								</span>
 							{/each}
 						</span>
@@ -167,43 +140,28 @@
 	<section id="questions" class="bg-base-200 py-16 md:py-24">
 		<div class="mx-auto max-w-6xl gap-14 px-4 md:px-6 lg:grid lg:grid-cols-[20rem_1fr]">
 			<h2 class="section-title mb-6!">Questions</h2>
-			<div class="sheet divide-y divide-base-300">
+			<dl class="sheet divide-y divide-base-300">
 				{@render question(
-					'What does it cost?',
-					'Nothing. There is no paid version, no trial that runs out and no ads. HSK Trainer is a private project, and its source code is on GitHub.'
+					'What is pinyin?',
+					'Chinese in Latin letters. You type it without tone marks.'
+				)}
+				{@render question('Do I learn handwriting or grammar?', 'No, only words.')}
+				{@render question(
+					'What is the HSK?',
+					'The official Chinese exams for foreigners. The words here are from HSK 2.0, which has six levels.'
 				)}
 				{@render question(
-					'What do I learn, and what not?',
-					'Words: what they mean, how they sound, and in the stories also how to recognize their characters. You type everything on your normal keyboard. The app does not teach you to write characters by hand, and it has no grammar lessons.'
+					'What happens to my data?',
+					'We store your email address, your progress and your AI explanations. Text for the AI goes to OpenAI, without your address.'
 				)}
-				{@render question(
-					'Do I need to know any Chinese?',
-					'No. HSK 1 starts with everyday words like tea and cat. Pinyin is Chinese spelled with Latin letters, and you type it without the tone marks.'
-				)}
-				{@render question(
-					'How do I sign up?',
-					`Type your email address and click the link we send you. That is all: no password and no profile.${data.rizinos ? ' If you have a RizinOS account, you can use that instead.' : ''}`
-				)}
-				{@render question(
-					'Which HSK lists are these?',
-					'The ones with six levels, also known as HSK 2.0. The newer lists with nine levels are organized differently.'
-				)}
-				{@render question(
-					'What is stored about me?',
-					'Your email address, your progress and the explanations you asked for. When the AI checks or explains an answer, the word and what you typed are sent to OpenAI, but not your email address.'
-				)}
-				{@render question(
-					'Does it work on a phone?',
-					'Yes, in the browser. There is nothing to install, and your progress is the same on every device.'
-				)}
-			</div>
+			</dl>
 		</div>
 	</section>
 </main>
 
 <section id="start" class="cover py-16 text-white md:py-24">
 	<div class="mx-auto max-w-6xl px-4 md:px-6">
-		<h2 class="section-title mb-8">Start now, it is free</h2>
+		<h2 class="section-title mb-8">Start learning</h2>
 		<SignupForm rizinos={data.rizinos} />
 	</div>
 </section>
@@ -213,31 +171,32 @@
 		class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-8 md:px-6"
 	>
 		<Logo />
-		<nav class="flex gap-6 text-sm" aria-label="Footer">
-			<a href={resolve('/login')} class="underline-offset-4 hover:underline">Sign in</a>
+		<nav class="flex items-center gap-3" aria-label="Footer">
+			<a href={resolve('/privacy')} class="p-2 underline-offset-4 hover:underline">Privacy</a>
 			<a
 				href={REPOSITORY}
 				target="_blank"
 				rel="noopener noreferrer"
-				class="underline-offset-4 hover:underline">Source code on GitHub</a
+				class="btn btn-circle btn-ghost"
+				aria-label="Source code on GitHub"
+				title="Source code on GitHub"
 			>
+				<!-- Lucide has no logos -->
+				<svg viewBox="0 0 16 16" class="size-6" fill="currentColor" aria-hidden="true">
+					<path
+						d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"
+					/>
+				</svg>
+			</a>
 		</nav>
 	</div>
 </footer>
 
 {#snippet question(title: string, answer: string)}
-	<details class="group px-5 sm:px-8">
-		<summary
-			class="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-xl font-bold"
-		>
-			{title}
-			<span
-				class="text-2xl leading-none font-normal text-brand transition-transform group-open:rotate-45 motion-reduce:transition-none"
-				aria-hidden="true">+</span
-			>
-		</summary>
-		<p class="max-w-2xl pb-5">{answer}</p>
-	</details>
+	<div class="px-5 py-4 sm:px-8">
+		<dt class="text-xl font-bold">{title}</dt>
+		<dd class="mt-1 max-w-2xl">{answer}</dd>
+	</div>
 {/snippet}
 
 <style>

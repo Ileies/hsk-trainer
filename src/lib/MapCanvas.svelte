@@ -16,7 +16,7 @@
 		 * For the start page: a few words only, without the parts that need an account. The page keeps
 		 * scrolling over it, and the saved layout of the real map stays as it is.
 		 */
-		preview?: { totalWords: number; focus: string };
+		preview?: { focus: string };
 	}
 
 	let { words, preview }: Props = $props();
@@ -26,7 +26,6 @@
 
 	// HSK filter - all on by default (only controls visibility, not simulation)
 	const activeHsk = new SvelteSet([1, 2, 3, 4, 5, 6]);
-	let visibleCount = $derived(words.filter((w) => activeHsk.has(w.hskLevel)).length);
 
 	// Canvas element
 	let canvas = $state<HTMLCanvasElement | undefined>(undefined);
@@ -829,12 +828,6 @@
 				>
 			{/each}
 		</div>
-
-		<p class="ml-auto hidden text-sm text-base-content/75 sm:block">
-			{visibleCount.toLocaleString('en')}
-			{preview ? `of ${preview.totalWords.toLocaleString('en')} words` : 'words'}, connected by
-			shared characters
-		</p>
 	</div>
 
 	<div class="relative flex-1 overflow-hidden">
