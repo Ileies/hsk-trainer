@@ -104,12 +104,13 @@ export const handle: Handle = async ({ event, resolve }) => {
 			const { pathname } = event.url;
 			const isPublic = pathname === '/' || PUBLIC_PATHS.some((p) => pathname.startsWith(p));
 			if (!event.locals.user && !isPublic) {
-				// Crawlers probe paths like /.well-known/*: a redirect would answer them with the login page.
-				if (event.route.id === null) {
+				if (event.route.id !== null) redirect(303, '/login');
+				// No page has this path. Browsers get the error page, crawlers that probe for files like
+				// /.well-known/* a plain answer.
+				if (!event.request.headers.get('accept')?.includes('text/html')) {
 					logAccess(404);
 					return new Response('Not found', { status: 404, headers: SECURITY_HEADERS });
 				}
-				redirect(303, '/login');
 			}
 
 			const response = await resolve(event);
