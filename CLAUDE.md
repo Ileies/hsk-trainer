@@ -177,6 +177,8 @@ Every login ends in `createSession` (`src/lib/server/auth.ts`).
 - `?exclude=1,2,3` - comma-separated IDs already seen this session (excluded from random pick)
 - `?last=N` - ID of the last shown word (also soft-excluded to avoid repeats)
 
+**The level is fixed while a session runs:** the level picker is only there before the first answer and after the last word (`running` in `+page.svelte`). In between, `SessionBar` gets no `onlevel` and shows the level as text. Another level can be started from the dashboard.
+
 **Answer normalization** (`/practice/+page.server.ts`):
 
 - `v` is treated as `u` (common pinyin shorthand)
