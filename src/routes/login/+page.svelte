@@ -24,7 +24,7 @@
 	<title>Sign in - HSK Trainer</title>
 	<meta
 		name="description"
-		content="Sign in to HSK Trainer with your email address. It is free, there is no password, and a new account needs nothing else."
+		content="Sign in to HSK Trainer with your email address. Free, no password."
 	/>
 </svelte:head>
 
@@ -48,10 +48,7 @@
 					size="clamp(2.5rem, 9vw, 8rem)"
 				/>
 			</div>
-			<p class="max-w-sm lg:text-xl">
-				<strong class="block text-xl lg:text-4xl">means right away</strong>
-				What is already on horseback happens at once. Like signing in here.
-			</p>
+			<p class="text-xl font-bold lg:text-4xl">means right away</p>
 		</div>
 		<a
 			href={resolve('/')}
@@ -66,8 +63,8 @@
 			{#if form?.sent}
 				<h1 class="page-title">Check your inbox</h1>
 				<p class="mt-3 mb-6">
-					We sent an email to <strong class="break-words">{form.email}</strong>. Click the link in
-					it, or type its PIN here.
+					Click the link we sent to <strong class="break-words">{form.email}</strong>, or type the
+					PIN.
 				</p>
 
 				{#if form.pinError}{@render problem(form.pinError)}{/if}
@@ -105,11 +102,8 @@
 					<a href={resolve('/login')} class="btn px-0 btn-link">Use a different address</a>
 				</div>
 			{:else}
-				<h1 class="page-title">Sign in with your email</h1>
-				<p class="mt-3 mb-6">
-					You get a link, you click it, you are in. If you are new here, it works the same way: no
-					password, nothing to fill in, and it is free.
-				</p>
+				<h1 class="page-title">Sign in or sign up</h1>
+				<p class="mt-3 mb-6">We send you a link. Free, no password.</p>
 
 				{#if form?.error}
 					{@render problem(form.error)}
