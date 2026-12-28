@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
+	import { resolve } from '$app/paths';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
@@ -65,12 +66,15 @@
 				<h2 class="text-xl font-bold">About the app</h2>
 				<p class="text-base-content/80">HSK Trainer is a private project. The source is public.</p>
 			</div>
-			<a
-				href="https://github.com/Ileies/hsk-trainer"
-				target="_blank"
-				rel="noopener noreferrer"
-				class="btn">GitHub</a
-			>
+			<div class="flex gap-2">
+				<a href={resolve('/privacy')} class="btn">Privacy</a>
+				<a
+					href="https://github.com/Ileies/hsk-trainer"
+					target="_blank"
+					rel="noopener noreferrer"
+					class="btn">GitHub</a
+				>
+			</div>
 		</section>
 	</div>
 

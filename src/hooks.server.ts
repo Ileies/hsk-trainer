@@ -17,8 +17,10 @@ import {
 
 const log = createLogger('app');
 
-/** The start page is public too, but only the page itself: every path starts with it. */
+/** Public with everything below them */
 const PUBLIC_PATHS = ['/login', '/auth/'];
+/** Public, but only exactly this path */
+const PUBLIC_PAGES = ['/', '/privacy'];
 
 // The Content-Security-Policy is configured in vite.config.ts, because it needs a nonce per page.
 const SECURITY_HEADERS = {
@@ -102,7 +104,8 @@ export const handle: Handle = async ({ event, resolve }) => {
 			ctx.userId = event.locals.user?.id;
 
 			const { pathname } = event.url;
-			const isPublic = pathname === '/' || PUBLIC_PATHS.some((p) => pathname.startsWith(p));
+			const isPublic =
+				PUBLIC_PAGES.includes(pathname) || PUBLIC_PATHS.some((p) => pathname.startsWith(p));
 			if (!event.locals.user && !isPublic) {
 				if (event.route.id !== null) redirect(303, '/login');
 				// No page has this path. Browsers get the error page, crawlers that probe for files like
