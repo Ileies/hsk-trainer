@@ -6,6 +6,7 @@ import {
 	primaryKey,
 	uniqueIndex
 } from 'drizzle-orm/sqlite-core';
+import type { StoryFile } from '#lib/stories/format.js';
 
 export const users = sqliteTable('users', {
 	id: integer('id').primaryKey({ autoIncrement: true }),
@@ -148,12 +149,36 @@ export const userStoryWord = sqliteTable(
 	})
 );
 
-// Story content lives in src/lib/server/stories/content, only the reading progress is stored here.
+/**
+ * Stories written in the app. The others are files in src/lib/server/stories/content. A row with the
+ * id of such a file is a changed version of it and takes its place once it is published.
+ */
+export const stories = sqliteTable(
+	'stories',
+	{
+		/** Part of the URL, never changes */
+		id: text('id').primaryKey(),
+		authorId: integer('author_id').notNull(),
+		/** The pen name shown to readers, who must never see the email address */
+		authorName: text('author_name').notNull(),
+		/** Belongs to the stories of the app instead of the community. Only the admin decides that. */
+		official: integer('official', { mode: 'boolean' }).notNull(),
+		content: text('content', { mode: 'json' }).$type<StoryFile>().notNull(),
+		/** Null for a draft, which only its author sees */
+		publishedAt: integer('published_at', { mode: 'timestamp' }),
+		/** Also tells whether somebody else has saved in the meantime */
+		updatedAt: integer('updated_at', { mode: 'timestamp_ms' }).notNull()
+	},
+	(t) => ({
+		authorIdx: index('stories_author_idx').on(t.authorId)
+	})
+);
+
 export const userStoryProgress = sqliteTable(
 	'user_story_progress',
 	{
 		userId: integer('user_id').notNull(),
-		/** File name of the story without .json */
+		/** File name of the story without .json, or its id in `stories` */
 		storyId: text('story_id').notNull(),
 		/** 0-based index of a finished chapter */
 		chapter: integer('chapter').notNull(),
