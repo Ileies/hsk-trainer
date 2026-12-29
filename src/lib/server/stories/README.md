@@ -1,13 +1,29 @@
 # Stories
 
-Every story is one JSON file in `content/`. The file name is the story id (it is in the URL and in
-`user_story_progress`, so do not rename published stories). The app loads all files at build time,
-the database only stores who finished which chapter and who knows which word.
+A story that comes with the app is one JSON file in `content/`. The file name is the story id (it is
+in the URL and in `user_story_progress`, so do not rename published stories). The app loads all files
+at build time.
+
+Stories written in the app (`/stories/write`) are in the table `stories`, in the same format. **A
+published row with the id of a file replaces that file.** The admin edits the stories of the app this
+way, so a change to such a file is not visible until the row is gone. To bring the change into the
+repository: "Download as JSON" in the writer, replace the file, run the check, deploy, then "Bring back
+the original" in the writer.
+
+Here:
+
+- `lexicon.json`: default meanings, names and everyday words the HSK lists leave out
+- `index.ts`: loading, listing and per-user progress
+- `store.ts`: opening, saving and deleting in the writer, and who may do that
+- `validate.ts`: rebuilds what the browser sends, with limits for everything
+- `annotate.ts`: prompt and check for the AI that links a sentence
+
+In `src/lib/stories/`, shared with the browser:
 
 - `format.ts`: the file format
 - `markup.ts`: the parser for the Chinese sentences
-- `lexicon.json`: default meanings, names and everyday words the HSK lists leave out
-- `index.ts`: loading, listing and per-user progress
+- `check.ts`: what is wrong with a story. Errors block publishing, hints do not
+- `edit.ts`: lets words and links follow while an author types plain text
 
 After every change run:
 
@@ -15,7 +31,7 @@ After every change run:
 bun scripts/check-stories.ts [story-id] [--glosses] [--links]
 ```
 
-It fails on unknown words, missing translations or meanings, words too hard for the level, and
+It accepts neither errors nor hints: it fails on unknown words, missing translations or meanings, words too hard for the level, and
 broken questions. `--glosses` prints every word with the meaning readers will see: read that list,
 the check cannot tell whether a meaning fits.
 

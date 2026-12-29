@@ -2,7 +2,7 @@
 
 > A self-hosted flashcard web app for learning Chinese vocabulary from the official HSK word lists, levels 1 to 6 (5,000 words).
 
-You see an English meaning and type the pinyin without tone marks. The app also has graded stories, a map of words that share characters, full-text search and AI explanations for wrong answers.
+You see an English meaning and type the pinyin without tone marks. The app also has graded stories, stories written by its users, a map of words that share characters, full-text search and AI explanations for wrong answers.
 
 The start page explains the app and has a flashcard and a story to try without an account. Everything else requires one. Signing in works by email, with a link or a 6-digit PIN and no password.
 

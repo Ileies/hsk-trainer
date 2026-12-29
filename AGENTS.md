@@ -66,11 +66,11 @@ All tables are defined in `src/lib/server/db/schema.ts`.
 | `hanzi_learned` | boolean | can read the characters; set in the story reader |
 | `hanzi_learned_at` | timestamp nullable | |
 
-**`user_story_progress`** - finished story chapters (the stories themselves are files, see Stories)
+**`user_story_progress`** - finished story chapters (for the stories themselves see Stories)
 | Column | Type | Notes |
 |---|---|---|
 | `user_id` | integer | composite PK with `story_id` and `chapter` |
-| `story_id` | text | file name in `src/lib/server/stories/content` without `.json` |
+| `story_id` | text | file name in `src/lib/server/stories/content` without `.json`, or `stories.id` |
 | `chapter` | integer | 0-based |
 | `completed_at` | timestamp | |
 
@@ -81,6 +81,17 @@ All tables are defined in `src/lib/server/db/schema.ts`.
 | `word` | text | characters and pinyin (`哪儿 nǎr`), built by `wordKey` in `src/lib/stories.ts` |
 | `learned` | boolean | |
 | `hanzi_learned` | boolean | |
+
+**`stories`** - stories written in the app, by the community or the admin (see Stories)
+| Column | Type | Notes |
+|---|---|---|
+| `id` | text PK | part of the URL; the id of a file in `content/` for a changed version of that story |
+| `author_id` | integer | FK to users; stays the same when the admin edits the story |
+| `author_name` | text | pen name, the only thing readers see of the author |
+| `official` | boolean | shown in the library instead of the community, only the admin can set it |
+| `content` | text (JSON) | a `StoryFile`, drafts may be incomplete |
+| `published_at` | timestamp nullable | null means draft |
+| `updated_at` | timestamp (ms) | also detects that somebody else saved in the meantime (409) |
 
 **`explains`** - saved AI explanations for wrong answers (shared across users, de-duped by vocab+answer)
 | Column | Type | Notes |
@@ -120,7 +131,7 @@ New users are automatically created on first login - there is no separate regist
 
 `locals.user` is `{ id, email }` or `null` on every server load/action. The layout server passes `user` to the client as `data.user`.
 
-**Admin-only endpoints:** `ADMIN_MAIL` env var - if set, only that email may call `POST /api/repair`.
+**Admin-only endpoints:** `ADMIN_MAIL` env var - if set, only that email may call `POST /api/repair` and edit all stories (`canEdit` in `src/lib/server/stories/store.ts`).
 
 ## Route map
 
@@ -138,7 +149,10 @@ New users are automatically created on first login - there is no separate regist
 | `/map`                   | Force-directed word graph (canvas)                                                                |
 | `/explains`              | History of saved AI explanations                                                                  |
 | `/stories`               | Story list with recommendation, level and length filters                                          |
-| `/stories/[id]`          | Story reader (`?chapter=N`, 1-based)                                                              |
+| `/stories/community`     | Stories of the community, newest first                                                            |
+| `/stories/mine`          | The stories and drafts of the user                                                                |
+| `/stories/write/[[id]]`  | Story writer, without an id for a new story                                                       |
+| `/stories/[id]`          | Story reader (`?chapter=N`, 1-based), published stories only                                      |
 | `/settings`              | Progress reset (danger zone)                                                                      |
 | `GET /api/search`        | Typeahead search used by navbar and word map (`?q=&limit=`)                                       |
 | `POST /api/check-answer` | AI typo check - returns `{valid: 0                                                                | 1, reason}` |
@@ -214,17 +228,27 @@ An exercise book: red cover, white paper, ink. The theme `exercise-book` and all
 
 ## Stories
 
-Graded reader. The content is version-controlled JSON in `src/lib/server/stories/content/`, never in the database. Read `src/lib/server/stories/README.md` before writing or changing a story, and run `bun scripts/check-stories.ts` afterwards.
+Graded reader. The stories of the app are version-controlled JSON in `src/lib/server/stories/content/`. Stories written in the app are in the table `stories`. **A published row with the id of a file replaces the file**, so check for one when a changed file does not show up. Read `src/lib/server/stories/README.md` before writing or changing a story, and run `bun scripts/check-stories.ts` afterwards.
 
 The default view is mixed (`src/lib/components/MixedSentence.svelte`, also used by the start page): the English translation, in which every known word is replaced by its Chinese counterpart (blue pinyin, then green characters). When all linked words are known in characters, the sentence turns into the original Chinese (`unreadWords`). The other views show the Chinese sentence from the start.
 
-- `src/lib/server/stories/markup.ts` parses the Chinese text into words linked to `vocabulary` (`parseSentence`) and the links in the translation (`parseTranslation`); `index.ts` loads the files and adds per-user state
+- `src/lib/stories/markup.ts` parses the Chinese text into words linked to `vocabulary` (`parseSentence`) and the links in the translation (`parseTranslation`); `src/lib/server/stories/index.ts` loads the stories and adds per-user state
 - `src/lib/mastery.ts` - one color per mastery, used in the whole app
 - `src/lib/stories.ts` - types and pure helpers shared with the client. `masteryOf` decides how a word appears: `new` (English, or pinyin plus meaning), `pinyin` (pinyin only), `hanzi` (characters). Every word can be marked: vocabulary words in `user_word_state`, all others (`isVocab: false`) in `user_story_word`
 - `src/lib/reader.svelte.ts` - display settings (script, meanings, speed) in localStorage; `src/lib/speech.svelte.ts` - browser text-to-speech, hidden when no Chinese voice is installed
 - `src/routes/stories/[id]/Chapter.svelte` - the reader; after the text come questions about the plot and a review of the chapter's words
 - Story review answers use `recordAnswer` from `practice.ts`, the same function as the practice page
-- APIs: `story-word-learned` and `story-hanzi` (vocabulary), `story-word` (other words), `story-review`, `story-progress`, `story-question` (AI)
+- APIs: `story` (save and delete in the writer), `story-annotate` (AI), `story-word-learned` and `story-hanzi` (vocabulary), `story-word` (other words), `story-review`, `story-progress`, `story-question` (AI)
+
+**Story writer** (`/stories/write`): authors never see the markup. They type plain Chinese and English, `src/lib/stories/edit.ts` turns every change into markup and lets words and links follow. All functions there take a line and return a new one.
+
+- The parser runs in the browser with `data.words` from the layout and the lexicon from the page. The server parses again before it publishes.
+- `src/lib/stories/check.ts` has the rules for the writer, the server and `check-stories.ts`. An `error` is something the reader cannot show and blocks publishing, a `hint` is about style.
+- Saving a published story changes it for all readers at once. Publishing needs no approval: the admin can edit, take offline or delete every story.
+- After every change of a row in `stories`, `forgetStory(id)` must run, because the summaries for the lists are cached.
+- Never show the email address of an author, only `author_name`.
+- "Link with AI" (`/api/story-annotate`) only uses a reply that the parser accepts and that leaves the author's text as it is.
+- The Chinese font only has the characters of the vocabulary and of the files in `content/`. Rare characters in community stories appear in a fallback font.
 
 ## AI integration
 
@@ -235,12 +259,13 @@ Every AI call goes through `generateText(op, params)` in `src/lib/server/openai.
 - **Streaming:** `streamText(op, params)` is the streaming variant of `generateText`. It waits for the first piece of text, so failures before that are still real HTTP errors. The route sends `TextStreamMessage` lines, the client reads them with `readTextStream` (both in `src/lib/api.ts`). Set `x-accel-buffering: no`, otherwise nginx on the prod host holds the response back.
 - **Changing the explain prompt:** move `PROMPT_CHANGED_AT` in `explain-prompt.ts` forward. Saved explanations older than that are generated again when requested.
 
-| Route                 | Notes                                                                                |
-| --------------------- | ------------------------------------------------------------------------------------ |
-| `/api/check-answer`   | Ultra-fast; `max_output_tokens: 32`; replies `"0"` for typos, short reason otherwise |
-| `/api/explain`        | Streamed; prompt in `src/lib/server/explain-prompt.ts`; stored to `explains` table   |
-| `/api/repair`         | Returns `{english: "..."}` JSON; updates `vocabulary.english` in DB                  |
-| `/api/story-question` | Answers a question about a sentence or word in a story                               |
+| Route                 | Notes                                                                                           |
+| --------------------- | ----------------------------------------------------------------------------------------------- |
+| `/api/check-answer`   | Ultra-fast; `max_output_tokens: 32`; replies `"0"` for typos, short reason otherwise            |
+| `/api/explain`        | Streamed; prompt in `src/lib/server/explain-prompt.ts`; stored to `explains` table              |
+| `/api/repair`         | Returns `{english: "..."}` JSON; updates `vocabulary.english` in DB                             |
+| `/api/story-question` | Answers a question about a sentence or word in a story                                          |
+| `/api/story-annotate` | Words, meanings and links for a sentence in the writer; up to 3 attempts, 300 per user and hour |
 
 Failures become real HTTP errors (and are logged): `503` no key configured, `429` provider rate limit, `504` timeout, `502` anything else (provider error, empty reply, invalid JSON from the model). `check-answer` only needs the key when it actually has to ask the AI, so heuristic typo acceptance works without one. The UI logs the server's message and request id to the browser console and degrades gracefully.
 
@@ -267,6 +292,7 @@ All server logging goes through `src/lib/server/logger.ts`: `const log = createL
 **Migration scripts** (one-time, keep for reference):
 
 - `scripts/migrate-multiuser.ts` - added users/sessions/userWordState tables
+- `scripts/migrate-stories-table.ts` - added `stories`, with a backup next to the database
 - `scripts/migrate-explains-junction.ts` - replaced `explains.user_id` column with `explains_users` junction table
 
 ## Common tasks

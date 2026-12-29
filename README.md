@@ -23,6 +23,7 @@ A self-hosted flashcard web app for learning Chinese vocabulary from the officia
 **Stories**
 
 - 30 graded stories for HSK 1-6, from three-minute jokes to a mystery in six chapters
+- Write your own stories: the words are found while you type, a click links them to the translation, and the community can read them
 - Stories start in English and turn into Chinese: every word you know appears in pinyin, then in characters, and a sentence you can read turns into the original Chinese
 - Or read in Chinese from the start: in pinyin, characters or both, with meanings under new words
 - Tap a word for details, listen to a sentence or the whole chapter, translate or ask the AI
@@ -102,7 +103,7 @@ Open [http://localhost:5173](http://localhost:5173).
 | `SMTP_USER`             | No       | SMTP auth username (omit for unauthenticated relay)                  |
 | `SMTP_PASS`             | No       | SMTP auth password                                                   |
 | `SMTP_FROM`             | No       | From address (defaults to `noreply@<hostname>`)                      |
-| `ADMIN_MAIL`            | No       | Email address that may use the flashcard repair endpoint             |
+| `ADMIN_MAIL`            | No       | Email address that may repair flashcards and edit all stories        |
 | `RIZINOS_CLIENT_ID`     | No       | Client id for "Login with RizinOS". The button is hidden when unset. |
 | `RIZINOS_CLIENT_SECRET` | No       | Client secret for "Login with RizinOS"                               |
 
@@ -139,6 +140,7 @@ src/
     components/             # Shared components, landing/ has the demos of the start page
     fonts/                  # Self-hosted fonts, see scripts/build-fonts.py
     app.svelte.ts           # Module-level $state for cross-navigation session data
+    stories/                # Story format, parser, checks and editing, used on both sides
     server/
       auth.ts               # Token / PIN / session generation helpers
       email.ts              # Nodemailer - sends magic link + PIN emails
@@ -146,7 +148,7 @@ src/
         index.ts            # Drizzle client
         schema.ts           # All DB tables (see Database schema below)
       practice.ts           # Practice query logic (word selection, progress counts)
-      stories/              # Story files, parser and loader (see the README there)
+      stories/              # Story files, loading and saving (see the README there)
   routes/
     layout.css              # Theme, colors and fonts
     +page                   # Landing.svelte for visitors, Dashboard.svelte for users
@@ -161,7 +163,7 @@ src/
     starred/                # Starred words
     map/                    # Interactive word map
     explains/               # Saved AI explanations
-    stories/                # Story list and reader
+    stories/                # Library, community, reader, and the story writer (write/)
     privacy/                # Privacy policy
     settings/               # Connected RizinOS account, progress reset
     api/
