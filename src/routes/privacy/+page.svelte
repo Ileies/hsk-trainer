@@ -35,7 +35,7 @@
 {#snippet policy()}
 	<article class="policy mx-auto max-w-2xl">
 		<h1 class="page-title">Privacy</h1>
-		<p class="mt-2 text-sm text-base-content/75">Updated on December 28, 2026</p>
+		<p class="mt-2 text-sm text-base-content/75">Updated on December 29, 2026</p>
 
 		<h2>Who is responsible</h2>
 		<p>Elias Klassen, {@render contact()}</p>
@@ -48,11 +48,15 @@
 				The explanations you asked for, with the answer you typed. Somebody who types the same
 				answer gets the same explanation, but does not see that it was yours.
 			</li>
+			<li>
+				The stories you write. Drafts are only for you and me. Everybody who is signed in can read a
+				story you publish, with the pen name you choose, but not your email address.
+			</li>
 			<li>Your sign-ins, and the ID of your RizinOS account if you connect one.</li>
 		</ul>
 		<p>
 			All of this is on a server I run myself, until you ask me to delete it. You can delete your
-			progress yourself on the account page.
+			progress on the account page and your stories where you edit them.
 		</p>
 
 		<h2>Who else gets data</h2>
@@ -60,7 +64,8 @@
 			<li>
 				<strong>OpenAI</strong> in the USA. When the AI checks or explains an answer, it gets the
 				word and what you typed. When you ask about a story, it gets your question and the sentences
-				around it. It does not get your email address. Turn off "Forgive typos" to stop the checks.
+				around it. When you let the AI link a story you write, it gets the sentences of that story.
+				It does not get your email address. Turn off "Forgive typos" to stop the checks.
 				<a
 					href="https://openai.com/policies/privacy-policy"
 					target="_blank"
@@ -92,8 +97,8 @@
 
 		<h2>Legal basis</h2>
 		<p>
-			Account, progress and AI features: Art. 6(1)(b) GDPR, because they are the service you signed
-			up for. Server logs: Art. 6(1)(f) GDPR, the legitimate interest in a secure server.
+			Account, progress, stories and AI features: Art. 6(1)(b) GDPR, because they are the service
+			you signed up for. Server logs: Art. 6(1)(f) GDPR, the legitimate interest in a secure server.
 		</p>
 
 		<h2>Your rights</h2>
