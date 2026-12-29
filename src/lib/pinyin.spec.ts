@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isCorrectPinyin, isObviousTypo, stripTones } from './pinyin';
+import { isCorrectPinyin, isObviousTypo, stripTones, toneMarks } from './pinyin';
 
 describe('stripTones', () => {
 	it('removes tone marks and the dots of ü', () => {
@@ -10,6 +10,19 @@ describe('stripTones', () => {
 	it('handles combining marks and keeps other text', () => {
 		expect(stripTones('nǐ'.normalize('NFD'))).toBe('ni');
 		expect(stripTones('你好 hello')).toBe('你好 hello');
+	});
+});
+
+describe('toneMarks', () => {
+	it('puts the mark on the right vowel', () => {
+		expect(toneMarks('xiao3 mei3')).toBe('xiǎo měi');
+		expect(toneMarks('gou3 gui4 liu2 dui4 xiong2')).toBe('gǒu guì liú duì xióng');
+		expect(toneMarks('Li3 Yue4')).toBe('Lǐ Yuè');
+		expect(toneMarks('nv3er2 lu:4')).toBe('nǚér lǜ');
+	});
+
+	it('leaves the neutral tone and finished pinyin alone', () => {
+		expect(toneMarks('ma5 wù nǐ hǎo')).toBe('ma wù nǐ hǎo');
 	});
 });
 

@@ -9,6 +9,24 @@ export function stripTones(pinyin: string): string {
 	return pinyin.normalize('NFD').replace(/\p{M}/gu, '').normalize('NFC');
 }
 
+const TONES = ['\u0304', '\u0301', '\u030c', '\u0300'];
+
+/** Writes tone numbers as marks: `xiao3 mei3` becomes `xiǎo měi`, `lv4` becomes `lǜ`. */
+export function toneMarks(pinyin: string): string {
+	return pinyin
+		.replace(/([a-zü:]+)([1-5])/gi, (_, letters: string, number: string) => {
+			const syllable = letters.replace(/v|u:/g, 'ü').replace(/V|U:/g, 'Ü');
+			const mark = TONES[Number(number) - 1];
+			if (!mark) return syllable;
+			// a and e always have the mark, ou has it on the o, everything else on the last vowel
+			const at =
+				/[ae]/i.exec(syllable) ?? /o(?=u)/i.exec(syllable) ?? /[iouü](?![iouü])/i.exec(syllable);
+			if (!at) return syllable;
+			return syllable.slice(0, at.index + 1) + mark + syllable.slice(at.index + 1);
+		})
+		.normalize('NFC');
+}
+
 /** Levenshtein distance: how many letters have to change to get from one text to the other. */
 export function editDistance(a: string, b: string): number {
 	const m = a.length,
