@@ -1,7 +1,8 @@
-/** Loads the stories from ./content and resolves them against the vocabulary. */
-import { and, eq, inArray } from 'drizzle-orm';
+/** Loads the stories (./content and the ones written in the app) and resolves them against the vocabulary. */
+import { and, desc, eq, inArray, isNotNull } from 'drizzle-orm';
 import { db } from '#lib/server/db/index.js';
 import {
+	stories,
 	userStoryProgress,
 	userStoryWord,
 	userWordState,
@@ -22,7 +23,7 @@ import {
 	type WordStates
 } from '#lib/stories.js';
 import type { StoryFile, StoryLine } from '#lib/stories/format.js';
-import lexicon from './lexicon.json';
+import lexiconFile from './lexicon.json';
 import {
 	buildVocabIndex,
 	parseSentence,
@@ -34,6 +35,8 @@ import {
 
 const log = createLogger('stories');
 
+export const appLexicon: Lexicon = lexiconFile;
+
 const modules = import.meta.glob<StoryFile>('./content/*.json', {
 	eager: true,
 	import: 'default'
@@ -42,13 +45,45 @@ const files = new Map(
 	Object.entries(modules).map(([path, story]) => [path.replace(/^.*\/|\.json$/g, ''), story])
 );
 
+/** The stories of the app, or those of the community */
+export type Shelf = 'official' | 'community';
+
+type Published = {
+	file: StoryFile;
+	official: boolean;
+	/** Null for a story that comes with the app */
+	authorId: number | null;
+	authorName: string;
+};
+
+export function bundledStory(id: string): StoryFile | undefined {
+	return files.get(id);
+}
+
+/** What readers get: the published version from the database, else the file. */
+function findPublished(id: string): Published | null {
+	const row = db
+		.select({
+			file: stories.content,
+			official: stories.official,
+			authorId: stories.authorId,
+			authorName: stories.authorName
+		})
+		.from(stories)
+		.where(and(eq(stories.id, id), isNotNull(stories.publishedAt)))
+		.get();
+	if (row) return row;
+	const file = files.get(id);
+	return file ? { file, official: true, authorId: null, authorName: '' } : null;
+}
+
 export type ResolvedChapter = {
 	title: StoryTitle | null;
 	paragraphs: StorySentence[][];
 	questions: StoryQuestion[];
 };
 
-export type ResolvedStory = {
+export type ResolvedStory = Omit<Published, 'file'> & {
 	id: string;
 	title: StoryTitle;
 	hskLevel: number;
@@ -58,14 +93,17 @@ export type ResolvedStory = {
 	vocab: Map<number, StoryVocab>;
 };
 
-export type StorySummary = Pick<ResolvedStory, 'id' | 'title' | 'hskLevel' | 'description'> & {
+export type StorySummary = Pick<
+	ResolvedStory,
+	'id' | 'title' | 'hskLevel' | 'description' | 'authorName'
+> & {
 	chapterCount: number;
 	characters: number;
 	/** Distinct words except names, with how often they occur */
 	words: { word: StoryWord; count: number }[];
 };
 
-async function loadVocabIndex(): Promise<VocabIndex> {
+export async function loadVocabIndex(): Promise<VocabIndex> {
 	const rows = await db
 		.select({
 			id: vocabulary.id,
@@ -78,8 +116,12 @@ async function loadVocabIndex(): Promise<VocabIndex> {
 	return buildVocabIndex(rows);
 }
 
-function resolveStory(id: string, file: StoryFile, vocabIndex: VocabIndex): ResolvedStory {
-	const words: Lexicon = { ...lexicon, ...file.words };
+function resolveStory(
+	id: string,
+	{ file, ...published }: Published,
+	vocabIndex: VocabIndex
+): ResolvedStory {
+	const words: Lexicon = { ...appLexicon, ...file.words };
 	const vocab = new Map<number, StoryVocab>();
 
 	const toClientToken = ({ vocab: tokenVocab, ...token }: ResolvedToken): StoryToken => {
@@ -92,6 +134,7 @@ function resolveStory(id: string, file: StoryFile, vocabIndex: VocabIndex): Reso
 	};
 
 	return {
+		...published,
 		id,
 		title: titleOf(resolveLine(file.title)),
 		hskLevel: file.hskLevel,
@@ -107,22 +150,25 @@ function resolveStory(id: string, file: StoryFile, vocabIndex: VocabIndex): Reso
 
 /** The story, or null when it does not exist or does not fit the vocabulary in this database. */
 function tryResolveStory(id: string, vocabIndex: VocabIndex): ResolvedStory | null {
-	const file = files.get(id);
-	if (!file) return null;
+	const published = findPublished(id);
+	if (!published) return null;
 	try {
-		return resolveStory(id, file, vocabIndex);
+		return resolveStory(id, published, vocabIndex);
 	} catch (err) {
-		log.error('story cannot be shown, run scripts/check-stories.ts', { storyId: id, err });
+		log.error('story cannot be shown, open it in the writer or run scripts/check-stories.ts', {
+			storyId: id,
+			err
+		});
 		return null;
 	}
 }
 
 export async function getStory(id: string): Promise<ResolvedStory | null> {
-	return files.has(id) ? tryResolveStory(id, await loadVocabIndex()) : null;
+	return tryResolveStory(id, await loadVocabIndex());
 }
 
 export function chapterCount(id: string): number {
-	return files.get(id)?.chapters.length ?? 0;
+	return findPublished(id)?.file.chapters.length ?? 0;
 }
 
 function summarize(story: ResolvedStory): StorySummary {
@@ -140,25 +186,47 @@ function summarize(story: ResolvedStory): StorySummary {
 		title: story.title,
 		hskLevel: story.hskLevel,
 		description: story.description,
+		authorName: story.authorName,
 		chapterCount: story.chapters.length,
 		characters: tokens.reduce((n, t) => n + t.text.length, 0),
 		words: [...words.values()]
 	};
 }
 
-let summaries: StorySummary[] | undefined;
+/** Computed once per story, until `forgetStory`. Null when it cannot be shown. */
+const summaries = new Map<string, StorySummary | null>();
 
-/** All stories, easiest and shortest first. Computed once: neither content nor word ids change. */
-export async function listStories(): Promise<StorySummary[]> {
-	if (!summaries) {
+/** To be called after every change of a story in the database. */
+export function forgetStory(id: string): void {
+	summaries.delete(id);
+}
+
+/** All published stories: those of the app from easy to hard, those of the community newest first. */
+export async function listStories(shelf: Shelf): Promise<StorySummary[]> {
+	const isOfficial = shelf === 'official';
+	const written = db
+		.select({ id: stories.id })
+		.from(stories)
+		.where(and(isNotNull(stories.publishedAt), eq(stories.official, isOfficial)))
+		.orderBy(desc(stories.publishedAt), stories.id)
+		.all()
+		.map(({ id }) => id);
+	const ids = [...new Set([...(isOfficial ? files.keys() : []), ...written])];
+
+	const missing = ids.filter((id) => !summaries.has(id));
+	if (missing.length > 0) {
 		const vocabIndex = await loadVocabIndex();
-		summaries = [...files.keys()]
-			.map((id) => tryResolveStory(id, vocabIndex))
-			.filter((story) => story !== null)
-			.map(summarize)
-			.sort((a, b) => a.hskLevel - b.hskLevel || a.characters - b.characters);
+		// Without a pause in between: a change made during one would be lost
+		for (const id of missing) {
+			const story = tryResolveStory(id, vocabIndex);
+			summaries.set(id, story && summarize(story));
+		}
 	}
-	return summaries;
+
+	const list = ids.map((id) => summaries.get(id)).filter((story) => story != null);
+	return isOfficial
+		? list.sort((a, b) => a.hskLevel - b.hskLevel || a.characters - b.characters)
+		: list;
 }
 
 /** What the user knows. Words without an entry are new. */
@@ -205,15 +273,15 @@ export async function getFinishedChapters(userId: number): Promise<Map<string, n
 /** Below this share of known words, reading turns into looking things up. */
 const COMFORTABLE = 0.85;
 
-/** All stories with the progress of the user, and the one to read next */
-export async function listStoriesFor(userId: number) {
+/** All stories of a shelf with the progress of the user, and the one to read next */
+export async function listStoriesFor(userId: number, shelf: Shelf = 'official') {
 	const [all, states, finished] = await Promise.all([
-		listStories(),
+		listStories(shelf),
 		getWordStates(userId),
 		getFinishedChapters(userId)
 	]);
 
-	const stories = all.map(({ words, ...story }) => {
+	const list = all.map(({ words, ...story }) => {
 		// Running words at each step
 		const counts = { new: 0, pinyin: 0, hanzi: 0 };
 		for (const { word, count } of words) counts[masteryOf(word, states)] += count;
@@ -233,7 +301,7 @@ export async function listStoriesFor(userId: number) {
 
 	// Next up: a started story, else the one that teaches most while still being comfortable to read,
 	// else the easiest one.
-	const open = stories.filter((s) => !s.done);
+	const open = list.filter((s) => !s.done);
 	// Of equally known stories, the easiest one stays first
 	const byKnown = open.toSorted((a, b) => b.known - a.known);
 	const recommended =
@@ -241,7 +309,7 @@ export async function listStoriesFor(userId: number) {
 		byKnown.findLast((s) => s.known >= COMFORTABLE) ??
 		byKnown[0];
 
-	return { stories, recommendedId: recommended?.id ?? null };
+	return { stories: list, recommendedId: recommended?.id ?? null };
 }
 
 export type StoryListItem = Awaited<ReturnType<typeof listStoriesFor>>['stories'][number];
