@@ -7,13 +7,19 @@
 	import Logo from '#lib/components/Logo.svelte';
 	import WordSearch from '#lib/components/WordSearch.svelte';
 	import MapCanvas from '#lib/MapCanvas.svelte';
-	import { MAIN_PAGES, WORD_PAGES } from '#lib/pages.js';
+	import { MAIN_PAGES, STORY_PAGES, WORD_PAGES } from '#lib/pages.js';
 
 	let { children, data } = $props();
 
 	let pathname = $derived(page.url.pathname);
 	let isMap = $derived(pathname === '/map');
 	let isWordPage = $derived(WORD_PAGES.some(({ path }) => pathname === path));
+	/** The second row of the navigation */
+	let tabs = $derived.by(() => {
+		if (isWordPage) return { label: 'Words', pages: WORD_PAGES };
+		const isStoryPage = STORY_PAGES.some(({ path }) => pathname === path);
+		return isStoryPage ? { label: 'Stories', pages: STORY_PAGES } : null;
+	});
 	let search: WordSearch | undefined = $state();
 
 	function isActive(path: (typeof MAIN_PAGES)[number]['path']): boolean {
@@ -74,10 +80,13 @@
 			</div>
 		</header>
 
-		{#if isWordPage}
-			<nav class="shrink-0 overflow-x-auto border-b border-base-300 bg-base-100" aria-label="Words">
+		{#if tabs}
+			<nav
+				class="shrink-0 overflow-x-auto border-b border-base-300 bg-base-100"
+				aria-label={tabs.label}
+			>
 				<div class="mx-auto flex h-12 max-w-6xl px-2 md:px-3">
-					{#each WORD_PAGES as { path, label } (path)}
+					{#each tabs.pages as { path, label } (path)}
 						<a
 							href={resolve(path)}
 							class={[

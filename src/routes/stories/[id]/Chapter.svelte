@@ -10,6 +10,7 @@
 		Languages,
 		MessageCircle,
 		PartyPopper,
+		Pencil,
 		Play,
 		RefreshCw,
 		SlidersHorizontal,
@@ -234,6 +235,7 @@
 	let done = $derived(data.chapters[data.current].done);
 	let finishing = $state(false);
 
+	let listHref = $derived(resolve(data.story.official ? '/stories' : '/stories/community'));
 	const chapterHref = (chapter: number) =>
 		`${resolve('/stories/[id]', { id: data.story.id })}?chapter=${chapter + 1}`;
 
@@ -257,19 +259,29 @@
 
 <div class="mx-auto max-w-2xl space-y-6 pb-8">
 	<header class="space-y-3">
-		<a
-			href={resolve('/stories')}
-			class="inline-flex items-center gap-1.5 text-base-content/80 underline-offset-4 hover:underline"
-		>
-			<ArrowLeft size={18} /> All stories
-		</a>
+		<div class="flex items-center justify-between gap-4">
+			<a
+				href={listHref}
+				class="inline-flex items-center gap-1.5 text-base-content/80 underline-offset-4 hover:underline"
+			>
+				<ArrowLeft size={18} />
+				{data.story.official ? 'All stories' : 'Community stories'}
+			</a>
+			{#if data.story.canEdit}
+				<a href={resolve('/stories/write/[[id]]', { id: data.story.id })} class="btn btn-sm">
+					<Pencil size={14} /> Edit
+				</a>
+			{/if}
+		</div>
 		<div>
 			<h1 class={reader.script === 'pinyin' ? 'page-title' : 'hanzi text-5xl leading-tight'}>
 				{reader.script === 'pinyin' ? data.story.title.pinyin : data.story.title.hanzi}
 			</h1>
 			<p class="mt-1 text-xl">
 				<strong>{data.story.title.english}</strong>
-				<span class="text-base-content/75">HSK {data.story.hskLevel}</span>
+				<span class="text-base-content/75">
+					HSK {data.story.hskLevel}{data.story.authorName && `, by ${data.story.authorName}`}
+				</span>
 			</p>
 		</div>
 		{#if data.chapters.length > 1}
@@ -521,7 +533,7 @@
 	<footer class="flex flex-wrap items-center gap-3 border-t border-base-300 pt-6">
 		{#if done && isLast}
 			<p class="flex items-center gap-2 font-medium"><Check size={18} /> Finished</p>
-			<a href={resolve('/stories')} class="btn btn-primary">Choose the next story</a>
+			<a href={listHref} class="btn btn-primary">Choose the next story</a>
 		{:else}
 			<button type="button" class="btn btn-primary btn-lg" disabled={finishing} onclick={finish}>
 				{isLast ? 'Finish story' : done ? 'Next chapter' : 'Finish and go to the next chapter'}

@@ -1,6 +1,7 @@
 import type { PageServerLoad } from './$types';
 import { error } from '@sveltejs/kit';
 import { getFinishedChapters, getStory, getWordStates } from '#lib/server/stories/index.js';
+import { canEdit } from '#lib/server/stories/store.js';
 
 export const load: PageServerLoad = async ({ params, url, locals }) => {
 	const userId = locals.user!.id;
@@ -24,7 +25,10 @@ export const load: PageServerLoad = async ({ params, url, locals }) => {
 			id: story.id,
 			title: story.title,
 			hskLevel: story.hskLevel,
-			description: story.description
+			description: story.description,
+			official: story.official,
+			authorName: story.authorName,
+			canEdit: canEdit(locals.user!, story)
 		},
 		chapters: story.chapters.map(({ title }, i) => ({ title, done: finished.includes(i) })),
 		current,
