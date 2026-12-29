@@ -150,7 +150,8 @@
 .btn-lg {
 	--fontsize: 1.25rem;
 }
-.input {
+.input,
+.textarea {
 	font-size: 1.0625rem;
 }
 .input-sm {
