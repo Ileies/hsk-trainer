@@ -1,5 +1,6 @@
 /**
- * Turns the story markup into tokens. Pure module: used by the app and by scripts/check-stories.ts.
+ * Turns the story markup into tokens. Pure module: used by the server, by the story writer in the
+ * browser and by scripts/check-stories.ts.
  *
  * Markup of a Chinese sentence:
  *   我 喜欢 茶。        words are separated by spaces, punctuation sticks to the word
@@ -26,7 +27,7 @@ export type LexiconEntry = {
 export type Lexicon = Record<string, LexiconEntry>;
 export type VocabIndex = Map<string, StoryVocab[]>;
 
-const PUNCTUATION = '，。！？、：；“”‘’（）《》…·';
+export const PUNCTUATION = '，。！？、：；“”‘’（）《》…·';
 const OPENING = '“‘（《';
 const WORD = new RegExp(
 	`((?:[^\\s${PUNCTUATION}+{}\\[\\]]+(?:\\[[^\\]]+\\])?\\+?)+)(?:\\{([^}]*)\\})?`,
@@ -34,6 +35,24 @@ const WORD = new RegExp(
 );
 
 export class StoryMarkupError extends Error {}
+
+/** A word as it is written in the markup, before it is looked up */
+export type WordMarkup = {
+	/** With readings and joints: 看+到, 还[huán] */
+	raw: string;
+	/** Meaning in this sentence */
+	gloss?: string;
+	before: string;
+	after: string;
+};
+
+/** The characters of a word without readings and joints */
+export function wordText(raw: string): string {
+	return raw
+		.split('+')
+		.map((part) => part.replace(/\[.*?\]/, ''))
+		.join('');
+}
 
 export function buildVocabIndex(rows: StoryVocab[]): VocabIndex {
 	const index: VocabIndex = new Map();
@@ -91,7 +110,7 @@ function resolvePart(raw: string, vocab: VocabIndex, lexicon: Lexicon): Resolved
 	}
 
 	if (!entry)
-		throw new StoryMarkupError(`"${raw}" is neither in the vocabulary nor in the lexicon`);
+		throw new StoryMarkupError(`"${raw}" is in no word list, so it needs a pinyin and a meaning`);
 	const parts = (entry.parts ?? []).map((part) => resolvePart(part, vocab, lexicon));
 	const pinyin = reading ?? entry.pinyin ?? parts.map((p) => p.pinyin).join(' ');
 	if (!pinyin) throw new StoryMarkupError(`"${raw}" has no pinyin in the lexicon`);
@@ -111,22 +130,21 @@ function joinGlosses(parts: ResolvedPart[]): string {
 	return [...new Set(content.length > 0 ? content : glosses)].join(' ');
 }
 
-function resolveWord(
-	markup: string,
-	gloss: string | undefined,
+export function resolveWord(
+	{ raw: markup, gloss, before, after }: WordMarkup,
 	vocab: VocabIndex,
 	lexicon: Lexicon
 ): StoryToken & { vocab: StoryVocab[] } {
 	const raws = markup.split('+');
-	const text = raws.map((raw) => raw.replace(/\[.*?\]/, '')).join('');
+	const text = wordText(markup);
 	const parts = raws.map((raw) => resolvePart(raw, vocab, lexicon));
 	const words = parts.flatMap((p) => p.vocab);
 	return {
 		text,
 		pinyin: joinPinyin(parts.map((p) => p.pinyin).join(' ')),
 		gloss: gloss ?? (raws.length > 1 ? (lexicon[text]?.en ?? joinGlosses(parts)) : parts[0].gloss),
-		before: '',
-		after: '',
+		before,
+		after,
 		vocabIds: [...new Set(words.map((w) => w.id))],
 		isVocab: parts.every((p) => p.isVocab),
 		vocab: words
@@ -135,8 +153,9 @@ function resolveWord(
 
 export type ResolvedToken = ReturnType<typeof resolveWord>;
 
-export function parseSentence(markup: string, vocab: VocabIndex, lexicon: Lexicon) {
-	const tokens: ResolvedToken[] = [];
+/** The words of a sentence. `rest` is an opening mark at the end, which has no word to stand at. */
+export function splitWords(markup: string): { words: WordMarkup[]; rest: string } {
+	const words: WordMarkup[] = [];
 	let opening = '';
 	let i = 0;
 	while (i < markup.length) {
@@ -147,7 +166,7 @@ export function parseSentence(markup: string, vocab: VocabIndex, lexicon: Lexico
 			opening += char;
 			i++;
 		} else if (PUNCTUATION.includes(char)) {
-			const last = tokens.at(-1);
+			const last = words.at(-1);
 			if (last && !opening) last.after += char;
 			else opening += char;
 			i++;
@@ -157,34 +176,44 @@ export function parseSentence(markup: string, vocab: VocabIndex, lexicon: Lexico
 			if (!match || match[1].endsWith('+')) {
 				throw new StoryMarkupError(`Unexpected "${markup.slice(i, i + 10)}"`);
 			}
-			const token = resolveWord(match[1], match[2], vocab, lexicon);
-			token.before = opening;
+			words.push({ raw: match[1], gloss: match[2], before: opening, after: '' });
 			opening = '';
-			tokens.push(token);
 			i = WORD.lastIndex;
 		}
 	}
-	if (opening) throw new StoryMarkupError(`Dangling punctuation "${opening}"`);
+	return { words, rest: opening };
+}
+
+export function parseSentence(markup: string, vocab: VocabIndex, lexicon: Lexicon) {
+	const { words, rest } = splitWords(markup);
+	const tokens = words.map((word) => resolveWord(word, vocab, lexicon));
+	if (rest) throw new StoryMarkupError(`Dangling punctuation "${rest}"`);
 	return tokens;
 }
 
-/** Splits a translation into plain text and pieces linked to tokens of the Chinese sentence. */
+/**
+ * Splits a translation into plain text and pieces linked to tokens of the Chinese sentence.
+ * `lenient` drops links that fit nowhere, for a sentence that is still being written.
+ */
 export function parseTranslation(
 	markup: string,
-	tokens: Pick<StoryToken, 'text'>[]
+	tokens: Pick<StoryToken, 'text'>[],
+	lenient = false
 ): { english: string; mix: MixPart[] } {
 	const used = new Set<number>();
 	const isFree = (index: number, word: string) => tokens[index]?.text === word && !used.has(index);
 	const findTokens = (words: string[]) => {
 		// Words that stand together first: in 下 个 月 有 一 个 比赛, 一 个 is not the first 个
 		const start = tokens.findIndex((_, i) => words.every((word, n) => isFree(i + n, word)));
-		const found = words.map((word, n) => {
+		return words.flatMap((word, n) => {
 			const index = start >= 0 ? start + n : tokens.findIndex((_, i) => isFree(i, word));
-			if (index === -1) throw new StoryMarkupError(`No (further) "${word}" to link to`);
+			if (index === -1) {
+				if (lenient) return [];
+				throw new StoryMarkupError(`No (further) "${word}" to link to`);
+			}
 			used.add(index);
 			return index;
 		});
-		return found;
 	};
 
 	const mix: MixPart[] = [];
@@ -202,4 +231,23 @@ export function parseTranslation(
 		mix.push({ text, tokens: findTokens(words.trim().split(/\s+/)) });
 	});
 	return { english: mix.map((part) => part.text).join(''), mix };
+}
+
+/** The opposite of `splitWords` */
+export function joinWords(words: WordMarkup[]): string {
+	return words
+		.map(({ raw, gloss, before, after }, i) => {
+			const space = i > 0 && !words[i - 1].after ? ' ' : '';
+			return space + before + raw + (gloss === undefined ? '' : `{${gloss}}`) + after;
+		})
+		.join('');
+}
+
+/** The opposite of `parseTranslation` */
+export function joinTranslation(mix: MixPart[], tokens: Pick<StoryToken, 'text'>[]): string {
+	return mix
+		.map(({ text, tokens: own }) =>
+			own.length > 0 ? `[${text}|${own.map((i) => tokens[i].text).join(' ')}]` : text
+		)
+		.join('');
 }

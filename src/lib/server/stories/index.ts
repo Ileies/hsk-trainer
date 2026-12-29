@@ -21,7 +21,7 @@ import {
 	type StoryWord,
 	type WordStates
 } from '#lib/stories.js';
-import type { StoryFile, StoryLine } from './format.js';
+import type { StoryFile, StoryLine } from '#lib/stories/format.js';
 import lexicon from './lexicon.json';
 import {
 	buildVocabIndex,
@@ -30,7 +30,7 @@ import {
 	type Lexicon,
 	type ResolvedToken,
 	type VocabIndex
-} from './markup.js';
+} from '#lib/stories/markup.js';
 
 const log = createLogger('stories');
 

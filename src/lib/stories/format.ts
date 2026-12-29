@@ -1,4 +1,4 @@
-/** The format of the files in ./content. See README.md in this directory for authoring rules. */
+/** The format of a story. Authoring rules: src/lib/server/stories/README.md */
 import type { StoryQuestion } from '#lib/stories.js';
 import type { Lexicon } from './markup.js';
 
