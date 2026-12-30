@@ -13,7 +13,8 @@ import { createLogger, elapsedMs } from '#lib/server/logger.js';
 const log = createLogger('email');
 
 export async function sendMagicLink(toEmail: string, token: string, pin: string, origin: string) {
-	const port = parseInt(SMTP_PORT ?? '587');
+	// Missing variables arrive as empty strings (src/env.ts), so `??` would never use the default
+	const port = parseInt(SMTP_PORT || '587');
 	const secure = SMTP_SECURE === 'true';
 	const transporter = nodemailer.createTransport({
 		host: SMTP_HOST,
@@ -23,7 +24,7 @@ export async function sendMagicLink(toEmail: string, token: string, pin: string,
 	});
 
 	const url = `${origin}/auth/verify?token=${token}`;
-	const from = SMTP_FROM ?? `noreply@${new URL(origin).hostname}`;
+	const from = SMTP_FROM || `noreply@${new URL(origin).hostname}`;
 	const started = performance.now();
 
 	try {
